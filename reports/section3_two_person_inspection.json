@@ -1,0 +1,44 @@
+{
+  "video_file": "C:\\Users\\User\\OneDrive\\Desktop\\projects\\DubSync AI\\test_videos\\two_person_test.mp4",
+  "video_duration": 87.51,
+  "video_width": 848,
+  "video_height": 392,
+  "fps": 29.95,
+  "total_frames": 2621,
+  "visible_face_count": 2,
+  "visible_speaker_count": 2,
+  "mouths_visible": true,
+  "both_faces_visible_at_same_time": false,
+  "speakers_alternate": true,
+  "both_visible_while_other_speaks": false,
+  "audio_present": true,
+  "english_speech_present": true,
+  "two_person_test_suitable": true,
+  "breakdown": {
+    "speakers": [
+      {
+        "speaker_id": "SPEAKER_01",
+        "role": "Host (Dr. Sheen Gurrib)",
+        "visual_appearance": "Black top, long dark hair, front/left-angled mic",
+        "sample_time_ranges": [
+          "0.00s - 21.37s",
+          "36.39s - 54.59s",
+          "69.62s - 73.12s"
+        ]
+      },
+      {
+        "speaker_id": "SPEAKER_02",
+        "role": "Guest (Dr. Sana Sajan)",
+        "visual_appearance": "Beige top, tied back hair, right-angled mic",
+        "sample_time_ranges": [
+          "21.37s - 36.39s",
+          "54.59s - 69.62s",
+          "73.12s - 87.51s"
+        ]
+      }
+    ],
+    "shot_framing_mode": "shot_reverse_shot_alternating",
+    "simultaneous_co_presence_in_frame": false,
+    "sequential_multi_speaker_suitable": true
+  }
+}

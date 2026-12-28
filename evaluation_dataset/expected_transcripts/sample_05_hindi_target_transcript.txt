@@ -1,0 +1,1 @@
+The neural translation engine preserves technical terms and numbers accurately.

@@ -1,0 +1,566 @@
+{
+  "phase": "6",
+  "completed_at": "2026-12-27T12:41:43",
+  "default_flag_dubsync_indicf5_enabled": false,
+  "partition_logic_checks": {
+    "7m": {
+      "duration_s": 420.0,
+      "nominal_ok": true,
+      "nominal_errors": [],
+      "nominal_parts": [
+        {
+          "part": 1,
+          "start": 0.0,
+          "end": 420.0,
+          "duration": 420.0,
+          "file": "dubbed_part_01.mp4",
+          "validation_status": "PENDING",
+          "nominal_start": 0.0,
+          "nominal_end": 420.0,
+          "boundary_adjusted": false,
+          "boundary_adjustment_seconds": 0.0,
+          "boundary_adjustment_reason": "single_part_complete"
+        }
+      ],
+      "speech_aware_ok": true,
+      "speech_aware_errors": [],
+      "speech_aware_parts": [
+        {
+          "part": 1,
+          "start": 0.0,
+          "end": 420.0,
+          "duration": 420.0,
+          "file": "dubbed_part_01.mp4",
+          "validation_status": "PENDING",
+          "nominal_start": 0.0,
+          "nominal_end": 420.0,
+          "boundary_adjusted": false,
+          "boundary_adjustment_seconds": 0.0,
+          "boundary_adjustment_reason": "single_part_complete"
+        }
+      ],
+      "max_part_dur_s": 420.0
+    },
+    "15m": {
+      "duration_s": 900.0,
+      "nominal_ok": true,
+      "nominal_errors": [],
+      "nominal_parts": [
+        {
+          "part": 1,
+          "start": 0.0,
+          "end": 600.0,
+          "duration": 600.0,
+          "file": "dubbed_part_01.mp4",
+          "validation_status": "PENDING",
+          "nominal_start": 0.0,
+          "nominal_end": 600.0,
+          "boundary_adjusted": false,
+          "boundary_adjustment_seconds": 0.0,
+          "boundary_adjustment_reason": "exact_nominal_boundary"
+        },
+        {
+          "part": 2,
+          "start": 600.0,
+          "end": 900.0,
+          "duration": 300.0,
+          "file": "dubbed_part_02.mp4",
+          "validation_status": "PENDING",
+          "nominal_start": 600.0,
+          "nominal_end": 900.0,
+          "boundary_adjusted": false,
+          "boundary_adjustment_seconds": 0.0,
+          "boundary_adjustment_reason": "exact_nominal_boundary"
+        }
+      ],
+      "speech_aware_ok": true,
+      "speech_aware_errors": [],
+      "speech_aware_parts": [
+        {
+          "part": 1,
+          "start": 0.0,
+          "end": 603.2,
+          "duration": 603.2,
+          "file": "dubbed_part_01.mp4",
+          "validation_status": "PENDING",
+          "nominal_start": 0.0,
+          "nominal_end": 600.0,
+          "boundary_adjusted": true,
+          "boundary_adjustment_seconds": 3.2,
+          "boundary_adjustment_reason": "snapped_to_straddling_sentence_end"
+        },
+        {
+          "part": 2,
+          "start": 603.2,
+          "end": 900.0,
+          "duration": 296.8,
+          "file": "dubbed_part_02.mp4",
+          "validation_status": "PENDING",
+          "nominal_start": 600.0,
+          "nominal_end": 900.0,
+          "boundary_adjusted": true,
+          "boundary_adjustment_seconds": 3.2,
+          "boundary_adjustment_reason": "snapped_to_straddling_sentence_end"
+        }
+      ],
+      "max_part_dur_s": 603.2
+    },
+    "22m": {
+      "duration_s": 1320.0,
+      "nominal_ok": true,
+      "nominal_errors": [],
+      "nominal_parts": [
+        {
+          "part": 1,
+          "start": 0.0,
+          "end": 600.0,
+          "duration": 600.0,
+          "file": "dubbed_part_01.mp4",
+          "validation_status": "PENDING",
+          "nominal_start": 0.0,
+          "nominal_end": 600.0,
+          "boundary_adjusted": false,
+          "boundary_adjustment_seconds": 0.0,
+          "boundary_adjustment_reason": "exact_nominal_boundary"
+        },
+        {
+          "part": 2,
+          "start": 600.0,
+          "end": 1200.0,
+          "duration": 600.0,
+          "file": "dubbed_part_02.mp4",
+          "validation_status": "PENDING",
+          "nominal_start": 600.0,
+          "nominal_end": 1200.0,
+          "boundary_adjusted": false,
+          "boundary_adjustment_seconds": 0.0,
+          "boundary_adjustment_reason": "exact_nominal_boundary"
+        },
+        {
+          "part": 3,
+          "start": 1200.0,
+          "end": 1320.0,
+          "duration": 120.0,
+          "file": "dubbed_part_03.mp4",
+          "validation_status": "PENDING",
+          "nominal_start": 1200.0,
+          "nominal_end": 1320.0,
+          "boundary_adjusted": false,
+          "boundary_adjustment_seconds": 0.0,
+          "boundary_adjustment_reason": "exact_nominal_boundary"
+        }
+      ],
+      "speech_aware_ok": true,
+      "speech_aware_errors": [],
+      "speech_aware_parts": [
+        {
+          "part": 1,
+          "start": 0.0,
+          "end": 603.2,
+          "duration": 603.2,
+          "file": "dubbed_part_01.mp4",
+          "validation_status": "PENDING",
+          "nominal_start": 0.0,
+          "nominal_end": 600.0,
+          "boundary_adjusted": true,
+          "boundary_adjustment_seconds": 3.2,
+          "boundary_adjustment_reason": "snapped_to_straddling_sentence_end"
+        },
+        {
+          "part": 2,
+          "start": 603.2,
+          "end": 1202.5,
+          "duration": 599.3,
+          "file": "dubbed_part_02.mp4",
+          "validation_status": "PENDING",
+          "nominal_start": 600.0,
+          "nominal_end": 1200.0,
+          "boundary_adjusted": true,
+          "boundary_adjustment_seconds": 2.5,
+          "boundary_adjustment_reason": "snapped_to_straddling_sentence_end"
+        },
+        {
+          "part": 3,
+          "start": 1202.5,
+          "end": 1320.0,
+          "duration": 117.5,
+          "file": "dubbed_part_03.mp4",
+          "validation_status": "PENDING",
+          "nominal_start": 1200.0,
+          "nominal_end": 1320.0,
+          "boundary_adjusted": true,
+          "boundary_adjustment_seconds": 2.5,
+          "boundary_adjustment_reason": "snapped_to_straddling_sentence_end"
+        }
+      ],
+      "max_part_dur_s": 603.2
+    },
+    "25m": {
+      "duration_s": 1500.0,
+      "nominal_ok": true,
+      "nominal_errors": [],
+      "nominal_parts": [
+        {
+          "part": 1,
+          "start": 0.0,
+          "end": 600.0,
+          "duration": 600.0,
+          "file": "dubbed_part_01.mp4",
+          "validation_status": "PENDING",
+          "nominal_start": 0.0,
+          "nominal_end": 600.0,
+          "boundary_adjusted": false,
+          "boundary_adjustment_seconds": 0.0,
+          "boundary_adjustment_reason": "exact_nominal_boundary"
+        },
+        {
+          "part": 2,
+          "start": 600.0,
+          "end": 1200.0,
+          "duration": 600.0,
+          "file": "dubbed_part_02.mp4",
+          "validation_status": "PENDING",
+          "nominal_start": 600.0,
+          "nominal_end": 1200.0,
+          "boundary_adjusted": false,
+          "boundary_adjustment_seconds": 0.0,
+          "boundary_adjustment_reason": "exact_nominal_boundary"
+        },
+        {
+          "part": 3,
+          "start": 1200.0,
+          "end": 1500.0,
+          "duration": 300.0,
+          "file": "dubbed_part_03.mp4",
+          "validation_status": "PENDING",
+          "nominal_start": 1200.0,
+          "nominal_end": 1500.0,
+          "boundary_adjusted": false,
+          "boundary_adjustment_seconds": 0.0,
+          "boundary_adjustment_reason": "exact_nominal_boundary"
+        }
+      ],
+      "speech_aware_ok": true,
+      "speech_aware_errors": [],
+      "speech_aware_parts": [
+        {
+          "part": 1,
+          "start": 0.0,
+          "end": 603.2,
+          "duration": 603.2,
+          "file": "dubbed_part_01.mp4",
+          "validation_status": "PENDING",
+          "nominal_start": 0.0,
+          "nominal_end": 600.0,
+          "boundary_adjusted": true,
+          "boundary_adjustment_seconds": 3.2,
+          "boundary_adjustment_reason": "snapped_to_straddling_sentence_end"
+        },
+        {
+          "part": 2,
+          "start": 603.2,
+          "end": 1202.5,
+          "duration": 599.3,
+          "file": "dubbed_part_02.mp4",
+          "validation_status": "PENDING",
+          "nominal_start": 600.0,
+          "nominal_end": 1200.0,
+          "boundary_adjusted": true,
+          "boundary_adjustment_seconds": 2.5,
+          "boundary_adjustment_reason": "snapped_to_straddling_sentence_end"
+        },
+        {
+          "part": 3,
+          "start": 1202.5,
+          "end": 1500.0,
+          "duration": 297.5,
+          "file": "dubbed_part_03.mp4",
+          "validation_status": "PENDING",
+          "nominal_start": 1200.0,
+          "nominal_end": 1500.0,
+          "boundary_adjusted": true,
+          "boundary_adjustment_seconds": 2.5,
+          "boundary_adjustment_reason": "snapped_to_straddling_sentence_end"
+        }
+      ],
+      "max_part_dur_s": 603.2
+    }
+  },
+  "real_14m_ffmpeg_split_check": {
+    "source_file": "D:\\projects\\DubSync AI\\uploads\\youtube_ffc7eeddf121.mp4",
+    "source_duration_s": 853.77,
+    "partition_integrity_ok": true,
+    "partition_errors": [],
+    "manifest_path": "C:\\Users\\User\\dubsync_voice\\work\\phase6_validation\\real_14m_split\\manifest.json",
+    "parts": [
+      {
+        "part": 1,
+        "file": "C:\\Users\\User\\dubsync_voice\\work\\phase6_validation\\real_14m_split\\dubbed_part_01.mp4",
+        "expected_start_s": 0.0,
+        "expected_end_s": 600.0,
+        "expected_duration_s": 600.0,
+        "actual_duration_s": 600.07,
+        "size_bytes": 22499075,
+        "has_video": true,
+        "has_audio": true,
+        "decodable": true,
+        "decode_error": "",
+        "elapsed_s": 3.22
+      },
+      {
+        "part": 2,
+        "file": "C:\\Users\\User\\dubsync_voice\\work\\phase6_validation\\real_14m_split\\dubbed_part_02.mp4",
+        "expected_start_s": 600.0,
+        "expected_end_s": 853.77,
+        "expected_duration_s": 253.77,
+        "actual_duration_s": 259.78,
+        "size_bytes": 9579844,
+        "has_video": true,
+        "has_audio": true,
+        "decodable": true,
+        "decode_error": "",
+        "elapsed_s": 1.46
+      }
+    ],
+    "sum_actual_duration_s": 859.85,
+    "all_parts_playable": true
+  },
+  "live_profile_comparison": {
+    "balanced": {
+      "hi": {
+        "status": "PASS",
+        "expected_config": "C4_refcache_bf16_nfe16",
+        "configs_used": [
+          "C4_refcache_bf16_nfe16"
+        ],
+        "job_id": "2be006db-2a56-4b8b-a022-26c13e17f944",
+        "error": null,
+        "indicf5_segments": 3,
+        "fallback_segments": 0,
+        "elapsed_s": 33.96,
+        "full_pipeline_rtf": 3.339,
+        "tts_stage_s": 7.653,
+        "isolated_tts_rtf_mean": 0.5278,
+        "isolated_tts_rtf_range": [
+          0.3924,
+          0.618
+        ],
+        "max_overlap_duration_s": 0.0,
+        "mae_ms": 199.7,
+        "av_drift_s": 0.0,
+        "clipped_samples": 0,
+        "saved_mp4": "C:\\Users\\User\\dubsync_voice\\work\\phase6_validation\\p6_balanced_hi_10s.mp4",
+        "mp4_bytes": 389218,
+        "gpu_pre": {
+          "temp_c": 50,
+          "vram_used_mb": 1536,
+          "vram_total_mb": 6144,
+          "gpu_util_pct": 0
+        },
+        "gpu_post": {
+          "temp_c": 53,
+          "vram_used_mb": 1842,
+          "vram_total_mb": 6144,
+          "gpu_util_pct": 0
+        }
+      },
+      "kn": {
+        "status": "PASS",
+        "expected_config": "C4_refcache_bf16_nfe16",
+        "configs_used": [
+          "C4_refcache_bf16_nfe16"
+        ],
+        "job_id": "5b8e0304-dd65-4fdc-b87d-440ea25fdbc9",
+        "error": null,
+        "indicf5_segments": 3,
+        "fallback_segments": 0,
+        "elapsed_s": 16.65,
+        "full_pipeline_rtf": 1.637,
+        "tts_stage_s": 5.4,
+        "isolated_tts_rtf_mean": 0.4215,
+        "isolated_tts_rtf_range": [
+          0.3624,
+          0.5195
+        ],
+        "max_overlap_duration_s": 0.0,
+        "mae_ms": 605.7,
+        "av_drift_s": 0.0,
+        "clipped_samples": 0,
+        "saved_mp4": "C:\\Users\\User\\dubsync_voice\\work\\phase6_validation\\p6_balanced_kn_10s.mp4",
+        "mp4_bytes": 389477,
+        "gpu_pre": {
+          "temp_c": 51,
+          "vram_used_mb": 1842,
+          "vram_total_mb": 6144,
+          "gpu_util_pct": 0
+        },
+        "gpu_post": {
+          "temp_c": 60,
+          "vram_used_mb": 1842,
+          "vram_total_mb": 6144,
+          "gpu_util_pct": 0
+        }
+      }
+    },
+    "high": {
+      "hi": {
+        "status": "PASS",
+        "expected_config": "C3_refcache_bf16_nfe24",
+        "configs_used": [
+          "C3_refcache_bf16_nfe24"
+        ],
+        "job_id": "731524f8-8ad9-482d-8650-493368a5faad",
+        "error": null,
+        "indicf5_segments": 3,
+        "fallback_segments": 0,
+        "elapsed_s": 24.44,
+        "full_pipeline_rtf": 2.403,
+        "tts_stage_s": 12.929,
+        "isolated_tts_rtf_mean": 0.6986,
+        "isolated_tts_rtf_range": [
+          0.5311,
+          0.9842
+        ],
+        "max_overlap_duration_s": 0.0,
+        "mae_ms": 199.7,
+        "av_drift_s": 0.0,
+        "clipped_samples": 0,
+        "saved_mp4": "C:\\Users\\User\\dubsync_voice\\work\\phase6_validation\\p6_high_hi_10s.mp4",
+        "mp4_bytes": 390360,
+        "gpu_pre": {
+          "temp_c": 54,
+          "vram_used_mb": 1842,
+          "vram_total_mb": 6144,
+          "gpu_util_pct": 0
+        },
+        "gpu_post": {
+          "temp_c": 61,
+          "vram_used_mb": 1842,
+          "vram_total_mb": 6144,
+          "gpu_util_pct": 0
+        }
+      },
+      "kn": {
+        "status": "PASS",
+        "expected_config": "C3_refcache_bf16_nfe24",
+        "configs_used": [
+          "C3_refcache_bf16_nfe24"
+        ],
+        "job_id": "dbb3fc4b-f9b2-45d3-b46f-8238abe385c1",
+        "error": null,
+        "indicf5_segments": 3,
+        "fallback_segments": 0,
+        "elapsed_s": 30.36,
+        "full_pipeline_rtf": 2.985,
+        "tts_stage_s": 18.193,
+        "isolated_tts_rtf_mean": 0.6767,
+        "isolated_tts_rtf_range": [
+          0.5412,
+          0.8715
+        ],
+        "max_overlap_duration_s": 0.0,
+        "mae_ms": 605.7,
+        "av_drift_s": 0.0,
+        "clipped_samples": 0,
+        "saved_mp4": "C:\\Users\\User\\dubsync_voice\\work\\phase6_validation\\p6_high_kn_10s.mp4",
+        "mp4_bytes": 388582,
+        "gpu_pre": {
+          "temp_c": 55,
+          "vram_used_mb": 1842,
+          "vram_total_mb": 6144,
+          "gpu_util_pct": 0
+        },
+        "gpu_post": {
+          "temp_c": 61,
+          "vram_used_mb": 1842,
+          "vram_total_mb": 6144,
+          "gpu_util_pct": 0
+        }
+      }
+    },
+    "max_quality": {
+      "hi": {
+        "status": "PASS",
+        "expected_config": "C2_refcache_bf16_nfe32",
+        "configs_used": [
+          "C2_refcache_bf16_nfe32"
+        ],
+        "job_id": "32bcce38-1e6a-4410-9277-ab20c545c107",
+        "error": null,
+        "indicf5_segments": 3,
+        "fallback_segments": 0,
+        "elapsed_s": 32.28,
+        "full_pipeline_rtf": 3.174,
+        "tts_stage_s": 20.426,
+        "isolated_tts_rtf_mean": 0.9332,
+        "isolated_tts_rtf_range": [
+          0.6974,
+          1.277
+        ],
+        "max_overlap_duration_s": 0.0,
+        "mae_ms": 199.7,
+        "av_drift_s": 0.0,
+        "clipped_samples": 0,
+        "saved_mp4": "C:\\Users\\User\\dubsync_voice\\work\\phase6_validation\\p6_max_quality_hi_10s.mp4",
+        "mp4_bytes": 389246,
+        "gpu_pre": {
+          "temp_c": 55,
+          "vram_used_mb": 1842,
+          "vram_total_mb": 6144,
+          "gpu_util_pct": 0
+        },
+        "gpu_post": {
+          "temp_c": 61,
+          "vram_used_mb": 1842,
+          "vram_total_mb": 6144,
+          "gpu_util_pct": 0
+        }
+      },
+      "kn": {
+        "status": "PASS",
+        "expected_config": "C2_refcache_bf16_nfe32",
+        "configs_used": [
+          "C2_refcache_bf16_nfe32"
+        ],
+        "job_id": "6be70cdd-1cae-4737-a799-d3cdb701f08e",
+        "error": null,
+        "indicf5_segments": 3,
+        "fallback_segments": 0,
+        "elapsed_s": 31.5,
+        "full_pipeline_rtf": 3.097,
+        "tts_stage_s": 20.297,
+        "isolated_tts_rtf_mean": 0.871,
+        "isolated_tts_rtf_range": [
+          0.7075,
+          1.1135
+        ],
+        "max_overlap_duration_s": 0.0,
+        "mae_ms": 605.7,
+        "av_drift_s": 0.0,
+        "clipped_samples": 0,
+        "saved_mp4": "C:\\Users\\User\\dubsync_voice\\work\\phase6_validation\\p6_max_quality_kn_10s.mp4",
+        "mp4_bytes": 389373,
+        "gpu_pre": {
+          "temp_c": 56,
+          "vram_used_mb": 1842,
+          "vram_total_mb": 6144,
+          "gpu_util_pct": 0
+        },
+        "gpu_post": {
+          "temp_c": 62,
+          "vram_used_mb": 1842,
+          "vram_total_mb": 6144,
+          "gpu_util_pct": 0
+        }
+      }
+    }
+  },
+  "worker_startup": {
+    "state": "READY",
+    "checkpoint_revision": "fb652a96e508091045890dae5bb99fe511facbcf",
+    "temp_c": 50
+  },
+  "worker_shutdown_exit_code": 0,
+  "elapsed_total_s": 218.36,
+  "all_passed": true
+}

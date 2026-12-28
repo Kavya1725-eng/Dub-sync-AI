@@ -1,0 +1,86 @@
+# DubSync AI - Dataset Configuration & Licensing Controls
+# Module: config/datasets.yaml
+
+datasets:
+  kathbath:
+    enabled: true
+    description: "AI4Bharat IndicSUPERB Kathbath Hindi and Kannada speech corpus"
+    official_source: "https://github.com/AI4Bharat/indicSUPERB"
+    license: "CC-BY-4.0"
+    commercial_status: "COMMERCIALLY_CLEARED"
+    languages:
+      - hi
+      - kn
+    gender_metadata_supported: true
+    max_download_size_mb: 100
+    cache_dir: "temp/datasets/cache/kathbath"
+    evaluation_only: true
+
+  indic_tts:
+    enabled: true
+    description: "AI4Bharat Indic-TTS speech synthesis models and reference audio"
+    official_source: "https://github.com/AI4Bharat/Indic-TTS"
+    license: "MIT / CC-BY-4.0"
+    commercial_status: "COMMERCIALLY_CLEARED"
+    languages:
+      - hi
+      - kn
+    voices:
+      hi_male: "hi_male_01"
+      hi_female: "hi_female_01"
+      kn_male: "kn_male_01"
+      kn_female: "kn_female_01"
+    cache_dir: "temp/datasets/cache/indic_tts"
+    evaluation_only: false
+
+  vistaar_asr:
+    enabled: true
+    description: "AI4Bharat Vistaar Indian English and Indic ASR benchmark slices"
+    official_source: "https://github.com/AI4Bharat/vistaar"
+    license: "CC-BY-4.0"
+    commercial_status: "COMMERCIALLY_CLEARED"
+    languages:
+      - en
+      - hi
+      - kn
+    cache_dir: "temp/datasets/cache/vistaar"
+    evaluation_only: true
+
+  flores200:
+    enabled: true
+    description: "FLORES-200 multilingual machine translation evaluation benchmark"
+    official_source: "https://huggingface.co/datasets/facebook/flores"
+    license: "CC-BY-SA-4.0"
+    commercial_status: "COMMERCIALLY_CLEARED"
+    languages:
+      - en
+      - hi
+      - kn
+    cache_dir: "temp/datasets/cache/flores200"
+    evaluation_only: true
+
+  lrs2:
+    enabled: false
+    description: "Oxford BBC Lip Reading Sentences 2 (Wav2Lip training corpus)"
+    official_source: "https://www.robots.ox.ac.uk/~vgg/data/lip_reading/lrs2.html"
+    license: "Non-Commercial Academic Research License"
+    commercial_status: "COMMERCIAL_USE_REVIEW_REQUIRED"
+    requires_license_review: true
+    evaluation_only: true
+
+  ami_diarization:
+    enabled: true
+    description: "AMI Meeting Corpus for Multi-Speaker Diarization evaluation"
+    official_source: "https://groups.inf.ed.ac.uk/ami/corpus/"
+    license: "CC-BY-4.0"
+    commercial_status: "COMMERCIALLY_CLEARED"
+    languages:
+      - en
+    cache_dir: "temp/datasets/cache/ami"
+    evaluation_only: true
+
+storage:
+  manifests_dir: "temp/datasets/manifests"
+  metadata_dir: "temp/datasets/metadata"
+  cache_dir: "temp/datasets/cache"
+  auto_download_large_training_splits: false

@@ -1,0 +1,321 @@
+{
+  "verified_at": "2026-12-27T00:40:47",
+  "model_id": "ai4bharat/IndicF5",
+  "revision_sha": "fb652a96e508091045890dae5bb99fe511facbcf",
+  "hf_account": "KavyaJoijode",
+  "hf_token_path": "C:\\Users\\User\\.cache\\huggingface\\token",
+  "hf_cache_dir": "C:\\Users\\User\\dubsync_voice\\hf_cache",
+  "torch_compile_disable": "1",
+  "files": {
+    "model_safetensors": {
+      "path": "C:\\Users\\User\\dubsync_voice\\hf_cache\\hub\\models--ai4bharat--IndicF5\\snapshots\\fb652a96e508091045890dae5bb99fe511facbcf\\model.safetensors",
+      "bytes": 1402789408,
+      "expected_bytes": 1402789408,
+      "size_match": true
+    },
+    "config_json": {
+      "path": "C:\\Users\\User\\dubsync_voice\\hf_cache\\hub\\models--ai4bharat--IndicF5\\snapshots\\fb652a96e508091045890dae5bb99fe511facbcf\\config.json",
+      "bytes": 350
+    },
+    "model_py": {
+      "path": "C:\\Users\\User\\dubsync_voice\\hf_cache\\hub\\models--ai4bharat--IndicF5\\snapshots\\fb652a96e508091045890dae5bb99fe511facbcf\\model.py",
+      "bytes": 5774
+    },
+    "vocab_txt": {
+      "path": "C:\\Users\\User\\dubsync_voice\\hf_cache\\hub\\models--ai4bharat--IndicF5\\snapshots\\fb652a96e508091045890dae5bb99fe511facbcf\\checkpoints\\vocab.txt",
+      "bytes": 11283
+    },
+    "vocos_config_yaml": {
+      "path": "C:\\Users\\User\\dubsync_voice\\hf_cache\\hub\\models--charactr--vocos-mel-24khz\\snapshots\\0feb3fdd929bcd6649e0e7c5a688cf7dd012ef21\\config.yaml",
+      "bytes": 461
+    },
+    "vocos_pytorch_model_bin": {
+      "path": "C:\\Users\\User\\dubsync_voice\\hf_cache\\hub\\models--charactr--vocos-mel-24khz\\snapshots\\0feb3fdd929bcd6649e0e7c5a688cf7dd012ef21\\pytorch_model.bin",
+      "bytes": 54365991
+    }
+  },
+  "strict_verification": {
+    "status": "PASS",
+    "ckpt_tensor_count": 447,
+    "model_tensor_count": 447,
+    "missing_keys": [],
+    "unexpected_keys": [],
+    "extra_model_keys": [],
+    "shape_mismatches": [],
+    "dtype_mismatches": [],
+    "max_abs_diff_all_tensors": 0.0,
+    "affected_16_tensors": {
+      "ema_model._orig_mod.transformer.text_embed.text_blocks.0.grn.beta": {
+        "shape": [
+          1,
+          1,
+          1024
+        ],
+        "dtype": "torch.float32",
+        "pre_reload_max_abs_diff": 0.123781532,
+        "post_reload_max_abs_diff": 0.0
+      },
+      "ema_model._orig_mod.transformer.text_embed.text_blocks.0.grn.gamma": {
+        "shape": [
+          1,
+          1,
+          1024
+        ],
+        "dtype": "torch.float32",
+        "pre_reload_max_abs_diff": 0.27334711,
+        "post_reload_max_abs_diff": 0.0
+      },
+      "ema_model._orig_mod.transformer.text_embed.text_blocks.1.grn.beta": {
+        "shape": [
+          1,
+          1,
+          1024
+        ],
+        "dtype": "torch.float32",
+        "pre_reload_max_abs_diff": 0.096660063,
+        "post_reload_max_abs_diff": 0.0
+      },
+      "ema_model._orig_mod.transformer.text_embed.text_blocks.1.grn.gamma": {
+        "shape": [
+          1,
+          1,
+          1024
+        ],
+        "dtype": "torch.float32",
+        "pre_reload_max_abs_diff": 0.321738005,
+        "post_reload_max_abs_diff": 0.0
+      },
+      "ema_model._orig_mod.transformer.text_embed.text_blocks.2.grn.beta": {
+        "shape": [
+          1,
+          1,
+          1024
+        ],
+        "dtype": "torch.float32",
+        "pre_reload_max_abs_diff": 0.092683338,
+        "post_reload_max_abs_diff": 0.0
+      },
+      "ema_model._orig_mod.transformer.text_embed.text_blocks.2.grn.gamma": {
+        "shape": [
+          1,
+          1,
+          1024
+        ],
+        "dtype": "torch.float32",
+        "pre_reload_max_abs_diff": 0.255381584,
+        "post_reload_max_abs_diff": 0.0
+      },
+      "ema_model._orig_mod.transformer.text_embed.text_blocks.3.grn.beta": {
+        "shape": [
+          1,
+          1,
+          1024
+        ],
+        "dtype": "torch.float32",
+        "pre_reload_max_abs_diff": 0.100355074,
+        "post_reload_max_abs_diff": 0.0
+      },
+      "ema_model._orig_mod.transformer.text_embed.text_blocks.3.grn.gamma": {
+        "shape": [
+          1,
+          1,
+          1024
+        ],
+        "dtype": "torch.float32",
+        "pre_reload_max_abs_diff": 0.263437092,
+        "post_reload_max_abs_diff": 0.0
+      },
+      "vocoder._orig_mod.backbone.convnext.0.gamma": {
+        "shape": [
+          512
+        ],
+        "dtype": "torch.float32",
+        "pre_reload_max_abs_diff": 0.0,
+        "post_reload_max_abs_diff": 0.0
+      },
+      "vocoder._orig_mod.backbone.convnext.1.gamma": {
+        "shape": [
+          512
+        ],
+        "dtype": "torch.float32",
+        "pre_reload_max_abs_diff": 0.0,
+        "post_reload_max_abs_diff": 0.0
+      },
+      "vocoder._orig_mod.backbone.convnext.2.gamma": {
+        "shape": [
+          512
+        ],
+        "dtype": "torch.float32",
+        "pre_reload_max_abs_diff": 0.0,
+        "post_reload_max_abs_diff": 0.0
+      },
+      "vocoder._orig_mod.backbone.convnext.3.gamma": {
+        "shape": [
+          512
+        ],
+        "dtype": "torch.float32",
+        "pre_reload_max_abs_diff": 0.0,
+        "post_reload_max_abs_diff": 0.0
+      },
+      "vocoder._orig_mod.backbone.convnext.4.gamma": {
+        "shape": [
+          512
+        ],
+        "dtype": "torch.float32",
+        "pre_reload_max_abs_diff": 0.0,
+        "post_reload_max_abs_diff": 0.0
+      },
+      "vocoder._orig_mod.backbone.convnext.5.gamma": {
+        "shape": [
+          512
+        ],
+        "dtype": "torch.float32",
+        "pre_reload_max_abs_diff": 0.0,
+        "post_reload_max_abs_diff": 0.0
+      },
+      "vocoder._orig_mod.backbone.convnext.6.gamma": {
+        "shape": [
+          512
+        ],
+        "dtype": "torch.float32",
+        "pre_reload_max_abs_diff": 0.0,
+        "post_reload_max_abs_diff": 0.0
+      },
+      "vocoder._orig_mod.backbone.convnext.7.gamma": {
+        "shape": [
+          512
+        ],
+        "dtype": "torch.float32",
+        "pre_reload_max_abs_diff": 0.0,
+        "post_reload_max_abs_diff": 0.0
+      }
+    }
+  },
+  "load_time_s": 7.965,
+  "model_devices": {
+    "wrapper": "cuda:0",
+    "ema_model": "cuda:0",
+    "vocoder": "cuda:0"
+  },
+  "post_load_vram_mb": {
+    "allocated": 1346.0,
+    "reserved": 1372.0
+  },
+  "reference_conditioning": {
+    "wav_path": "D:\\projects\\DubSync AI\\temp\\IndicF5_repo\\prompts\\PAN_F_HAPPY_00001.wav",
+    "language": "pa (Punjabi, Gurmukhi)",
+    "conditioning_type": "CROSS-LINGUAL (Punjabi ref used for Hindi and Kannada)",
+    "native_hi_or_kn_ref_used": false
+  },
+  "smoke_tests": [
+    {
+      "lang": "hi",
+      "bucket": "short",
+      "slot_s": 1.06,
+      "text_raw": "एक बड़ी गलती",
+      "text_norm": "एक बड़ी गलती",
+      "wav_path": "C:\\Users\\User\\dubsync_voice\\work\\audio\\indicf5_verify_smoke\\hi_seg00_short.wav",
+      "wall_s": 10.557,
+      "rtf": 10.997,
+      "has_nan": false,
+      "has_inf": false,
+      "peak_vram_alloc_mb": 1397.1,
+      "peak_vram_reserved_mb": 1430.0,
+      "gpu_smi": {
+        "gpu_util_pct": 0,
+        "vram_used_mb": 1535,
+        "vram_free_mb": 4467,
+        "temp_c": 51,
+        "power_w": 3.12
+      },
+      "wav_check": {
+        "decodable": true,
+        "sample_rate": 24000,
+        "channels": 1,
+        "sampwidth": 2,
+        "frames": 23040
+      },
+      "metrics": {
+        "path": "C:\\Users\\User\\dubsync_voice\\work\\audio\\indicf5_verify_smoke\\hi_seg00_short.wav",
+        "native_sr": 24000,
+        "channels": 1,
+        "duration_s": 0.96,
+        "is_finite": true,
+        "peak": 0.6664,
+        "rms": 0.1001,
+        "crest_db": 16.47,
+        "clipped_samples": 0,
+        "clipped": false,
+        "lead_sil_s": 0.16,
+        "trail_sil_s": 0.0,
+        "active_speech_ratio": 0.7263,
+        "dynamic_range_db_p95_p10": 68.25,
+        "rolloff95_hz": 8273.4,
+        "energy_above_4k_pct": 0.29,
+        "energy_above_8k_pct": 0.027,
+        "spectral_flatness_med": 0.001913,
+        "voiced_ratio": 0.77,
+        "f0_mean_hz": 195.73,
+        "f0_median_hz": 188.3,
+        "f0_std_semitones": 2.528,
+        "f0_range_semitones_p5_p95": 7.98
+      }
+    },
+    {
+      "lang": "kn",
+      "bucket": "short",
+      "slot_s": 1.52,
+      "text_raw": "ಚುನಾವಣಾ ಪ್ರಚಾರ ನಡೆಯುತ್ತಿತ್ತು.",
+      "text_norm": "ಚುನಾವಣಾ ಪ್ರಚಾರ ನಡೆಯುತ್ತಿತ್ತು.",
+      "wav_path": "C:\\Users\\User\\dubsync_voice\\work\\audio\\indicf5_verify_smoke\\kn_seg00_short.wav",
+      "wall_s": 10.709,
+      "rtf": 4.346,
+      "has_nan": false,
+      "has_inf": false,
+      "peak_vram_alloc_mb": 1404.2,
+      "peak_vram_reserved_mb": 1432.0,
+      "gpu_smi": {
+        "gpu_util_pct": 99,
+        "vram_used_mb": 1537,
+        "vram_free_mb": 4465,
+        "temp_c": 73,
+        "power_w": 74.72
+      },
+      "wav_check": {
+        "decodable": true,
+        "sample_rate": 24000,
+        "channels": 1,
+        "sampwidth": 2,
+        "frames": 59136
+      },
+      "metrics": {
+        "path": "C:\\Users\\User\\dubsync_voice\\work\\audio\\indicf5_verify_smoke\\kn_seg00_short.wav",
+        "native_sr": 24000,
+        "channels": 1,
+        "duration_s": 2.464,
+        "is_finite": true,
+        "peak": 0.811,
+        "rms": 0.1,
+        "crest_db": 18.18,
+        "clipped_samples": 0,
+        "clipped": false,
+        "lead_sil_s": 0.56,
+        "trail_sil_s": 0.014,
+        "active_speech_ratio": 0.6286,
+        "dynamic_range_db_p95_p10": 46.65,
+        "rolloff95_hz": 7418.0,
+        "energy_above_4k_pct": 0.807,
+        "energy_above_8k_pct": 0.272,
+        "spectral_flatness_med": 0.001008,
+        "voiced_ratio": 0.665,
+        "f0_mean_hz": 232.93,
+        "f0_median_hz": 223.93,
+        "f0_std_semitones": 3.963,
+        "f0_range_semitones_p5_p95": 12.0
+      }
+    }
+  ],
+  "disk_free_c_gib": 81.32,
+  "full_benchmark_run": false,
+  "ready_for_full_benchmark": true
+}

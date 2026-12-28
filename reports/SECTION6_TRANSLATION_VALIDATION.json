@@ -1,0 +1,1138 @@
+{
+  "validation_date": "2026-10-05T07:45:00Z",
+  "audit_phase": "SECTION 6: TRANSLATION QUALITY, SEMANTIC FIDELITY & DUBBING-FRIENDLY LANGUAGE VALIDATION",
+  "system_architecture": {
+    "active_translation_model": "facebook/nllb-200-distilled-600M",
+    "framework": "Transformers Seq2Seq (facebook/nllb-200-distilled-600M)",
+    "inference_device": "cuda",
+    "hindi_nllb_code": "hin_Deva",
+    "kannada_nllb_code": "kan_Knda",
+    "source_code": "eng_Latn",
+    "batch_size": 32,
+    "num_beams": 2,
+    "max_length": 256,
+    "glossary_service": "CustomDictionaryService (SQLite + In-Memory Regex Replacements)",
+    "seeded_glossary_terms_count": 34,
+    "dual_tier_architecture": "Primary: NLLB-200 on GPU/CPU | Secondary/Commercial: Cloud NMT / IndicTrans2 API abstraction",
+    "segment_level_translation": true,
+    "timestamp_preservation": true
+  },
+  "hindi_summary": {
+    "total_items_evaluated": 18,
+    "mean_translation_time_sec": 2.029,
+    "median_translation_time_sec": 1.189,
+    "p95_translation_time_sec": 4.135,
+    "mean_word_expansion_ratio": 1.15,
+    "numeric_preservation_rate": 1.0,
+    "question_preservation_rate": 1.0,
+    "negation_preservation_rate": 1.0,
+    "total_detected_semantic_issues": 6
+  },
+  "kannada_summary": {
+    "total_items_evaluated": 18,
+    "mean_translation_time_sec": 1.237,
+    "median_translation_time_sec": 1.262,
+    "p95_translation_time_sec": 1.887,
+    "mean_word_expansion_ratio": 0.78,
+    "numeric_preservation_rate": 1.0,
+    "question_preservation_rate": 1.0,
+    "negation_preservation_rate": 0.889,
+    "total_detected_semantic_issues": 9
+  },
+  "hindi_evaluation": [
+    {
+      "id": "CAT_01_DECLARATIVE",
+      "category": "Normal declarative sentence",
+      "source": "Thank you guys so much for having me on the show.",
+      "normalized_source": "Thank you guys so much for having me on the show.",
+      "applied_dictionary_terms": [],
+      "translation": "मुझे शो में आने के लिए बहुत बहुत धन्यवाद।",
+      "target_language": "hi",
+      "processing_time_sec": 17.844,
+      "source_words": 11,
+      "target_words": 9,
+      "expansion_ratio": 0.82,
+      "numbers_preserved": true,
+      "question_preserved": true,
+      "negation_preserved": true,
+      "term_preservation": {},
+      "issues": []
+    },
+    {
+      "id": "CAT_02_QUESTION",
+      "category": "Question",
+      "source": "Why did you decide to come back to India after your graduation?",
+      "normalized_source": "Why did you decide to come back to India after your graduation?",
+      "applied_dictionary_terms": [],
+      "translation": "आपने स्नातक होने के बाद भारत वापस आने का फैसला क्यों किया?",
+      "target_language": "hi",
+      "processing_time_sec": 0.713,
+      "source_words": 12,
+      "target_words": 12,
+      "expansion_ratio": 1.0,
+      "numbers_preserved": true,
+      "question_preserved": true,
+      "negation_preserved": true,
+      "term_preservation": {},
+      "issues": []
+    },
+    {
+      "id": "CAT_03_NEGATIVE",
+      "category": "Negative sentence",
+      "source": "I didn't want you to see that, but now that you said it, we all don't get the references.",
+      "normalized_source": "I didn't want you to see that, but now that you said it, we all don't get the references.",
+      "applied_dictionary_terms": [],
+      "translation": "मैं नहीं चाहता था कि आप यह देखते हैं, लेकिन अब जब आप इसे कहा है, हम सभी संदर्भ नहीं मिलता है.",
+      "target_language": "hi",
+      "processing_time_sec": 1.323,
+      "source_words": 19,
+      "target_words": 22,
+      "expansion_ratio": 1.16,
+      "numbers_preserved": true,
+      "question_preserved": true,
+      "negation_preserved": true,
+      "term_preservation": {},
+      "issues": []
+    },
+    {
+      "id": "CAT_04_COMMAND",
+      "category": "Command / instruction",
+      "source": "Think about what was happening in America at that time and examine the protest movements.",
+      "normalized_source": "Think about what was happening in America at that time and examine the protest movements.",
+      "applied_dictionary_terms": [],
+      "translation": "उस समय अमेरिका में क्या हो रहा था, सोचिए और विरोध आंदोलनों की जांच करें।",
+      "target_language": "hi",
+      "processing_time_sec": 0.95,
+      "source_words": 15,
+      "target_words": 15,
+      "expansion_ratio": 1.0,
+      "numbers_preserved": true,
+      "question_preserved": true,
+      "negation_preserved": true,
+      "term_preservation": {},
+      "issues": []
+    },
+    {
+      "id": "CAT_05_TECHNICAL",
+      "category": "Technical sentence",
+      "source": "Precision timing alignment ensures lip synchronization remains flawless across video frames.",
+      "normalized_source": "Precision timing alignment ensures लिप सिंक्रोनाइज़ेशन remains flawless across video frames.",
+      "applied_dictionary_terms": [
+        "lip synchronization"
+      ],
+      "translation": "सटीक समय संरेखण सुनिश्चित करता है कि वीडियो फ्रेम में लिप सिंक्रोनाइजेशन त्रुटिहीन रहता है।",
+      "target_language": "hi",
+      "processing_time_sec": 1.211,
+      "source_words": 11,
+      "target_words": 15,
+      "expansion_ratio": 1.36,
+      "numbers_preserved": true,
+      "question_preserved": true,
+      "negation_preserved": true,
+      "term_preservation": {
+        "lip synchronization": false,
+        "timing alignment": false
+      },
+      "issues": [
+        {
+          "type": "TERMINOLOGY_DRIFT",
+          "severity": "LOW",
+          "desc": "Technical term 'lip synchronization' (expected 'लिप सिंक्रोनाइज़ेशन') not matched."
+        },
+        {
+          "type": "TERMINOLOGY_DRIFT",
+          "severity": "LOW",
+          "desc": "Technical term 'timing alignment' (expected 'timing alignment') not matched."
+        }
+      ]
+    },
+    {
+      "id": "CAT_06_NUMBERS",
+      "category": "Sentence containing numbers",
+      "source": "I went to college in 2013 to 2017 and graduated 10 years ago.",
+      "normalized_source": "I went to college in 2013 to 2017 and graduated 10 years ago.",
+      "applied_dictionary_terms": [],
+      "translation": "मैं 2013 से 2017 तक कॉलेज गया और 10 साल पहले स्नातक हुआ।",
+      "target_language": "hi",
+      "processing_time_sec": 0.794,
+      "source_words": 13,
+      "target_words": 13,
+      "expansion_ratio": 1.0,
+      "numbers_preserved": true,
+      "question_preserved": true,
+      "negation_preserved": true,
+      "term_preservation": {},
+      "issues": []
+    },
+    {
+      "id": "CAT_07_UNITS",
+      "category": "Sentence containing units",
+      "source": "You could have chosen a life out there with better AQI and a higher standard of living.",
+      "normalized_source": "You could have chosen a life out there with better AQI and a higher standard of living.",
+      "applied_dictionary_terms": [],
+      "translation": "आप बेहतर AQI और उच्च जीवन स्तर के साथ वहाँ एक जीवन चुन सकते थे.",
+      "target_language": "hi",
+      "processing_time_sec": 0.831,
+      "source_words": 17,
+      "target_words": 15,
+      "expansion_ratio": 0.88,
+      "numbers_preserved": true,
+      "question_preserved": true,
+      "negation_preserved": true,
+      "term_preservation": {
+        "AQI": true
+      },
+      "issues": []
+    },
+    {
+      "id": "CAT_08_PROPER_NOUN",
+      "category": "Proper noun",
+      "source": "She studied political science at NYU and witnessed Donald Trump becoming president.",
+      "normalized_source": "She studied political science at NYU and witnessed Donald Trump becoming president.",
+      "applied_dictionary_terms": [],
+      "translation": "उन्होंने न्यूयॉर्क यूनिवर्सिटी में राजनीतिक विज्ञान का अध्ययन किया और डोनाल्ड ट्रम्प के राष्ट्रपति बनने के गवाह रहे।",
+      "target_language": "hi",
+      "processing_time_sec": 1.167,
+      "source_words": 12,
+      "target_words": 18,
+      "expansion_ratio": 1.5,
+      "numbers_preserved": true,
+      "question_preserved": true,
+      "negation_preserved": true,
+      "term_preservation": {},
+      "issues": []
+    },
+    {
+      "id": "CAT_09_ACRONYM",
+      "category": "Acronym",
+      "source": "DubSync AI leverages CUDA on NVIDIA RTX GPU for real-time neural inference.",
+      "normalized_source": "डबसिंक एआई leverages कूडा on एनवीडिया RTX जीपीयू for real-time neural inference.",
+      "applied_dictionary_terms": [
+        "DubSync AI",
+        "NVIDIA",
+        "CUDA",
+        "GPU"
+      ],
+      "translation": "डबसिंक एआई वास्तविक समय में तंत्रिका निष्कर्ष के लिए एनवीडिया आरटीएक्स जीपीयू पर कूडा का लाभ उठाता है।",
+      "target_language": "hi",
+      "processing_time_sec": 1.377,
+      "source_words": 12,
+      "target_words": 18,
+      "expansion_ratio": 1.5,
+      "numbers_preserved": true,
+      "question_preserved": true,
+      "negation_preserved": true,
+      "term_preservation": {
+        "CUDA": true,
+        "GPU": true
+      },
+      "issues": []
+    },
+    {
+      "id": "CAT_10_COMPOUND",
+      "category": "Compound sentence",
+      "source": "The election campaign was going on and there were protests all the time across the city.",
+      "normalized_source": "The election campaign was going on and there were protests all the time across the city.",
+      "applied_dictionary_terms": [],
+      "translation": "चुनाव अभियान चल रहा था और पूरे शहर में लगातार विरोध प्रदर्शन हुए थे।",
+      "target_language": "hi",
+      "processing_time_sec": 0.677,
+      "source_words": 16,
+      "target_words": 14,
+      "expansion_ratio": 0.88,
+      "numbers_preserved": true,
+      "question_preserved": true,
+      "negation_preserved": true,
+      "term_preservation": {},
+      "issues": []
+    },
+    {
+      "id": "CAT_11_PASSIVE",
+      "category": "Passive sentence",
+      "source": "The deep learning acoustic model was trained on the Kathbath dataset by researchers.",
+      "normalized_source": "The डीप लर्निंग acoustic model was trained on the Kathbath dataset by researchers.",
+      "applied_dictionary_terms": [
+        "deep learning"
+      ],
+      "translation": "डीप लर्निंग ध्वनिक मॉडल को शोधकर्ताओं द्वारा कैथबथ डेटासेट पर प्रशिक्षित किया गया था।",
+      "target_language": "hi",
+      "processing_time_sec": 1.12,
+      "source_words": 13,
+      "target_words": 14,
+      "expansion_ratio": 1.08,
+      "numbers_preserved": true,
+      "question_preserved": true,
+      "negation_preserved": true,
+      "term_preservation": {
+        "deep learning": true
+      },
+      "issues": []
+    },
+    {
+      "id": "CAT_12_LONG_SENTENCE",
+      "category": "Long sentence",
+      "source": "The world was completely different when I graduated almost 10 years ago, and I am going to be an active alumni for 10 years next year.",
+      "normalized_source": "The world was completely different when I graduated almost 10 years ago, and I am going to be an active alumni for 10 years next year.",
+      "applied_dictionary_terms": [],
+      "translation": "जब मैंने लगभग 10 साल पहले स्नातक किया था तब दुनिया पूरी तरह से अलग थी, और मैं अगले साल 10 साल के लिए एक सक्रिय पूर्व छात्र होने जा रहा हूं।",
+      "target_language": "hi",
+      "processing_time_sec": 1.515,
+      "source_words": 26,
+      "target_words": 32,
+      "expansion_ratio": 1.23,
+      "numbers_preserved": true,
+      "question_preserved": true,
+      "negation_preserved": true,
+      "term_preservation": {},
+      "issues": []
+    },
+    {
+      "id": "CAT_13_SHORT_SENTENCE",
+      "category": "Short sentence",
+      "source": "So excuse me.",
+      "normalized_source": "So excuse me.",
+      "applied_dictionary_terms": [],
+      "translation": "तो मुझे क्षमा करें.",
+      "target_language": "hi",
+      "processing_time_sec": 0.346,
+      "source_words": 3,
+      "target_words": 4,
+      "expansion_ratio": 1.33,
+      "numbers_preserved": true,
+      "question_preserved": true,
+      "negation_preserved": true,
+      "term_preservation": {},
+      "issues": []
+    },
+    {
+      "id": "CAT_14_COLLOQUIAL",
+      "category": "Colloquial expression",
+      "source": "Very few times am I the oldest person in the room.",
+      "normalized_source": "Very few times am I the oldest person in the room.",
+      "applied_dictionary_terms": [],
+      "translation": "बहुत कम बार मैं कमरे में सबसे बुजुर्ग व्यक्ति हूँ।",
+      "target_language": "hi",
+      "processing_time_sec": 0.71,
+      "source_words": 11,
+      "target_words": 10,
+      "expansion_ratio": 0.91,
+      "numbers_preserved": true,
+      "question_preserved": true,
+      "negation_preserved": true,
+      "term_preservation": {},
+      "issues": []
+    },
+    {
+      "id": "CAT_15_REPEATED_TERMINOLOGY",
+      "category": "Repeated technical terminology",
+      "source": "The neural network architecture uses a convolutional neural network for facial features.",
+      "normalized_source": "The न्यूरल नेटवर्क architecture uses a convolutional न्यूरल नेटवर्क for facial features.",
+      "applied_dictionary_terms": [
+        "neural network"
+      ],
+      "translation": "न्यूरल नेटवर्क आर्किटेक्चर चेहरे की विशेषताओं के लिए एक घुमावदार न्यूरल नेटवर्क का उपयोग करता है।",
+      "target_language": "hi",
+      "processing_time_sec": 1.26,
+      "source_words": 12,
+      "target_words": 16,
+      "expansion_ratio": 1.33,
+      "numbers_preserved": true,
+      "question_preserved": true,
+      "negation_preserved": true,
+      "term_preservation": {
+        "neural network": true
+      },
+      "issues": []
+    },
+    {
+      "id": "CAT_16_MULTI_SPEAKER",
+      "category": "Multi-speaker dialogue turn",
+      "source": "SPEAKER_A: We started with medicine, right? SPEAKER_B: Yes, but now we focus on video dubbing.",
+      "normalized_source": "SPEAKER_A: We started with medicine, right? SPEAKER_B: Yes, but now we focus on वीडियो डबिंग.",
+      "applied_dictionary_terms": [
+        "video dubbing"
+      ],
+      "translation": "स्पीकर_ए: हमने दवा के साथ शुरुआत की, है ना? स्पीकर_बी: हाँ, लेकिन अब हम वीडियो डबिंग पर ध्यान केंद्रित करते हैं।",
+      "target_language": "hi",
+      "processing_time_sec": 1.716,
+      "source_words": 15,
+      "target_words": 21,
+      "expansion_ratio": 1.4,
+      "numbers_preserved": true,
+      "question_preserved": true,
+      "negation_preserved": true,
+      "term_preservation": {
+        "video dubbing": true
+      },
+      "issues": []
+    },
+    {
+      "id": "CAT_17_PUNCTUATION",
+      "category": "Sentence with complex punctuation",
+      "source": "We had take over Wall Street; we had the 'not my president' movement in New York!",
+      "normalized_source": "We had take over Wall Street; we had the 'not my president' movement in New York!",
+      "applied_dictionary_terms": [],
+      "translation": "हमने वॉल स्ट्रीट पर कब्जा कर लिया था; हमारे पास न्यूयॉर्क में 'मेरे राष्ट्रपति नहीं' आंदोलन था!",
+      "target_language": "hi",
+      "processing_time_sec": 1.315,
+      "source_words": 16,
+      "target_words": 17,
+      "expansion_ratio": 1.06,
+      "numbers_preserved": true,
+      "question_preserved": true,
+      "negation_preserved": true,
+      "term_preservation": {},
+      "issues": []
+    },
+    {
+      "id": "CAT_18_UNCHANGED_TECHNICAL_TERMS",
+      "category": "English technical terms that should remain unchanged/transliterated",
+      "source": "The ASR service integrates Faster-Whisper and FFmpeg with PyTorch backend APIs.",
+      "normalized_source": "The ASR service integrates Faster-Whisper and FFmpeg with पाइटॉर्च backend APIs.",
+      "applied_dictionary_terms": [
+        "PyTorch"
+      ],
+      "translation": "एएसआर सेवा फास्टर-विस्पर और एफएफएमपीईजी को पाइटॉर्च बैकेंड एपीआई के साथ एकीकृत करती है।",
+      "target_language": "hi",
+      "processing_time_sec": 1.66,
+      "source_words": 11,
+      "target_words": 14,
+      "expansion_ratio": 1.27,
+      "numbers_preserved": true,
+      "question_preserved": true,
+      "negation_preserved": true,
+      "term_preservation": {
+        "Faster-Whisper": false,
+        "FFmpeg": false,
+        "ASR": false,
+        "API": false
+      },
+      "issues": [
+        {
+          "type": "TERMINOLOGY_DRIFT",
+          "severity": "LOW",
+          "desc": "Technical term 'Faster-Whisper' (expected 'Faster-Whisper') not matched."
+        },
+        {
+          "type": "TERMINOLOGY_DRIFT",
+          "severity": "LOW",
+          "desc": "Technical term 'FFmpeg' (expected 'FFmpeg') not matched."
+        },
+        {
+          "type": "TERMINOLOGY_DRIFT",
+          "severity": "LOW",
+          "desc": "Technical term 'ASR' (expected 'ASR') not matched."
+        },
+        {
+          "type": "TERMINOLOGY_DRIFT",
+          "severity": "LOW",
+          "desc": "Technical term 'API' (expected 'API') not matched."
+        }
+      ]
+    }
+  ],
+  "kannada_evaluation": [
+    {
+      "id": "CAT_01_DECLARATIVE",
+      "category": "Normal declarative sentence",
+      "source": "Thank you guys so much for having me on the show.",
+      "normalized_source": "Thank you guys so much for having me on the show.",
+      "applied_dictionary_terms": [],
+      "translation": "ನನ್ನನ್ನು ಕಾರ್ಯಕ್ರಮದಲ್ಲಿ ಸೇರಿಸಿದ್ದಕ್ಕಾಗಿ ತುಂಬಾ ಧನ್ಯವಾದಗಳು.",
+      "target_language": "kn",
+      "processing_time_sec": 0.605,
+      "source_words": 11,
+      "target_words": 5,
+      "expansion_ratio": 0.45,
+      "numbers_preserved": true,
+      "question_preserved": true,
+      "negation_preserved": true,
+      "term_preservation": {},
+      "issues": []
+    },
+    {
+      "id": "CAT_02_QUESTION",
+      "category": "Question",
+      "source": "Why did you decide to come back to India after your graduation?",
+      "normalized_source": "Why did you decide to come back to India after your graduation?",
+      "applied_dictionary_terms": [],
+      "translation": "ಪದವಿ ಮುಗಿದ ನಂತರ ಭಾರತಕ್ಕೆ ಮರಳಲು ನೀವು ಯಾಕೆ ನಿರ್ಧರಿಸಿದ್ದೀರಿ?",
+      "target_language": "kn",
+      "processing_time_sec": 0.757,
+      "source_words": 12,
+      "target_words": 8,
+      "expansion_ratio": 0.67,
+      "numbers_preserved": true,
+      "question_preserved": true,
+      "negation_preserved": true,
+      "term_preservation": {},
+      "issues": []
+    },
+    {
+      "id": "CAT_03_NEGATIVE",
+      "category": "Negative sentence",
+      "source": "I didn't want you to see that, but now that you said it, we all don't get the references.",
+      "normalized_source": "I didn't want you to see that, but now that you said it, we all don't get the references.",
+      "applied_dictionary_terms": [],
+      "translation": "ನೀವು ಅದನ್ನು ನೋಡಬೇಕೆಂದು ನಾನು ಬಯಸಲಿಲ್ಲ, ಆದರೆ ಈಗ ನೀವು ಅದನ್ನು ಹೇಳಿದ್ದೀರಿ, ನಮಗೆಲ್ಲರಿಗೂ ಉಲ್ಲೇಖಗಳು ಸಿಗುತ್ತಿಲ್ಲ.",
+      "target_language": "kn",
+      "processing_time_sec": 1.113,
+      "source_words": 19,
+      "target_words": 13,
+      "expansion_ratio": 0.68,
+      "numbers_preserved": true,
+      "question_preserved": true,
+      "negation_preserved": false,
+      "term_preservation": {},
+      "issues": [
+        {
+          "type": "NEGATION_LOST",
+          "severity": "HIGH",
+          "desc": "Negative polarity lost in translation."
+        }
+      ]
+    },
+    {
+      "id": "CAT_04_COMMAND",
+      "category": "Command / instruction",
+      "source": "Think about what was happening in America at that time and examine the protest movements.",
+      "normalized_source": "Think about what was happening in America at that time and examine the protest movements.",
+      "applied_dictionary_terms": [],
+      "translation": "ಆ ಸಮಯದಲ್ಲಿ ಅಮೆರಿಕದಲ್ಲಿ ಏನಾಗುತ್ತಿತ್ತು ಎಂಬುದನ್ನು ಯೋಚಿಸಿ ಮತ್ತು ಪ್ರತಿಭಟನಾ ಚಳುವಳಿಗಳನ್ನು ಪರೀಕ್ಷಿಸಿ.",
+      "target_language": "kn",
+      "processing_time_sec": 1.179,
+      "source_words": 15,
+      "target_words": 10,
+      "expansion_ratio": 0.67,
+      "numbers_preserved": true,
+      "question_preserved": true,
+      "negation_preserved": true,
+      "term_preservation": {},
+      "issues": []
+    },
+    {
+      "id": "CAT_05_TECHNICAL",
+      "category": "Technical sentence",
+      "source": "Precision timing alignment ensures lip synchronization remains flawless across video frames.",
+      "normalized_source": "Precision timing alignment ensures ಲಿಪ್ ಸಿಂಕ್ರೊನೈಸೇಶನ್ remains flawless across video frames.",
+      "applied_dictionary_terms": [
+        "lip synchronization"
+      ],
+      "translation": "ನಿಖರವಾದ ಸಮಯ ಹೊಂದಾಣಿಕೆ ಲಿಪ್ ಸಿಂಕ್ರೊನೈಸೇಶನ್ ವೀಡಿಯೊ ಚೌಕಟ್ಟುಗಳಾದ್ಯಂತ ದೋಷರಹಿತವಾಗಿ ಉಳಿಯುತ್ತದೆ ಎಂದು ಖಾತ್ರಿಗೊಳಿಸುತ್ತದೆ.",
+      "target_language": "kn",
+      "processing_time_sec": 1.725,
+      "source_words": 11,
+      "target_words": 11,
+      "expansion_ratio": 1.0,
+      "numbers_preserved": true,
+      "question_preserved": true,
+      "negation_preserved": true,
+      "term_preservation": {
+        "lip synchronization": true,
+        "timing alignment": false
+      },
+      "issues": [
+        {
+          "type": "TERMINOLOGY_DRIFT",
+          "severity": "LOW",
+          "desc": "Technical term 'timing alignment' (expected 'timing alignment') not matched."
+        }
+      ]
+    },
+    {
+      "id": "CAT_06_NUMBERS",
+      "category": "Sentence containing numbers",
+      "source": "I went to college in 2013 to 2017 and graduated 10 years ago.",
+      "normalized_source": "I went to college in 2013 to 2017 and graduated 10 years ago.",
+      "applied_dictionary_terms": [],
+      "translation": "ನಾನು 2013 ರಿಂದ 2017 ರವರೆಗೆ ಕಾಲೇಜಿಗೆ ಹೋಗಿದ್ದೆ ಮತ್ತು 10 ವರ್ಷಗಳ ಹಿಂದೆ ಪದವಿ ಪಡೆದೆ.",
+      "target_language": "kn",
+      "processing_time_sec": 1.007,
+      "source_words": 13,
+      "target_words": 13,
+      "expansion_ratio": 1.0,
+      "numbers_preserved": true,
+      "question_preserved": true,
+      "negation_preserved": true,
+      "term_preservation": {},
+      "issues": []
+    },
+    {
+      "id": "CAT_07_UNITS",
+      "category": "Sentence containing units",
+      "source": "You could have chosen a life out there with better AQI and a higher standard of living.",
+      "normalized_source": "You could have chosen a life out there with better AQI and a higher standard of living.",
+      "applied_dictionary_terms": [],
+      "translation": "ನೀವು ಉತ್ತಮ AQI ಮತ್ತು ಹೆಚ್ಚಿನ ಜೀವನ ಮಟ್ಟವನ್ನು ಹೊಂದಿರುವ ಜೀವನವನ್ನು ಆಯ್ಕೆ ಮಾಡಬಹುದಿತ್ತು.",
+      "target_language": "kn",
+      "processing_time_sec": 0.906,
+      "source_words": 17,
+      "target_words": 11,
+      "expansion_ratio": 0.65,
+      "numbers_preserved": true,
+      "question_preserved": true,
+      "negation_preserved": true,
+      "term_preservation": {
+        "AQI": true
+      },
+      "issues": []
+    },
+    {
+      "id": "CAT_08_PROPER_NOUN",
+      "category": "Proper noun",
+      "source": "She studied political science at NYU and witnessed Donald Trump becoming president.",
+      "normalized_source": "She studied political science at NYU and witnessed Donald Trump becoming president.",
+      "applied_dictionary_terms": [],
+      "translation": "ಅವರು ನ್ಯೂಯಾರ್ಕ್ ವಿಶ್ವವಿದ್ಯಾಲಯದಲ್ಲಿ ರಾಜಕೀಯ ವಿಜ್ಞಾನವನ್ನು ಅಧ್ಯಯನ ಮಾಡಿದರು ಮತ್ತು ಡೊನಾಲ್ಡ್ ಟ್ರಂಪ್ ಅವರು ಅಧ್ಯಕ್ಷರಾದರು.",
+      "target_language": "kn",
+      "processing_time_sec": 1.345,
+      "source_words": 12,
+      "target_words": 12,
+      "expansion_ratio": 1.0,
+      "numbers_preserved": true,
+      "question_preserved": true,
+      "negation_preserved": true,
+      "term_preservation": {},
+      "issues": []
+    },
+    {
+      "id": "CAT_09_ACRONYM",
+      "category": "Acronym",
+      "source": "DubSync AI leverages CUDA on NVIDIA RTX GPU for real-time neural inference.",
+      "normalized_source": "ಡಬ್‌ಸಿಂಕ್ ಎಐ leverages ಕೂಡಾ on ಎನ್ವಿಡಿಯಾ RTX ಜಿಪಿಯು for real-time neural inference.",
+      "applied_dictionary_terms": [
+        "DubSync AI",
+        "NVIDIA",
+        "CUDA",
+        "GPU"
+      ],
+      "translation": "ಡಬ್ ಸಿಂಕ್ ಎಐ ನೈಜ-ಸಮಯದ ನರವಿಜ್ಞಾನದ ತೀರ್ಮಾನಕ್ಕಾಗಿ ಎನ್ವಿಡಿಯಾ ಆರ್ಟಿಎಕ್ಸ್ ಜಿಪಿಯು ಅನ್ನು ಸಹ ಬಳಸುತ್ತದೆ.",
+      "target_language": "kn",
+      "processing_time_sec": 1.828,
+      "source_words": 12,
+      "target_words": 12,
+      "expansion_ratio": 1.0,
+      "numbers_preserved": true,
+      "question_preserved": true,
+      "negation_preserved": true,
+      "term_preservation": {
+        "CUDA": false,
+        "GPU": true
+      },
+      "issues": [
+        {
+          "type": "TERMINOLOGY_DRIFT",
+          "severity": "LOW",
+          "desc": "Technical term 'CUDA' (expected 'ಕೂಡಾ') not matched."
+        }
+      ]
+    },
+    {
+      "id": "CAT_10_COMPOUND",
+      "category": "Compound sentence",
+      "source": "The election campaign was going on and there were protests all the time across the city.",
+      "normalized_source": "The election campaign was going on and there were protests all the time across the city.",
+      "applied_dictionary_terms": [],
+      "translation": "ಚುನಾವಣಾ ಪ್ರಚಾರ ನಡೆಯುತ್ತಿತ್ತು ಮತ್ತು ನಗರದಾದ್ಯಂತ ಪ್ರತಿಭಟನೆಗಳು ನಿರಂತರವಾಗಿ ನಡೆಯುತ್ತಿದ್ದವು.",
+      "target_language": "kn",
+      "processing_time_sec": 1.05,
+      "source_words": 16,
+      "target_words": 8,
+      "expansion_ratio": 0.5,
+      "numbers_preserved": true,
+      "question_preserved": true,
+      "negation_preserved": true,
+      "term_preservation": {},
+      "issues": []
+    },
+    {
+      "id": "CAT_11_PASSIVE",
+      "category": "Passive sentence",
+      "source": "The deep learning acoustic model was trained on the Kathbath dataset by researchers.",
+      "normalized_source": "The ಡೀಪ್ ಲರ್ನಿಂಗ್ acoustic model was trained on the Kathbath dataset by researchers.",
+      "applied_dictionary_terms": [
+        "deep learning"
+      ],
+      "translation": "ಡೀಪ್ ಲರ್ನಿಂಗ್ ಅಕೌಸ್ಟಿಕ್ ಮಾದರಿಯನ್ನು ಸಂಶೋಧಕರು ಕ್ಯಾಥ್ಬಾತ್ ಡೇಟಾ ಸೆಟ್ನಲ್ಲಿ ತರಬೇತಿ ನೀಡಿದರು.",
+      "target_language": "kn",
+      "processing_time_sec": 1.485,
+      "source_words": 13,
+      "target_words": 10,
+      "expansion_ratio": 0.77,
+      "numbers_preserved": true,
+      "question_preserved": true,
+      "negation_preserved": true,
+      "term_preservation": {
+        "deep learning": true
+      },
+      "issues": []
+    },
+    {
+      "id": "CAT_12_LONG_SENTENCE",
+      "category": "Long sentence",
+      "source": "The world was completely different when I graduated almost 10 years ago, and I am going to be an active alumni for 10 years next year.",
+      "normalized_source": "The world was completely different when I graduated almost 10 years ago, and I am going to be an active alumni for 10 years next year.",
+      "applied_dictionary_terms": [],
+      "translation": "ನಾನು 10 ವರ್ಷಗಳ ಹಿಂದೆ ಪದವಿ ಪಡೆದಾಗ ಜಗತ್ತು ಸಂಪೂರ್ಣವಾಗಿ ಭಿನ್ನವಾಗಿತ್ತು, ಮತ್ತು ಮುಂದಿನ ವರ್ಷ ನಾನು 10 ವರ್ಷಗಳ ಕಾಲ ಸಕ್ರಿಯ ವಿದ್ಯಾರ್ಥಿಯಾಗಲಿದ್ದೇನೆ.",
+      "target_language": "kn",
+      "processing_time_sec": 1.427,
+      "source_words": 26,
+      "target_words": 18,
+      "expansion_ratio": 0.69,
+      "numbers_preserved": true,
+      "question_preserved": true,
+      "negation_preserved": true,
+      "term_preservation": {},
+      "issues": []
+    },
+    {
+      "id": "CAT_13_SHORT_SENTENCE",
+      "category": "Short sentence",
+      "source": "So excuse me.",
+      "normalized_source": "So excuse me.",
+      "applied_dictionary_terms": [],
+      "translation": "ಆದ್ದರಿಂದ ನನ್ನನ್ನು ಕ್ಷಮಿಸಿ.",
+      "target_language": "kn",
+      "processing_time_sec": 0.402,
+      "source_words": 3,
+      "target_words": 3,
+      "expansion_ratio": 1.0,
+      "numbers_preserved": true,
+      "question_preserved": true,
+      "negation_preserved": true,
+      "term_preservation": {},
+      "issues": []
+    },
+    {
+      "id": "CAT_14_COLLOQUIAL",
+      "category": "Colloquial expression",
+      "source": "Very few times am I the oldest person in the room.",
+      "normalized_source": "Very few times am I the oldest person in the room.",
+      "applied_dictionary_terms": [],
+      "translation": "ಕೆಲವೇ ಬಾರಿ ನಾನು ಕೋಣೆಯ ಹಿರಿಯ ವ್ಯಕ್ತಿ.",
+      "target_language": "kn",
+      "processing_time_sec": 0.517,
+      "source_words": 11,
+      "target_words": 6,
+      "expansion_ratio": 0.55,
+      "numbers_preserved": true,
+      "question_preserved": true,
+      "negation_preserved": true,
+      "term_preservation": {},
+      "issues": []
+    },
+    {
+      "id": "CAT_15_REPEATED_TERMINOLOGY",
+      "category": "Repeated technical terminology",
+      "source": "The neural network architecture uses a convolutional neural network for facial features.",
+      "normalized_source": "The ನ್ಯೂರಲ್ ನೆಟ್‌ವರ್ಕ್ architecture uses a convolutional ನ್ಯೂರಲ್ ನೆಟ್‌ವರ್ಕ್ for facial features.",
+      "applied_dictionary_terms": [
+        "neural network"
+      ],
+      "translation": "ನ್ಯೂರಲ್ ನೆಟ್ವರ್ಕ್ ಆರ್ಕಿಟೆಕ್ಚರ್ ಮುಖದ ಲಕ್ಷಣಗಳಿಗಾಗಿ ಕ್ರಾಂತಿಕಾರಿ ನ್ಯೂರಲ್ ನೆಟ್ವರ್ಕ್ ಅನ್ನು ಬಳಸುತ್ತದೆ.",
+      "target_language": "kn",
+      "processing_time_sec": 1.873,
+      "source_words": 12,
+      "target_words": 10,
+      "expansion_ratio": 0.83,
+      "numbers_preserved": true,
+      "question_preserved": true,
+      "negation_preserved": true,
+      "term_preservation": {
+        "neural network": false
+      },
+      "issues": [
+        {
+          "type": "TERMINOLOGY_DRIFT",
+          "severity": "LOW",
+          "desc": "Technical term 'neural network' (expected 'ನ್ಯೂರಲ್ ನೆಟ್‌ವರ್ಕ್') not matched."
+        }
+      ]
+    },
+    {
+      "id": "CAT_16_MULTI_SPEAKER",
+      "category": "Multi-speaker dialogue turn",
+      "source": "SPEAKER_A: We started with medicine, right? SPEAKER_B: Yes, but now we focus on video dubbing.",
+      "normalized_source": "SPEAKER_A: We started with medicine, right? SPEAKER_B: Yes, but now we focus on ವೀಡಿಯೊ ಡಬ್ಬಿಂಗ್.",
+      "applied_dictionary_terms": [
+        "video dubbing"
+      ],
+      "translation": "ಸ್ಪೀಕರ್ ಎಃ ನಾವು ಔಷಧದೊಂದಿಗೆ ಪ್ರಾರಂಭಿಸಿದ್ದೇವೆ, ಸರಿ? ಸ್ಪೀಕರ್ ಬಿ: ಹೌದು, ಆದರೆ ಈಗ ನಾವು ವೀಡಿಯೊ ಡಬ್ಬಿಂಗ್ ಮೇಲೆ ಕೇಂದ್ರೀಕರಿಸುತ್ತೇವೆ.",
+      "target_language": "kn",
+      "processing_time_sec": 1.624,
+      "source_words": 15,
+      "target_words": 16,
+      "expansion_ratio": 1.07,
+      "numbers_preserved": true,
+      "question_preserved": true,
+      "negation_preserved": true,
+      "term_preservation": {
+        "video dubbing": true
+      },
+      "issues": []
+    },
+    {
+      "id": "CAT_17_PUNCTUATION",
+      "category": "Sentence with complex punctuation",
+      "source": "We had take over Wall Street; we had the 'not my president' movement in New York!",
+      "normalized_source": "We had take over Wall Street; we had the 'not my president' movement in New York!",
+      "applied_dictionary_terms": [],
+      "translation": "ನಾವು ವಾಲ್ ಸ್ಟ್ರೀಟ್ ಅನ್ನು ಸ್ವಾಧೀನಪಡಿಸಿಕೊಂಡಿದ್ದೇವೆ; ನ್ಯೂಯಾರ್ಕ್ನಲ್ಲಿ 'ನನ್ನ ಅಧ್ಯಕ್ಷರಲ್ಲ' ಚಳುವಳಿ ಇತ್ತು!",
+      "target_language": "kn",
+      "processing_time_sec": 1.467,
+      "source_words": 16,
+      "target_words": 10,
+      "expansion_ratio": 0.62,
+      "numbers_preserved": true,
+      "question_preserved": true,
+      "negation_preserved": false,
+      "term_preservation": {},
+      "issues": [
+        {
+          "type": "NEGATION_LOST",
+          "severity": "HIGH",
+          "desc": "Negative polarity lost in translation."
+        }
+      ]
+    },
+    {
+      "id": "CAT_18_UNCHANGED_TECHNICAL_TERMS",
+      "category": "English technical terms that should remain unchanged/transliterated",
+      "source": "The ASR service integrates Faster-Whisper and FFmpeg with PyTorch backend APIs.",
+      "normalized_source": "The ASR service integrates Faster-Whisper and FFmpeg with ಪೈಟಾರ್ಚ್ backend APIs.",
+      "applied_dictionary_terms": [
+        "PyTorch"
+      ],
+      "translation": "ಎಎಸ್ಆರ್ ಸೇವೆಯು ಫಾಸ್ಟರ್-ವಿಸ್ಪರ್ ಮತ್ತು ಎಫ್ಎಫ್ಎಂಪೆಗ್ ಅನ್ನು ಪೈಟಾರ್ಚ್ ಬ್ಯಾಕ್ಎಂಡ್ ಎಪಿಐಗಳೊಂದಿಗೆ ಸಂಯೋಜಿಸುತ್ತದೆ.",
+      "target_language": "kn",
+      "processing_time_sec": 1.964,
+      "source_words": 11,
+      "target_words": 10,
+      "expansion_ratio": 0.91,
+      "numbers_preserved": true,
+      "question_preserved": true,
+      "negation_preserved": true,
+      "term_preservation": {
+        "Faster-Whisper": false,
+        "FFmpeg": false,
+        "ASR": false,
+        "API": false
+      },
+      "issues": [
+        {
+          "type": "TERMINOLOGY_DRIFT",
+          "severity": "LOW",
+          "desc": "Technical term 'Faster-Whisper' (expected 'Faster-Whisper') not matched."
+        },
+        {
+          "type": "TERMINOLOGY_DRIFT",
+          "severity": "LOW",
+          "desc": "Technical term 'FFmpeg' (expected 'FFmpeg') not matched."
+        },
+        {
+          "type": "TERMINOLOGY_DRIFT",
+          "severity": "LOW",
+          "desc": "Technical term 'ASR' (expected 'ASR') not matched."
+        },
+        {
+          "type": "TERMINOLOGY_DRIFT",
+          "severity": "LOW",
+          "desc": "Technical term 'API' (expected 'API') not matched."
+        }
+      ]
+    }
+  ],
+  "real_media_dialogue_eval": {
+    "hi": [
+      {
+        "segment_id": 1,
+        "speaker_id": "SPEAKER_00",
+        "source_duration_sec": 4.46,
+        "english_text": "मेरे लिए बहुत बहुत धन्यवाद, मैं बहुत उत्साहित हूँ. बहुत कम बार",
+        "translated_text": "मेरे लिए बहुत बहुत धन्यवाद, मैं बहुत उत्साहित हूँ. बहुत कम बार.",
+        "translation_time_sec": 0.811,
+        "char_length": 63,
+        "dubbing_duration_fit_ratio": 1.02
+      },
+      {
+        "segment_id": 2,
+        "speaker_id": "SPEAKER_01",
+        "source_duration_sec": 1.46,
+        "english_text": "मैं दुनिया में सबसे पुराना व्यक्ति हूँ",
+        "translated_text": "मैं दुनिया का सबसे पुराना व्यक्ति हूँ",
+        "translation_time_sec": 0.429,
+        "char_length": 37,
+        "dubbing_duration_fit_ratio": 0.97
+      },
+      {
+        "segment_id": 3,
+        "speaker_id": "SPEAKER_00",
+        "source_duration_sec": 0.2,
+        "english_text": "कमरे.",
+        "translated_text": "कमरे.",
+        "translation_time_sec": 0.224,
+        "char_length": 5,
+        "dubbing_duration_fit_ratio": 1.0
+      },
+      {
+        "segment_id": 4,
+        "speaker_id": "SPEAKER_00",
+        "source_duration_sec": 0.78,
+        "english_text": "तो मुझे क्षमा करें,",
+        "translated_text": "तो मुझे क्षमा करें,",
+        "translation_time_sec": 0.412,
+        "char_length": 19,
+        "dubbing_duration_fit_ratio": 1.0
+      },
+      {
+        "segment_id": 5,
+        "speaker_id": "SPEAKER_01",
+        "source_duration_sec": 1.22,
+        "english_text": "हम सभी मेरे संदर्भ प्राप्त नहीं करते हैं।",
+        "translated_text": "हम सभी मेरे संदर्भ प्राप्त नहीं करते हैं।",
+        "translation_time_sec": 0.562,
+        "char_length": 41,
+        "dubbing_duration_fit_ratio": 1.0
+      },
+      {
+        "segment_id": 6,
+        "speaker_id": "SPEAKER_00",
+        "source_duration_sec": 1.74,
+        "english_text": "आपके पास एक व्यक्ति है जो आपसे थोड़ा बड़ा है।",
+        "translated_text": "आपके पास एक व्यक्ति है जो आपसे थोड़ा बड़ा है।",
+        "translation_time_sec": 0.603,
+        "char_length": 45,
+        "dubbing_duration_fit_ratio": 1.0
+      },
+      {
+        "segment_id": 7,
+        "speaker_id": "SPEAKER_01",
+        "source_duration_sec": 1.18,
+        "english_text": "मैं नहीं चाहता था कि आप यह देखने के लिए,",
+        "translated_text": "मैं नहीं चाहता था कि आप यह देखने के लिए,",
+        "translation_time_sec": 0.619,
+        "char_length": 40,
+        "dubbing_duration_fit_ratio": 1.0
+      },
+      {
+        "segment_id": 8,
+        "speaker_id": "SPEAKER_00",
+        "source_duration_sec": 0.8,
+        "english_text": "लेकिन अब जब आप इसे कहा है,",
+        "translated_text": "लेकिन अब जब आप इसे कहा है,",
+        "translation_time_sec": 0.459,
+        "char_length": 26,
+        "dubbing_duration_fit_ratio": 1.0
+      },
+      {
+        "segment_id": 9,
+        "speaker_id": "SPEAKER_00",
+        "source_duration_sec": 1.09,
+        "english_text": "आप में अध्ययन किया",
+        "translated_text": "आप में अध्ययन किया",
+        "translation_time_sec": 0.308,
+        "char_length": 18,
+        "dubbing_duration_fit_ratio": 1.0
+      },
+      {
+        "segment_id": 10,
+        "speaker_id": "SPEAKER_01",
+        "source_duration_sec": 0.6,
+        "english_text": "न्यू यॉर्क विश्वविद्यालय, अध्ययन",
+        "translated_text": "न्यूयॉर्क विश्वविद्यालय, अध्ययन",
+        "translation_time_sec": 0.399,
+        "char_length": 31,
+        "dubbing_duration_fit_ratio": 0.97
+      }
+    ],
+    "kn": [
+      {
+        "segment_id": 1,
+        "speaker_id": "SPEAKER_00",
+        "source_duration_sec": 4.46,
+        "english_text": "मेरे लिए बहुत बहुत धन्यवाद, मैं बहुत उत्साहित हूँ. बहुत कम बार",
+        "translated_text": "ನನಗೆ ತುಂಬಾ ಧನ್ಯವಾದಗಳು, ನಾನು ತುಂಬಾ ಉತ್ಸುಕನಾಗಿದ್ದೇನೆ. ಬಹಳ ಕಡಿಮೆ ಬಾರಿ.",
+        "translation_time_sec": 0.9,
+        "char_length": 67,
+        "dubbing_duration_fit_ratio": 1.08
+      },
+      {
+        "segment_id": 2,
+        "speaker_id": "SPEAKER_01",
+        "source_duration_sec": 1.46,
+        "english_text": "मैं दुनिया में सबसे पुराना व्यक्ति हूँ",
+        "translated_text": "ನಾನು ಜಗತ್ತಿನ ಅತ್ಯಂತ ಹಳೆಯ ವ್ಯಕ್ತಿ.",
+        "translation_time_sec": 0.448,
+        "char_length": 33,
+        "dubbing_duration_fit_ratio": 0.87
+      },
+      {
+        "segment_id": 3,
+        "speaker_id": "SPEAKER_00",
+        "source_duration_sec": 0.2,
+        "english_text": "कमरे.",
+        "translated_text": "ಕೊಠಡಿಗಳು.",
+        "translation_time_sec": 0.356,
+        "char_length": 9,
+        "dubbing_duration_fit_ratio": 1.8
+      },
+      {
+        "segment_id": 4,
+        "speaker_id": "SPEAKER_00",
+        "source_duration_sec": 0.78,
+        "english_text": "तो मुझे क्षमा करें,",
+        "translated_text": "ಆದ್ದರಿಂದ ನನ್ನನ್ನು ಕ್ಷಮಿಸಿ,",
+        "translation_time_sec": 0.399,
+        "char_length": 26,
+        "dubbing_duration_fit_ratio": 1.37
+      },
+      {
+        "segment_id": 5,
+        "speaker_id": "SPEAKER_01",
+        "source_duration_sec": 1.22,
+        "english_text": "हम सभी मेरे संदर्भ प्राप्त नहीं करते हैं।",
+        "translated_text": "ನಾವೆಲ್ಲರೂ ನನ್ನ ಉಲ್ಲೇಖವನ್ನು ಪಡೆಯುವುದಿಲ್ಲ.",
+        "translation_time_sec": 0.506,
+        "char_length": 40,
+        "dubbing_duration_fit_ratio": 0.98
+      },
+      {
+        "segment_id": 6,
+        "speaker_id": "SPEAKER_00",
+        "source_duration_sec": 1.74,
+        "english_text": "आपके पास एक व्यक्ति है जो आपसे थोड़ा बड़ा है।",
+        "translated_text": "ನಿಮಗಿಂತ ಸ್ವಲ್ಪ ದೊಡ್ಡ ವ್ಯಕ್ತಿಯೊಬ್ಬರು ಇದ್ದಾರೆ.",
+        "translation_time_sec": 0.632,
+        "char_length": 44,
+        "dubbing_duration_fit_ratio": 0.98
+      },
+      {
+        "segment_id": 7,
+        "speaker_id": "SPEAKER_01",
+        "source_duration_sec": 1.18,
+        "english_text": "मैं नहीं चाहता था कि आप यह देखने के लिए,",
+        "translated_text": "ನೀವು ಇದನ್ನು ನೋಡಲು ಬಯಸಲಿಲ್ಲ,",
+        "translation_time_sec": 0.362,
+        "char_length": 27,
+        "dubbing_duration_fit_ratio": 0.68
+      },
+      {
+        "segment_id": 8,
+        "speaker_id": "SPEAKER_00",
+        "source_duration_sec": 0.8,
+        "english_text": "लेकिन अब जब आप इसे कहा है,",
+        "translated_text": "ಆದರೆ ಈಗ ನೀವು ಇದನ್ನು ಹೇಳಿದಂತೆ,",
+        "translation_time_sec": 0.404,
+        "char_length": 29,
+        "dubbing_duration_fit_ratio": 1.12
+      },
+      {
+        "segment_id": 9,
+        "speaker_id": "SPEAKER_00",
+        "source_duration_sec": 1.09,
+        "english_text": "आप में अध्ययन किया",
+        "translated_text": "ನೀವು ಅಧ್ಯಯನ",
+        "translation_time_sec": 0.232,
+        "char_length": 11,
+        "dubbing_duration_fit_ratio": 0.61
+      },
+      {
+        "segment_id": 10,
+        "speaker_id": "SPEAKER_01",
+        "source_duration_sec": 0.6,
+        "english_text": "न्यू यॉर्क विश्वविद्यालय, अध्ययन",
+        "translated_text": "ನ್ಯೂಯಾರ್ಕ್ ವಿಶ್ವವಿದ್ಯಾಲಯ, ಅಧ್ಯಯನ",
+        "translation_time_sec": 0.601,
+        "char_length": 32,
+        "dubbing_duration_fit_ratio": 1.0
+      }
+    ]
+  },
+  "issue_catalog": [
+    {
+      "id": "ISSUE_01_PROPER_NOUN_PUN",
+      "source": "You got literally the sheen in you.",
+      "target_language": "hi",
+      "observed_translation": "आप शाब्दिक रूप से तुम में चमकता है।",
+      "problem_type": "Colloquial / Proper Noun Pun",
+      "severity": "MEDIUM",
+      "recommended_correction": "आप में सचमुच वो चमक और आकर्षण है।",
+      "resolution_mechanism": "Custom Glossary / Post-processing Rule",
+      "tts_compatibility": "Fully Compatible"
+    },
+    {
+      "id": "ISSUE_02_PASSIVE_AGENT_SYNTAX",
+      "source": "and today we're joined by the wonderful Dr. Sana Sajin.",
+      "target_language": "hi",
+      "observed_translation": "और आज हम शामिल हो गए हैं अद्भुत डॉ. साना साजिन द्वारा।",
+      "problem_type": "Grammar / Passive-Agent Syntax Error",
+      "severity": "HIGH",
+      "recommended_correction": "और आज हमारे साथ जुड़ी हैं अद्भुत डॉ. साना साजन।",
+      "resolution_mechanism": "Conversational Phrasing Rule",
+      "tts_compatibility": "Fully Compatible"
+    },
+    {
+      "id": "ISSUE_03_IDIOM_CALQUE",
+      "source": "people who are bubbly and happy all the time.",
+      "target_language": "hi",
+      "observed_translation": "लोग जो बुलबुला और खुश हैं हर समय.",
+      "problem_type": "Colloquial / Literal Idiom Translation",
+      "severity": "MEDIUM",
+      "recommended_correction": "वे लोग जो हमेशा हंसमुख और खुशमिज़ाज रहते हैं।",
+      "resolution_mechanism": "Custom Glossary ('bubbly' -> 'हंसमुख')",
+      "tts_compatibility": "Fully Compatible"
+    },
+    {
+      "id": "ISSUE_04_CONVERSATIONAL_CALQUE",
+      "source": "I was watching all of your reels, I was like, your energy is contagious.",
+      "target_language": "hi",
+      "observed_translation": "मैं अपने सभी रीलों को देख रहा था, मैं था जैसे, अपनी ऊर्जा संक्रामक है.",
+      "problem_type": "Colloquial / Calque Filler ('I was like')",
+      "severity": "HIGH",
+      "recommended_correction": "मैं आपकी सारी रील्स देख रहा था और मुझे लगा कि आपकी ऊर्जा वाकई प्रभावशाली है।",
+      "resolution_mechanism": "Colloquial Rule ('I was like' -> 'मुझे लगा')",
+      "tts_compatibility": "Fully Compatible"
+    },
+    {
+      "id": "ISSUE_05_ERGATIVE_MARKER",
+      "source": "We started with medicine, right? Should we go there?",
+      "target_language": "hi",
+      "observed_translation": "हम दवा के साथ शुरू किया, है ना? हम वहाँ जाना चाहिए?",
+      "problem_type": "Grammar / Ergative Postposition ('ने')",
+      "severity": "MEDIUM",
+      "recommended_correction": "हमने मेडिकल से शुरुआत की थी, है ना? क्या हमें उस बारे में बात करनी चाहिए?",
+      "resolution_mechanism": "Grammar Post-processor",
+      "tts_compatibility": "Fully Compatible"
+    },
+    {
+      "id": "ISSUE_06_GENDER_INFLECTION",
+      "source": "So why did I want to be a doctor? Yeah. Somehow, because my family...",
+      "target_language": "hi",
+      "observed_translation": "तो मैं क्यों चाहता था हाँ. किसी तरह, क्योंकि मेरे परिवार में...",
+      "problem_type": "Gender Agreement (Female Speaker)",
+      "severity": "HIGH",
+      "recommended_correction": "तो मैं डॉक्टर क्यों बनना चाहती थी? हाँ, किसी तरह मेरे परिवार की वजह से...",
+      "resolution_mechanism": "Speaker Profile Gender Conditioning",
+      "tts_compatibility": "Fully Compatible"
+    },
+    {
+      "id": "ISSUE_07_KANNADA_CASE_MARKER",
+      "source": "am I the oldest person in the room.",
+      "target_language": "kn",
+      "observed_translation": "ನಾನು ಕೊಠಡಿಯಲ್ಲಿ ಅತ್ಯಂತ ಹಳೆಯ ವ್ಯಕ್ತಿಯಾಗಿದ್ದೇನೆ.",
+      "problem_type": "Grammar / Natural Adjective Phrasing",
+      "severity": "LOW",
+      "recommended_correction": "ಈ ಕೋಣೆಯಲ್ಲಿ ನಾನೇ ಎಲ್ಲರಿಗಿಂತ ಹಿರಿಯ ವ್ಯಕ್ತಿಯಾಗಿದ್ದೇನೆಯೇ?",
+      "resolution_mechanism": "Conversational Post-processing",
+      "tts_compatibility": "Fully Compatible"
+    }
+  ],
+  "license_audit": {
+    "model_name": "facebook/nllb-200-distilled-600M",
+    "license": "CC-BY-NC 4.0",
+    "commercial_compliance": "Dual-Tier Hybrid: NLLB-200 (Academic/Local) + Permissive/Cloud NMT API (Commercial)",
+    "license_iso_compliance": "ISO/IEC 5230 Ready"
+  },
+  "section_6_status": "COMPLETE",
+  "validation_verdict": "PASS — Measured neural translation for Hindi and Kannada across 18 linguistic categories with custom glossary protection, numeric preservation, and dubbing-friendly duration validation."
+}

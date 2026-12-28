@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+
+{% block title %}Login — DubSync AI{% endblock %}
+
+{% block content %}
+<div class="container py-5 d-flex align-items-center justify-content-center" style="min-height: 76vh;">
+  <div class="glass-card p-4 p-sm-5 w-100" style="max-width: 440px;">
+    <div class="text-center mb-4">
+      <a href="{{ url_for('main.index') }}" class="d-inline-flex align-items-center gap-2 text-decoration-none mb-3">
+        <span class="logo-icon-wrapper">
+          <img
+            src="{{ url_for('static', filename='images/logo.svg') }}"
+            alt="DubSync AI Logo"
+            class="logo-img"
+            width="34"
+            height="34"
+          />
+        </span>
+        <span class="logo-text">DubSync <span class="brand-accent-text">AI</span></span>
+      </a>
+      <h1 class="h3 fw-bold mb-1">Welcome Back</h1>
+      <p class="text-muted-custom small mb-0">
+        Sign in to access your dubbing studio, monitor jobs, and download completed videos.
+      </p>
+    </div>
+
+    <form
+      method="POST"
+      action="{{ url_for('auth.login') }}"
+      data-loading-form="true"
+      data-loading-text="Signing in..."
+    >
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+
+      <div class="mb-3">
+        <label for="loginEmailInput" class="form-label small">Email or Username</label>
+        <div class="input-group">
+          <span class="input-group-text">
+            <i class="bi bi-person" aria-hidden="true"></i>
+          </span>
+          <input
+            type="text"
+            id="loginEmailInput"
+            name="email"
+            class="form-control login-input"
+            placeholder="Enter your email or username"
+            required
+            autofocus
+            autocomplete="username"
+          />
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label for="loginPasswordInput" class="form-label small">Password</label>
+        <div class="input-group">
+          <span class="input-group-text">
+            <i class="bi bi-lock" aria-hidden="true"></i>
+          </span>
+          <input
+            type="password"
+            id="loginPasswordInput"
+            name="password"
+            class="form-control login-input"
+            placeholder="Enter your password"
+            required
+            autocomplete="current-password"
+          />
+          <button
+            type="button"
+            class="btn password-toggle-btn"
+            data-target="#loginPasswordInput"
+            aria-label="Show password"
+            aria-pressed="false"
+            title="Show or hide password"
+          >
+            <i class="bi bi-eye" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <div class="form-check">
+          <input class="form-check-input" type="checkbox" name="remember" id="rememberCheck" />
+          <label class="form-check-label text-muted-custom small" for="rememberCheck">
+            Keep me signed in
+          </label>
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-primary-custom w-100 py-2 touch-target-btn">
+        Sign In
+      </button>
+    </form>
+
+    <div class="mt-4 pt-3 border-top text-center" style="border-color: var(--border-color) !important;">
+      <p class="text-muted-custom small mb-0">
+        New to DubSync AI?
+        <a href="{{ url_for('auth.register') }}" class="brand-accent-text fw-semibold ms-1">
+          Create Account
+        </a>
+      </p>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,16 @@
+{
+  "sample_id": "sample_08_two_speakers",
+  "num_speakers": 2,
+  "speakers": [
+    {
+      "speaker_id": "SPEAKER_00",
+      "gender": "male",
+      "f0_hz": 130.0
+    },
+    {
+      "speaker_id": "SPEAKER_01",
+      "gender": "female",
+      "f0_hz": 215.0
+    }
+  ]
+}

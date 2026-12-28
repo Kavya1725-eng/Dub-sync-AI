@@ -1,0 +1,142 @@
+{
+  "model_id": "ai4bharat/IndicF5",
+  "torch_compile_disable": "1",
+  "load_s": 3.51,
+  "load_report": {
+    "checkpoint_path": "C:\\Users\\User\\dubsync_voice\\hf_cache\\hub\\models--ai4bharat--IndicF5\\snapshots\\fb652a96e508091045890dae5bb99fe511facbcf\\model.safetensors",
+    "total_tensors_verified": 447,
+    "missing_keys": [],
+    "unexpected_keys": [],
+    "max_abs_diff_all_tensors": 0.0,
+    "remapped_16_tensors_max_diff": {
+      "ema_model._orig_mod.transformer.text_embed.text_blocks.0.grn.beta": 0.0,
+      "ema_model._orig_mod.transformer.text_embed.text_blocks.0.grn.gamma": 0.0,
+      "ema_model._orig_mod.transformer.text_embed.text_blocks.1.grn.beta": 0.0,
+      "ema_model._orig_mod.transformer.text_embed.text_blocks.1.grn.gamma": 0.0,
+      "ema_model._orig_mod.transformer.text_embed.text_blocks.2.grn.beta": 0.0,
+      "ema_model._orig_mod.transformer.text_embed.text_blocks.2.grn.gamma": 0.0,
+      "ema_model._orig_mod.transformer.text_embed.text_blocks.3.grn.beta": 0.0,
+      "ema_model._orig_mod.transformer.text_embed.text_blocks.3.grn.gamma": 0.0,
+      "vocoder._orig_mod.backbone.convnext.0.gamma": 0.0,
+      "vocoder._orig_mod.backbone.convnext.1.gamma": 0.0,
+      "vocoder._orig_mod.backbone.convnext.2.gamma": 0.0,
+      "vocoder._orig_mod.backbone.convnext.3.gamma": 0.0,
+      "vocoder._orig_mod.backbone.convnext.4.gamma": 0.0,
+      "vocoder._orig_mod.backbone.convnext.5.gamma": 0.0,
+      "vocoder._orig_mod.backbone.convnext.6.gamma": 0.0,
+      "vocoder._orig_mod.backbone.convnext.7.gamma": 0.0
+    }
+  },
+  "model_devices": {
+    "wrapper": "cuda:0",
+    "ema_model": "cuda:0",
+    "vocoder": "cuda:0"
+  },
+  "ref_audio": "temp\\IndicF5_repo\\prompts\\PAN_F_HAPPY_00001.wav",
+  "ref_text": "ਭਹੰਪੀ ਵਿੱਚ ਸਮਾਰਕਾਂ ਦੇ ਭਵਨ ਨਿਰਮਾਣ ਕਲਾ ਦੇ ਵੇਰਵੇ ਗੁੰਝਲਦਾਰ ਅਤੇ ਹੈਰਾਨ ਕਰਨ ਵਾਲੇ ਹਨ, ਜੋ ਮੈਨੂੰ ਖੁਸ਼ ਕਰਦੇ  ਹਨ।",
+  "disk_free_gib_after": 6.88,
+  "items": [
+    {
+      "engine": "indicf5",
+      "lang": "hi",
+      "bucket": "short",
+      "slot_s": 1.06,
+      "text_raw": "एक बड़ी गलती",
+      "text_norm": "एक बड़ी गलती",
+      "wav": "C:\\Users\\User\\dubsync_voice\\work\\audio\\indicf5\\hi\\seg00_short.wav",
+      "wall_s": 10.511,
+      "rtf": 10.949,
+      "peak_vram_alloc_mb": 1397.1,
+      "peak_vram_reserved_mb": 1430.0,
+      "gpu_smi": {
+        "vram_used_mb": 1928,
+        "vram_free_mb": 4074,
+        "temp_c": 51,
+        "power_w": 17.97
+      },
+      "wav_check": {
+        "decodable": true,
+        "sample_rate": 24000,
+        "channels": 1,
+        "sample_width_bytes": 2,
+        "frames": 23040
+      },
+      "metrics": {
+        "path": "C:\\Users\\User\\dubsync_voice\\work\\audio\\indicf5\\hi\\seg00_short.wav",
+        "native_sr": 24000,
+        "channels": 1,
+        "duration_s": 0.96,
+        "is_finite": true,
+        "peak": 0.7256,
+        "rms": 0.1001,
+        "crest_db": 17.21,
+        "clipped_samples": 0,
+        "clipped": false,
+        "lead_sil_s": 0.11,
+        "trail_sil_s": 0.01,
+        "active_speech_ratio": 0.7895,
+        "dynamic_range_db_p95_p10": 57.5,
+        "rolloff95_hz": 7921.9,
+        "energy_above_4k_pct": 0.697,
+        "energy_above_8k_pct": 0.064,
+        "spectral_flatness_med": 0.001491,
+        "voiced_ratio": 0.852,
+        "f0_mean_hz": 210.91,
+        "f0_median_hz": 203.57,
+        "f0_std_semitones": 3.373,
+        "f0_range_semitones_p5_p95": 11.59
+      }
+    },
+    {
+      "engine": "indicf5",
+      "lang": "kn",
+      "bucket": "short",
+      "slot_s": 1.52,
+      "text_raw": "ಚುನಾವಣಾ ಪ್ರಚಾರ ನಡೆಯುತ್ತಿತ್ತು.",
+      "text_norm": "ಚುನಾವಣಾ ಪ್ರಚಾರ ನಡೆಯುತ್ತಿತ್ತು.",
+      "wav": "C:\\Users\\User\\dubsync_voice\\work\\audio\\indicf5\\kn\\seg00_short.wav",
+      "wall_s": 11.582,
+      "rtf": 4.701,
+      "peak_vram_alloc_mb": 1404.2,
+      "peak_vram_reserved_mb": 1432.0,
+      "gpu_smi": {
+        "vram_used_mb": 1930,
+        "vram_free_mb": 4072,
+        "temp_c": 62,
+        "power_w": 74.35
+      },
+      "wav_check": {
+        "decodable": true,
+        "sample_rate": 24000,
+        "channels": 1,
+        "sample_width_bytes": 2,
+        "frames": 59136
+      },
+      "metrics": {
+        "path": "C:\\Users\\User\\dubsync_voice\\work\\audio\\indicf5\\kn\\seg00_short.wav",
+        "native_sr": 24000,
+        "channels": 1,
+        "duration_s": 2.464,
+        "is_finite": true,
+        "peak": 0.746,
+        "rms": 0.1001,
+        "crest_db": 17.45,
+        "clipped_samples": 0,
+        "clipped": false,
+        "lead_sil_s": 0.52,
+        "trail_sil_s": 0.014,
+        "active_speech_ratio": 0.6327,
+        "dynamic_range_db_p95_p10": 67.61,
+        "rolloff95_hz": 6246.1,
+        "energy_above_4k_pct": 1.19,
+        "energy_above_8k_pct": 0.456,
+        "spectral_flatness_med": 0.001319,
+        "voiced_ratio": 0.606,
+        "f0_mean_hz": 228.66,
+        "f0_median_hz": 214.44,
+        "f0_std_semitones": 4.128,
+        "f0_range_semitones_p5_p95": 12.945
+      }
+    }
+  ]
+}

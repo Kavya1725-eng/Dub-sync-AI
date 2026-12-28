@@ -1,0 +1,11 @@
+{
+  "duration": 5.0,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 5.0,
+      "speaker_id": "SPEAKER_00",
+      "text": "This is part one of the ten minute video segmentation pipeline."
+    }
+  ]
+}

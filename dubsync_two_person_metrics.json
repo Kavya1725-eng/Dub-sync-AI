@@ -1,0 +1,24 @@
+{
+  "test_target": "test_videos/two_person_test.mp4",
+  "status": "MISSING_INPUT_FILE",
+  "target_language": "hi",
+  "timestamp": "2026-10-03T17:41:00Z",
+  "two_person_video_test_completed": false,
+  "metrics": {
+    "acoustic_speakers_detected": "NOT_TESTED",
+    "visual_face_tracks_detected": "NOT_TESTED",
+    "speaker_face_association": "NOT_TESTED",
+    "active_speaker_lipsync_switching": "NOT_TESTED",
+    "inactive_face_protection": "NOT_TESTED",
+    "voice_routing_consistency": "NOT_TESTED",
+    "pause_alignment": "NOT_TESTED",
+    "visual_lipsync_timing": "NOT_TESTED",
+    "phoneme_level_accuracy": "NOT_MEASURED"
+  },
+  "test_suite": {
+    "total_tests": 277,
+    "passed": 277,
+    "failed": 0,
+    "status": "ALL_PASSING"
+  }
+}

@@ -1,0 +1,157 @@
+{
+  "timestamp": "2026-10-02T04:04:14Z",
+  "video_benchmarked": "temp/asr_demo/lecture_sample.mp4",
+  "target_language": "hi",
+  "results": [
+    {
+      "profile": "fast",
+      "target_language": "hi",
+      "success": true,
+      "error": null,
+      "total_processing_time_sec": 31.22,
+      "stage_durations_sec": {
+        "validation": 2.73,
+        "audio_extraction": 2.16,
+        "transcribing": 2.6,
+        "translating": 11.65,
+        "detecting_pauses": 0.97,
+        "generating_speech": 1.92,
+        "aligning_audio": 1.41,
+        "audio_verification": 0.27,
+        "lip_sync": 7.07,
+        "finalizing": 0.34
+      },
+      "input": {
+        "path": "temp/asr_demo/lecture_sample.mp4",
+        "duration_sec": 7.0,
+        "resolution": "640x360",
+        "fps": 25.0,
+        "size_mb": 0.13
+      },
+      "output": {
+        "path": "C:\\Users\\User\\OneDrive\\Desktop\\projects\\DubSync AI\\outputs\\ca9b2cbf-1fd9-42f0-8f5c-bdfb9a3d9c26\\dubbed_hi_lecture_sample.mp4",
+        "duration_sec": 7.067,
+        "resolution": "640x360",
+        "fps": 15.0,
+        "size_mb": 0.45,
+        "bitrate_kbps": 537.5,
+        "video_codec": "h264",
+        "audio_codec": "aac"
+      },
+      "wav2lip": {
+        "frames_processed": 106,
+        "batch_size": 8,
+        "inference_time_sec": 6.95,
+        "neural_model_used": true,
+        "fallback_substituted": false,
+        "checkpoint": "models/checkpoints/Wav2Lip-SD-GAN.pt"
+      },
+      "validations": {
+        "final_audio_verified": true,
+        "output_video_valid": true,
+        "audio_video_drift_sec": 0.044,
+        "sync_validated": true
+      }
+    },
+    {
+      "profile": "standard",
+      "target_language": "hi",
+      "success": true,
+      "error": null,
+      "total_processing_time_sec": 21.32,
+      "stage_durations_sec": {
+        "validation": 1.1,
+        "audio_extraction": 2.09,
+        "transcribing": 2.31,
+        "translating": 2.52,
+        "detecting_pauses": 0.01,
+        "generating_speech": 1.98,
+        "aligning_audio": 0.33,
+        "audio_verification": 0.27,
+        "lip_sync": 10.25,
+        "finalizing": 0.39
+      },
+      "input": {
+        "path": "temp/asr_demo/lecture_sample.mp4",
+        "duration_sec": 7.0,
+        "resolution": "640x360",
+        "fps": 25.0,
+        "size_mb": 0.13
+      },
+      "output": {
+        "path": "C:\\Users\\User\\OneDrive\\Desktop\\projects\\DubSync AI\\outputs\\8a0b5960-e171-414e-a1ea-34e403286484\\dubbed_hi_lecture_sample.mp4",
+        "duration_sec": 7.024,
+        "resolution": "640x360",
+        "fps": 25.0,
+        "size_mb": 0.21,
+        "bitrate_kbps": 248.3,
+        "video_codec": "h264",
+        "audio_codec": "aac"
+      },
+      "wav2lip": {
+        "frames_processed": 175,
+        "batch_size": 12,
+        "inference_time_sec": 10.17,
+        "neural_model_used": true,
+        "fallback_substituted": false,
+        "checkpoint": "models/checkpoints/Wav2Lip-SD-GAN.pt"
+      },
+      "validations": {
+        "final_audio_verified": true,
+        "output_video_valid": true,
+        "audio_video_drift_sec": 0.001,
+        "sync_validated": true
+      }
+    },
+    {
+      "profile": "high",
+      "target_language": "hi",
+      "success": true,
+      "error": null,
+      "total_processing_time_sec": 22.28,
+      "stage_durations_sec": {
+        "validation": 1.02,
+        "audio_extraction": 2.13,
+        "transcribing": 2.29,
+        "translating": 2.59,
+        "detecting_pauses": 0.01,
+        "generating_speech": 2.55,
+        "aligning_audio": 0.38,
+        "audio_verification": 0.35,
+        "lip_sync": 10.5,
+        "finalizing": 0.36
+      },
+      "input": {
+        "path": "temp/asr_demo/lecture_sample.mp4",
+        "duration_sec": 7.0,
+        "resolution": "640x360",
+        "fps": 25.0,
+        "size_mb": 0.13
+      },
+      "output": {
+        "path": "C:\\Users\\User\\OneDrive\\Desktop\\projects\\DubSync AI\\outputs\\37806179-7aa0-4e5a-9fcc-8712c5d849e6\\dubbed_hi_lecture_sample.mp4",
+        "duration_sec": 7.024,
+        "resolution": "640x360",
+        "fps": 25.0,
+        "size_mb": 0.25,
+        "bitrate_kbps": 293.4,
+        "video_codec": "h264",
+        "audio_codec": "aac"
+      },
+      "wav2lip": {
+        "frames_processed": 175,
+        "batch_size": 16,
+        "inference_time_sec": 10.44,
+        "neural_model_used": true,
+        "fallback_substituted": false,
+        "checkpoint": "models/checkpoints/Wav2Lip-SD-GAN.pt"
+      },
+      "validations": {
+        "final_audio_verified": true,
+        "output_video_valid": true,
+        "audio_video_drift_sec": 0.001,
+        "sync_validated": true
+      }
+    }
+  ]
+}

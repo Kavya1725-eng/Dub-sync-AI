@@ -1,0 +1,345 @@
+{% extends "base.html" %}
+
+{% block title %}Dubbing History — DubSync AI{% endblock %}
+
+{% block content %}
+<div class="container py-4 py-md-5">
+  <div class="d-flex align-items-center justify-content-between mb-4 flex-wrap gap-3">
+    <div>
+      <a href="{{ url_for('auth.dashboard') }}" class="text-muted-custom small d-inline-block mb-1">
+        <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>Back to Dashboard
+      </a>
+      <h1 class="h2 fw-bold mb-1">
+        Video <span class="brand-accent-text">Dubbing History</span>
+      </h1>
+      <p class="text-muted-custom small mb-0">
+        Browse, preview, and download your completed Hindi and Kannada dubbed videos (IST).
+      </p>
+    </div>
+    <a href="{{ url_for('dubbing.upload_page') }}" class="btn btn-primary-custom touch-target-btn">
+      <i class="bi bi-plus-lg" aria-hidden="true"></i>
+      <span>Start Dubbing</span>
+    </a>
+  </div>
+
+  <!-- Filter & Search Bar -->
+  <div class="glass-card p-3 mb-4">
+    <div class="row g-2 align-items-center">
+      <div class="col-12 col-lg-6">
+        <div class="d-flex flex-wrap gap-1" role="group" aria-label="Filter by status">
+          <button type="button" class="btn btn-secondary-custom btn-sm active filter-btn" data-filter="all">
+            All ({{ jobs|length }})
+          </button>
+          <button type="button" class="btn btn-secondary-custom btn-sm filter-btn" data-filter="completed">
+            Completed
+          </button>
+          <button type="button" class="btn btn-secondary-custom btn-sm filter-btn" data-filter="processing">
+            In Progress
+          </button>
+          <button type="button" class="btn btn-secondary-custom btn-sm filter-btn" data-filter="failed">
+            Failed
+          </button>
+        </div>
+      </div>
+
+      <div class="col-6 col-lg-2">
+        <select id="historyLangFilter" class="form-select form-select-sm" aria-label="Filter by target language">
+          <option value="all" selected>All Languages</option>
+          <option value="hi">Hindi</option>
+          <option value="kn">Kannada</option>
+        </select>
+      </div>
+
+      <div class="col-6 col-lg-4">
+        <div class="input-group input-group-sm">
+          <span class="input-group-text">
+            <i class="bi bi-search" aria-hidden="true"></i>
+          </span>
+          <input
+            type="text"
+            id="historySearchInput"
+            class="form-control"
+            placeholder="Search filename..."
+            aria-label="Search by video filename"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- History List -->
+  <div class="glass-card p-3 p-md-4">
+    {% if jobs %}
+      <!-- Desktop Table (>= lg) -->
+      <div class="table-responsive d-none d-lg-block">
+        <table class="table table-hover mb-0 align-middle" id="historyTable">
+          <thead>
+            <tr>
+              <th scope="col">Video</th>
+              <th scope="col">Target Language</th>
+              <th scope="col">Status</th>
+              <th scope="col">Duration</th>
+              <th scope="col">Date (IST)</th>
+              <th scope="col" class="text-end">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for job in jobs %}
+            {% set status_lower = (job.status or '')|lower %}
+            {% set has_file = output_available_map.get(job.id, False) if output_available_map is defined else (job.output_video_path is not none) %}
+            <tr
+              class="job-row"
+              data-status="{{ 'completed' if status_lower == 'completed' else ('failed' if status_lower == 'failed' else 'processing') }}"
+              data-lang="{{ job.target_language }}"
+              data-filename="{{ job.original_filename|lower }}"
+            >
+              <td>
+                <div class="d-flex align-items-center gap-3">
+                  <div class="sample-thumbnail">
+                    <i class="bi bi-film brand-accent-text" aria-hidden="true"></i>
+                  </div>
+                  <div>
+                    <a
+                      href="{{ url_for('dubbing.result_page' if status_lower == 'completed' else 'dubbing.processing_page', job_id=job.id) }}"
+                      class="fw-semibold d-block text-truncate"
+                      style="max-width: 220px; color: var(--text-primary);"
+                    >
+                      {{ job.original_filename }}
+                    </a>
+                    <span class="text-muted-custom x-small d-block">
+                      {{ (job.file_size_bytes / (1024*1024))|round(1) if job.file_size_bytes else '0.0' }} MB
+                    </span>
+                  </div>
+                </div>
+              </td>
+              <td>
+                <span class="badge ds-badge-primary">
+                  {{ 'Hindi (हिंदी)' if job.target_language == 'hi' else 'Kannada (ಕನ್ನಡ)' }}
+                </span>
+              </td>
+              <td>
+                {% if status_lower == 'completed' %}
+                  <span class="badge-status-ready">Completed</span>
+                {% elif status_lower == 'failed' %}
+                  <span class="badge-status-failed">Failed</span>
+                {% else %}
+                  <span class="badge-status-processing">In Progress</span>
+                {% endif %}
+              </td>
+              <td>
+                <span class="text-muted-custom small">
+                  {{ (job.duration_seconds|round(1)) ~ 's' if job.duration_seconds else '—' }}
+                </span>
+              </td>
+              <td>
+                <span class="text-muted-custom small">{{ job.created_at | format_ist }}</span>
+              </td>
+              <td class="text-end">
+                <div class="d-inline-flex flex-wrap justify-content-end gap-1">
+                  {% if status_lower == 'completed' %}
+                    <a
+                      href="{{ url_for('dubbing.result_page', job_id=job.id) }}"
+                      class="btn btn-secondary-custom btn-sm"
+                    >
+                      <i class="bi bi-play-circle" aria-hidden="true"></i>Preview
+                    </a>
+                    {% if has_file %}
+                      <a
+                        href="{{ url_for('dubbing.download_output', job_id=job.id) }}"
+                        class="btn btn-primary-custom btn-sm"
+                        title="Download Dubbed Video"
+                      >
+                        <i class="bi bi-download" aria-hidden="true"></i>
+                      </a>
+                    {% else %}
+                      <span class="badge-status-pending" title="Output file is unavailable">Unavailable</span>
+                    {% endif %}
+                  {% elif status_lower == 'failed' %}
+                    <a
+                      href="{{ url_for('dubbing.processing_page', job_id=job.id) }}"
+                      class="btn btn-secondary-custom btn-sm"
+                    >
+                      <i class="bi bi-info-circle" aria-hidden="true"></i>Details
+                    </a>
+                  {% else %}
+                    <a
+                      href="{{ url_for('dubbing.processing_page', job_id=job.id) }}"
+                      class="btn btn-secondary-custom btn-sm"
+                    >
+                      <i class="bi bi-eye" aria-hidden="true"></i>Status
+                    </a>
+                  {% endif %}
+                  <button
+                    type="button"
+                    class="btn btn-outline-danger btn-sm"
+                    onclick='deleteJob({{ job.id|tojson }}, {{ job.original_filename|tojson }})'
+                    title="Delete Video"
+                    aria-label="Delete {{ job.original_filename }}"
+                  >
+                    <i class="bi bi-trash" aria-hidden="true"></i>
+                  </button>
+                </div>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Tablet & Mobile Stacked Cards (< lg) -->
+      <div class="d-lg-none d-grid gap-3">
+        {% for job in jobs %}
+        {% set status_lower = (job.status or '')|lower %}
+        {% set has_file = output_available_map.get(job.id, False) if output_available_map is defined else (job.output_video_path is not none) %}
+        <div
+          class="surface-inset p-3 rounded-3 job-card"
+          data-status="{{ 'completed' if status_lower == 'completed' else ('failed' if status_lower == 'failed' else 'processing') }}"
+          data-lang="{{ job.target_language }}"
+          data-filename="{{ job.original_filename|lower }}"
+        >
+          <div class="d-flex align-items-start justify-content-between gap-2 mb-2">
+            <a
+              href="{{ url_for('dubbing.result_page' if status_lower == 'completed' else 'dubbing.processing_page', job_id=job.id) }}"
+              class="fw-bold small text-break"
+              style="color: var(--text-primary);"
+            >
+              {{ job.original_filename }}
+            </a>
+            {% if status_lower == 'completed' %}
+              <span class="badge-status-ready flex-shrink-0">Completed</span>
+            {% elif status_lower == 'failed' %}
+              <span class="badge-status-failed flex-shrink-0">Failed</span>
+            {% else %}
+              <span class="badge-status-processing flex-shrink-0">In Progress</span>
+            {% endif %}
+          </div>
+          <div class="d-flex flex-wrap align-items-center gap-2 mb-3 x-small text-muted-custom">
+            <span class="badge ds-badge-primary">
+              {{ 'Hindi (हिंदी)' if job.target_language == 'hi' else 'Kannada (ಕನ್ನಡ)' }}
+            </span>
+            <span>{{ (job.file_size_bytes / (1024*1024))|round(1) if job.file_size_bytes else '0.0' }} MB</span>
+            <span>&bull; {{ (job.duration_seconds|round(1)) ~ 's' if job.duration_seconds else '—' }}</span>
+            <span>&bull; {{ job.created_at | format_ist }}</span>
+          </div>
+          <div class="d-flex flex-wrap gap-2">
+            {% if status_lower == 'completed' %}
+              <a href="{{ url_for('dubbing.result_page', job_id=job.id) }}" class="btn btn-secondary-custom btn-sm flex-grow-1">
+                <i class="bi bi-play-circle" aria-hidden="true"></i>Preview
+              </a>
+              {% if has_file %}
+                <a href="{{ url_for('dubbing.download_output', job_id=job.id) }}" class="btn btn-primary-custom btn-sm flex-grow-1">
+                  <i class="bi bi-download" aria-hidden="true"></i>Download
+                </a>
+              {% else %}
+                <span class="badge-status-pending">Unavailable</span>
+              {% endif %}
+            {% elif status_lower == 'failed' %}
+              <a href="{{ url_for('dubbing.processing_page', job_id=job.id) }}" class="btn btn-secondary-custom btn-sm flex-grow-1">
+                <i class="bi bi-info-circle" aria-hidden="true"></i>Details
+              </a>
+            {% else %}
+              <a href="{{ url_for('dubbing.processing_page', job_id=job.id) }}" class="btn btn-secondary-custom btn-sm flex-grow-1">
+                <i class="bi bi-eye" aria-hidden="true"></i>Status
+              </a>
+            {% endif %}
+            <button
+              type="button"
+              class="btn btn-outline-danger btn-sm"
+              onclick='deleteJob({{ job.id|tojson }}, {{ job.original_filename|tojson }})'
+              title="Delete Video"
+              aria-label="Delete {{ job.original_filename }}"
+            >
+              <i class="bi bi-trash" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+
+      <div id="noResultsNotice" class="text-center py-4 d-none">
+        <p class="text-muted-custom small mb-0">No videos match the active filter.</p>
+      </div>
+    {% else %}
+      <div class="text-center py-5">
+        <div class="feature-icon-wrapper mx-auto">
+          <i class="bi bi-camera-reels" aria-hidden="true"></i>
+        </div>
+        <h2 class="h5 fw-bold mb-2">No Videos in Your History Yet</h2>
+        <p class="text-muted-custom small mb-4">
+          Upload an English video to generate your first Hindi or Kannada dubbed output.
+        </p>
+        <a href="{{ url_for('dubbing.upload_page') }}" class="btn btn-primary-custom">
+          <i class="bi bi-play-circle-fill" aria-hidden="true"></i>
+          <span>Start New Dubbing</span>
+        </a>
+      </div>
+    {% endif %}
+  </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var filterBtns = document.querySelectorAll(".filter-btn");
+  var langFilter = document.getElementById("historyLangFilter");
+  var searchInput = document.getElementById("historySearchInput");
+  var rows = document.querySelectorAll(".job-row, .job-card");
+  var noResults = document.getElementById("noResultsNotice");
+  var currentFilter = "all";
+
+  function filterTable() {
+    var query = searchInput ? searchInput.value.toLowerCase().trim() : "";
+    var lang = langFilter ? langFilter.value : "all";
+    var visibleCount = 0;
+
+    rows.forEach(function (row) {
+      var st = row.getAttribute("data-status");
+      var rowLang = row.getAttribute("data-lang");
+      var filename = row.getAttribute("data-filename") || "";
+
+      var matchStatus = currentFilter === "all" || st === currentFilter;
+      var matchLang = lang === "all" || rowLang === lang;
+      var matchQuery = !query || filename.indexOf(query) !== -1;
+
+      if (matchStatus && matchLang && matchQuery) {
+        row.style.display = "";
+        visibleCount++;
+      } else {
+        row.style.display = "none";
+      }
+    });
+
+    if (noResults) {
+      noResults.classList.toggle("d-none", !(visibleCount === 0 && rows.length > 0));
+    }
+  }
+
+  filterBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      filterBtns.forEach(function (b) { b.classList.remove("active"); });
+      btn.classList.add("active");
+      currentFilter = btn.getAttribute("data-filter");
+      filterTable();
+    });
+  });
+
+  if (langFilter) langFilter.addEventListener("change", filterTable);
+  if (searchInput) searchInput.addEventListener("input", filterTable);
+
+  window.deleteJob = function (jobId, filename) {
+    if (!confirm('Are you sure you want to delete "' + filename + '"?')) return;
+    fetch("/api/jobs/" + encodeURIComponent(jobId), { method: "DELETE" })
+      .then(function (res) { return res.json(); })
+      .then(function (data) {
+        if (data && data.success) {
+          window.location.reload();
+        } else {
+          alert("Unable to delete video right now.");
+        }
+      })
+      .catch(function () {
+        alert("Unable to delete video right now.");
+      });
+  };
+});
+</script>
+{% endblock %}

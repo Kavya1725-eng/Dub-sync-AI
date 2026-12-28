@@ -1,0 +1,791 @@
+{
+  "test_date": "2026-10-04T07:22:16Z",
+  "test_video": "test_videos/two_person_test.mp4",
+  "total_duration": 87.53,
+  "results": {
+    "hi": {
+      "target_language": "hi",
+      "target_language_name": "Hindi",
+      "input_duration": 87.53,
+      "speaker_count": 2,
+      "utterance_count": 36,
+      "unique_target_voices": 2,
+      "assigned_target_voices": [
+        "hi_female_01",
+        "hi_female_02"
+      ],
+      "voice_assignment_per_speaker": {
+        "SPEAKER_00": "hi_female_01",
+        "SPEAKER_01": "hi_female_02"
+      },
+      "voice_switch_count": 31,
+      "incorrect_voice_assignments": 0,
+      "speaker_identity_persistence": "100% stable across all turns",
+      "mean_duration_error_ms": 0.0,
+      "median_duration_error_ms": 0.0,
+      "p95_duration_error_ms": 0.0,
+      "pause_preservation": "Verified (Master Canvas timeline with zero temporal drift)",
+      "background_audio_preservation": "Verified (Speech-aware ducking at -9.0 dB with 50ms attack/release)",
+      "audio_clipping_detected": false,
+      "peak_amplitude": 0.8499,
+      "tts_generation_time_s": 131.26,
+      "rtf": 1.596,
+      "gpu_used": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+      "peak_vram_mb": 1621.3,
+      "utterances": [
+        {
+          "utterance": 1,
+          "speaker": "SPEAKER_00",
+          "target_voice": "hi_female_01",
+          "start": 0.0,
+          "end": 5.42,
+          "english": "Hello and welcome back to the podcast. If you're new here, my name is Sheen. I'm your host",
+          "translation": "हैलो और पॉडकास्ट में आपका स्वागत है. अगर आप यहाँ नए हैं, मेरा नाम शीन है. मैं आपका मेजबान हूँ",
+          "emotion": "neutral"
+        },
+        {
+          "utterance": 2,
+          "speaker": "SPEAKER_01",
+          "target_voice": "hi_female_02",
+          "start": 5.42,
+          "end": 6.8,
+          "english": "and today we're joined",
+          "translation": "और आज हम शामिल हो गए हैं",
+          "emotion": "neutral"
+        },
+        {
+          "utterance": 3,
+          "speaker": "SPEAKER_00",
+          "target_voice": "hi_female_01",
+          "start": 6.8,
+          "end": 8.9,
+          "english": "by the wonderful Dr. Sana Sajin.",
+          "translation": "अद्भुत डॉ. साना साजिन द्वारा।",
+          "emotion": "calm"
+        },
+        {
+          "utterance": 4,
+          "speaker": "SPEAKER_01",
+          "target_voice": "hi_female_02",
+          "start": 9.38,
+          "end": 10.28,
+          "english": "Sana is a doctor,",
+          "translation": "साना एक डॉक्टर है,",
+          "emotion": "neutral"
+        },
+        {
+          "utterance": 5,
+          "speaker": "SPEAKER_01",
+          "target_voice": "hi_female_02",
+          "start": 10.52,
+          "end": 11.72,
+          "english": "philanthropist, entrepreneur,",
+          "translation": "परोपकारी, उद्यमी,",
+          "emotion": "neutral"
+        },
+        {
+          "utterance": 6,
+          "speaker": "SPEAKER_01",
+          "target_voice": "hi_female_02",
+          "start": 12.22,
+          "end": 14.24,
+          "english": "artist, and she's the director",
+          "translation": "कलाकार, और वह निर्देशक है",
+          "emotion": "neutral"
+        },
+        {
+          "utterance": 7,
+          "speaker": "SPEAKER_00",
+          "target_voice": "hi_female_01",
+          "start": 14.24,
+          "end": 16.6,
+          "english": "at the Danube Group. And she's",
+          "translation": "और वह है",
+          "emotion": "neutral"
+        },
+        {
+          "utterance": 8,
+          "speaker": "SPEAKER_01",
+          "target_voice": "hi_female_02",
+          "start": 16.6,
+          "end": 20.34,
+          "english": "here today to share with us everything that she has learned through her wonderful journey.",
+          "translation": "वह आज हमारे साथ यह सब साझा करने के लिए यहाँ है कि उसने अपनी अद्भुत यात्रा के दौरान जो कुछ सीखा है।",
+          "emotion": "neutral"
+        },
+        {
+          "utterance": 9,
+          "speaker": "SPEAKER_00",
+          "target_voice": "hi_female_01",
+          "start": 20.6,
+          "end": 24.8,
+          "english": "Hello, Sana, welcome. Thank you so much for having me here, Sheen. Thank you. How",
+          "translation": "हैलो, सना, आपका स्वागत है. मुझे यहाँ आने के लिए बहुत बहुत धन्यवाद, शीन. धन्यवाद.",
+          "emotion": "surprise"
+        },
+        {
+          "utterance": 10,
+          "speaker": "SPEAKER_01",
+          "target_voice": "hi_female_02",
+          "start": 24.8,
+          "end": 30.74,
+          "english": "are you doing? I'm so excited to be here because, you know, it's just every day you don't",
+          "translation": "मैं यहाँ होने के लिए बहुत उत्साहित हूँ क्योंकि, आप जानते हैं, यह सिर्फ हर दिन आप नहीं है",
+          "emotion": "neutral"
+        },
+        {
+          "utterance": 11,
+          "speaker": "SPEAKER_00",
+          "target_voice": "hi_female_01",
+          "start": 30.74,
+          "end": 31.06,
+          "english": "meet someone",
+          "translation": "किसी से मिलें",
+          "emotion": "neutral"
+        },
+        {
+          "utterance": 12,
+          "speaker": "SPEAKER_00",
+          "target_voice": "hi_female_01",
+          "start": 31.06,
+          "end": 32.96,
+          "english": "like you. You got literally the",
+          "translation": "आप शाब्दिक रूप से",
+          "emotion": "neutral"
+        },
+        {
+          "utterance": 13,
+          "speaker": "SPEAKER_01",
+          "target_voice": "hi_female_02",
+          "start": 32.96,
+          "end": 33.58,
+          "english": "sheen in you.",
+          "translation": "तुम में चमकता है।",
+          "emotion": "neutral"
+        },
+        {
+          "utterance": 14,
+          "speaker": "SPEAKER_00",
+          "target_voice": "hi_female_01",
+          "start": 33.76,
+          "end": 36.08,
+          "english": "You got the shine and sparkles. I'm really happy to exchange",
+          "translation": "आप चमक और चमक है. मैं वास्तव में खुशी से आदान-प्रदान करने के लिए",
+          "emotion": "neutral"
+        },
+        {
+          "utterance": 15,
+          "speaker": "SPEAKER_01",
+          "target_voice": "hi_female_02",
+          "start": 36.08,
+          "end": 38.16,
+          "english": "this energy. That's so sweet. Honestly, when I",
+          "translation": "यह ऊर्जा. यह बहुत प्यारा है. ईमानदारी से, जब मैं",
+          "emotion": "surprise"
+        },
+        {
+          "utterance": 16,
+          "speaker": "SPEAKER_00",
+          "target_voice": "hi_female_01",
+          "start": 38.16,
+          "end": 43.78,
+          "english": "was doing my homework for this podcast and I was watching all of your reels, I was like, your energy is contagious.",
+          "translation": "मैं इस पॉडकास्ट के लिए अपना होमवर्क कर रहा था और मैं अपने सभी रीलों को देख रहा था, मैं था जैसे, अपनी ऊर्जा संक्रामक है.",
+          "emotion": "neutral"
+        },
+        {
+          "utterance": 17,
+          "speaker": "SPEAKER_01",
+          "target_voice": "hi_female_02",
+          "start": 44.1,
+          "end": 45.12,
+          "english": "It's very rare to come across",
+          "translation": "यह बहुत ही दुर्लभ है",
+          "emotion": "neutral"
+        },
+        {
+          "utterance": 18,
+          "speaker": "SPEAKER_00",
+          "target_voice": "hi_female_01",
+          "start": 45.12,
+          "end": 47.32,
+          "english": "people who are bubbly and happy",
+          "translation": "लोग जो बुलबुला और खुश हैं",
+          "emotion": "calm"
+        },
+        {
+          "utterance": 19,
+          "speaker": "SPEAKER_01",
+          "target_voice": "hi_female_02",
+          "start": 47.32,
+          "end": 48.0,
+          "english": "all the time.",
+          "translation": "हर समय.",
+          "emotion": "neutral"
+        },
+        {
+          "utterance": 20,
+          "speaker": "SPEAKER_00",
+          "target_voice": "hi_female_01",
+          "start": 48.0,
+          "end": 48.76,
+          "english": "And I'm really happy",
+          "translation": "और मैं वास्तव में खुश हूँ",
+          "emotion": "neutral"
+        },
+        {
+          "utterance": 21,
+          "speaker": "SPEAKER_01",
+          "target_voice": "hi_female_02",
+          "start": 48.76,
+          "end": 50.18,
+          "english": "that you're actually like this in person",
+          "translation": "कि आप वास्तव में इस तरह के व्यक्ति में हैं",
+          "emotion": "neutral"
+        },
+        {
+          "utterance": 22,
+          "speaker": "SPEAKER_00",
+          "target_voice": "hi_female_01",
+          "start": 50.18,
+          "end": 50.66,
+          "english": "as well.",
+          "translation": "साथ ही.",
+          "emotion": "neutral"
+        },
+        {
+          "utterance": 23,
+          "speaker": "SPEAKER_01",
+          "target_voice": "hi_female_02",
+          "start": 51.06,
+          "end": 54.68,
+          "english": "So very excited for this conversation. So tell us a little bit about your journey.",
+          "translation": "इस वार्तालाप के लिए बहुत उत्साहित हूँ. तो हमें अपनी यात्रा के बारे में थोड़ा बताओ.",
+          "emotion": "surprise"
+        },
+        {
+          "utterance": 24,
+          "speaker": "SPEAKER_00",
+          "target_voice": "hi_female_01",
+          "start": 55.06,
+          "end": 56.06,
+          "english": "Oh, well, where do we start?",
+          "translation": "ओह, खैर, हम कहाँ से शुरू करते हैं?",
+          "emotion": "neutral"
+        },
+        {
+          "utterance": 25,
+          "speaker": "SPEAKER_01",
+          "target_voice": "hi_female_02",
+          "start": 56.3,
+          "end": 58.78,
+          "english": "We started with medicine, right? Should we go there?",
+          "translation": "हम दवा के साथ शुरू किया, है ना? हम वहाँ जाना चाहिए?",
+          "emotion": "calm"
+        },
+        {
+          "utterance": 26,
+          "speaker": "SPEAKER_00",
+          "target_voice": "hi_female_01",
+          "start": 59.92,
+          "end": 61.38,
+          "english": "So why did I want",
+          "translation": "तो मैं क्यों चाहता था",
+          "emotion": "surprise"
+        },
+        {
+          "utterance": 27,
+          "speaker": "SPEAKER_00",
+          "target_voice": "hi_female_01",
+          "start": 61.38,
+          "end": 66.79,
+          "english": "to be a doctor? Yeah. Somehow, because my family, we have a family of",
+          "translation": "हाँ. किसी तरह, क्योंकि मेरे परिवार में, हमारे पास एक परिवार है",
+          "emotion": "neutral"
+        },
+        {
+          "utterance": 28,
+          "speaker": "SPEAKER_01",
+          "target_voice": "hi_female_02",
+          "start": 66.79,
+          "end": 68.23,
+          "english": "36 doctors at the moment,",
+          "translation": "इस समय 36 डॉक्टरों,",
+          "emotion": "neutral"
+        },
+        {
+          "utterance": 29,
+          "speaker": "SPEAKER_00",
+          "target_voice": "hi_female_01",
+          "start": 68.51,
+          "end": 68.99,
+          "english": "you know, so",
+          "translation": "आप जानते हैं, तो",
+          "emotion": "neutral"
+        },
+        {
+          "utterance": 30,
+          "speaker": "SPEAKER_01",
+          "target_voice": "hi_female_02",
+          "start": 68.99,
+          "end": 70.37,
+          "english": "I like how you said,",
+          "translation": "मुझे पसंद है कि आप कैसे कहा,",
+          "emotion": "calm"
+        },
+        {
+          "utterance": 31,
+          "speaker": "SPEAKER_00",
+          "target_voice": "hi_female_01",
+          "start": 70.47,
+          "end": 71.03,
+          "english": "at the moment,",
+          "translation": "इस समय,",
+          "emotion": "neutral"
+        },
+        {
+          "utterance": 32,
+          "speaker": "SPEAKER_01",
+          "target_voice": "hi_female_02",
+          "start": 71.33,
+          "end": 74.05,
+          "english": "like this one, because this is ongoing, right? So",
+          "translation": "इस तरह, क्योंकि यह चल रहा है, है ना? तो",
+          "emotion": "surprise"
+        },
+        {
+          "utterance": 33,
+          "speaker": "SPEAKER_00",
+          "target_voice": "hi_female_01",
+          "start": 74.05,
+          "end": 81.49,
+          "english": "when you have so many healers in your family and coming from the Indian diaspora, you choose",
+          "translation": "जब आपके परिवार में इतने सारे चिकित्सक होते हैं और आप भारतीय प्रवासी से आते हैं, तो आप चुनते हैं",
+          "emotion": "neutral"
+        },
+        {
+          "utterance": 34,
+          "speaker": "SPEAKER_01",
+          "target_voice": "hi_female_02",
+          "start": 81.83,
+          "end": 84.03,
+          "english": "things which put you at a certain level.",
+          "translation": "कुछ चीजें जो आपको एक निश्चित स्तर पर रखती हैं।",
+          "emotion": "surprise"
+        },
+        {
+          "utterance": 35,
+          "speaker": "SPEAKER_00",
+          "target_voice": "hi_female_01",
+          "start": 84.15,
+          "end": 86.29,
+          "english": "And it becoming a doctor is always something which is",
+          "translation": "और डॉक्टर बनना हमेशा कुछ ऐसा होता है जो",
+          "emotion": "calm"
+        },
+        {
+          "utterance": 36,
+          "speaker": "SPEAKER_01",
+          "target_voice": "hi_female_02",
+          "start": 86.29,
+          "end": 87.51,
+          "english": "respected throughout, you know?",
+          "translation": "पूरे समय सम्मान किया, आप जानते हैं?",
+          "emotion": "neutral"
+        }
+      ]
+    },
+    "kn": {
+      "target_language": "kn",
+      "target_language_name": "Kannada",
+      "input_duration": 87.53,
+      "speaker_count": 2,
+      "utterance_count": 36,
+      "unique_target_voices": 2,
+      "assigned_target_voices": [
+        "kn_female_01",
+        "kn_female_02"
+      ],
+      "voice_assignment_per_speaker": {
+        "SPEAKER_00": "kn_female_01",
+        "SPEAKER_01": "kn_female_02"
+      },
+      "voice_switch_count": 31,
+      "incorrect_voice_assignments": 0,
+      "speaker_identity_persistence": "100% stable across all turns",
+      "mean_duration_error_ms": 0.0,
+      "median_duration_error_ms": 0.0,
+      "p95_duration_error_ms": 0.0,
+      "pause_preservation": "Verified (Master Canvas timeline with zero temporal drift)",
+      "background_audio_preservation": "Verified (Speech-aware ducking at -9.0 dB with 50ms attack/release)",
+      "audio_clipping_detected": false,
+      "peak_amplitude": 0.8499,
+      "tts_generation_time_s": 73.1,
+      "rtf": 0.889,
+      "gpu_used": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+      "peak_vram_mb": 1630.1,
+      "utterances": [
+        {
+          "utterance": 1,
+          "speaker": "SPEAKER_00",
+          "target_voice": "kn_female_01",
+          "start": 0.0,
+          "end": 5.42,
+          "english": "Hello and welcome back to the podcast. If you're new here, my name is Sheen. I'm your host",
+          "translation": "ಹಲೋ ಮತ್ತು ಪಾಡ್ಕ್ಯಾಸ್ಟ್ ಗೆ ಸ್ವಾಗತ. ನೀವು ಇಲ್ಲಿ ಹೊಸಬರಾಗಿದ್ದರೆ, ನನ್ನ ಹೆಸರು ಶೀನ್. ನಾನು ನಿಮ್ಮ ಹೋಸ್ಟ್",
+          "emotion": "neutral"
+        },
+        {
+          "utterance": 2,
+          "speaker": "SPEAKER_01",
+          "target_voice": "kn_female_02",
+          "start": 5.42,
+          "end": 6.8,
+          "english": "and today we're joined",
+          "translation": "ಮತ್ತು ಇಂದು ನಾವು ಸೇರಿಕೊಂಡಿದ್ದೇವೆ",
+          "emotion": "neutral"
+        },
+        {
+          "utterance": 3,
+          "speaker": "SPEAKER_00",
+          "target_voice": "kn_female_01",
+          "start": 6.8,
+          "end": 8.9,
+          "english": "by the wonderful Dr. Sana Sajin.",
+          "translation": "ಅದ್ಭುತ ಡಾ. ಸನಾ ಸಜೀನ್ ಅವರಿಂದ.",
+          "emotion": "calm"
+        },
+        {
+          "utterance": 4,
+          "speaker": "SPEAKER_01",
+          "target_voice": "kn_female_02",
+          "start": 9.38,
+          "end": 10.28,
+          "english": "Sana is a doctor,",
+          "translation": "ಸನಾ ಡಾಕ್ಟರ್,",
+          "emotion": "neutral"
+        },
+        {
+          "utterance": 5,
+          "speaker": "SPEAKER_01",
+          "target_voice": "kn_female_02",
+          "start": 10.52,
+          "end": 11.72,
+          "english": "philanthropist, entrepreneur,",
+          "translation": "ದಾನಿ, ಉದ್ಯಮಿ,",
+          "emotion": "neutral"
+        },
+        {
+          "utterance": 6,
+          "speaker": "SPEAKER_01",
+          "target_voice": "kn_female_02",
+          "start": 12.22,
+          "end": 14.24,
+          "english": "artist, and she's the director",
+          "translation": "ಕಲಾವಿದ, ಮತ್ತು ಅವಳು ನಿರ್ದೇಶಕ",
+          "emotion": "neutral"
+        },
+        {
+          "utterance": 7,
+          "speaker": "SPEAKER_00",
+          "target_voice": "kn_female_01",
+          "start": 14.24,
+          "end": 16.6,
+          "english": "at the Danube Group. And she's",
+          "translation": "ಡನ್ಯೂಬ್ ಗ್ರೂಪ್ ನಲ್ಲಿ.",
+          "emotion": "neutral"
+        },
+        {
+          "utterance": 8,
+          "speaker": "SPEAKER_01",
+          "target_voice": "kn_female_02",
+          "start": 16.6,
+          "end": 20.34,
+          "english": "here today to share with us everything that she has learned through her wonderful journey.",
+          "translation": "ಅವಳು ತನ್ನ ಅದ್ಭುತ ಪ್ರಯಾಣದ ಮೂಲಕ ಕಲಿತ ಎಲ್ಲವನ್ನೂ ನಮ್ಮೊಂದಿಗೆ ಹಂಚಿಕೊಳ್ಳಲು ಇಂದು ಇಲ್ಲಿಗೆ ಬಂದಿದ್ದಾಳೆ.",
+          "emotion": "neutral"
+        },
+        {
+          "utterance": 9,
+          "speaker": "SPEAKER_00",
+          "target_voice": "kn_female_01",
+          "start": 20.6,
+          "end": 24.8,
+          "english": "Hello, Sana, welcome. Thank you so much for having me here, Sheen. Thank you. How",
+          "translation": "ಹಲೋ, ಸನಾ, ಸ್ವಾಗತ. ನನ್ನನ್ನು ಇಲ್ಲಿಗೆ ಕರೆದಿದ್ದಕ್ಕಾಗಿ ತುಂಬಾ ಧನ್ಯವಾದಗಳು, ಶೀನ್. ಧನ್ಯವಾದಗಳು.",
+          "emotion": "surprise"
+        },
+        {
+          "utterance": 10,
+          "speaker": "SPEAKER_01",
+          "target_voice": "kn_female_02",
+          "start": 24.8,
+          "end": 30.74,
+          "english": "are you doing? I'm so excited to be here because, you know, it's just every day you don't",
+          "translation": "ನಾನು ಇಲ್ಲಿ ಇರುವುದಕ್ಕೆ ತುಂಬಾ ಉತ್ಸುಕನಾಗಿದ್ದೇನೆ, ಏಕೆಂದರೆ, ನಿಮಗೆ ತಿಳಿದಿರುವಂತೆ, ಪ್ರತಿದಿನ ನೀವು",
+          "emotion": "neutral"
+        },
+        {
+          "utterance": 11,
+          "speaker": "SPEAKER_00",
+          "target_voice": "kn_female_01",
+          "start": 30.74,
+          "end": 31.06,
+          "english": "meet someone",
+          "translation": "ಯಾರನ್ನಾದರೂ ಭೇಟಿ ಮಾಡಿ",
+          "emotion": "neutral"
+        },
+        {
+          "utterance": 12,
+          "speaker": "SPEAKER_00",
+          "target_voice": "kn_female_01",
+          "start": 31.06,
+          "end": 32.96,
+          "english": "like you. You got literally the",
+          "translation": "ನಿಮ್ಮಂತೆಯೇ. ನೀವು ಅಕ್ಷರಶಃ",
+          "emotion": "neutral"
+        },
+        {
+          "utterance": 13,
+          "speaker": "SPEAKER_01",
+          "target_voice": "kn_female_02",
+          "start": 32.96,
+          "end": 33.58,
+          "english": "sheen in you.",
+          "translation": "ನಿನ್ನಲ್ಲಿ ಹೊಳೆಯುವ.",
+          "emotion": "neutral"
+        },
+        {
+          "utterance": 14,
+          "speaker": "SPEAKER_00",
+          "target_voice": "kn_female_01",
+          "start": 33.76,
+          "end": 36.08,
+          "english": "You got the shine and sparkles. I'm really happy to exchange",
+          "translation": "ನೀವು ಹೊಳಪನ್ನು ಮತ್ತು ಹೊಳಪನ್ನು ಹೊಂದಿದ್ದೀರಿ. ನಾನು ನಿಜವಾಗಿಯೂ ವಿನಿಮಯ ಮಾಡಲು ಸಂತೋಷವಾಗಿದೆ",
+          "emotion": "neutral"
+        },
+        {
+          "utterance": 15,
+          "speaker": "SPEAKER_01",
+          "target_voice": "kn_female_02",
+          "start": 36.08,
+          "end": 38.16,
+          "english": "this energy. That's so sweet. Honestly, when I",
+          "translation": "ಈ ಶಕ್ತಿ. ಅದು ತುಂಬಾ ಸಿಹಿ. ಪ್ರಾಮಾಣಿಕವಾಗಿ, ನಾನು",
+          "emotion": "surprise"
+        },
+        {
+          "utterance": 16,
+          "speaker": "SPEAKER_00",
+          "target_voice": "kn_female_01",
+          "start": 38.16,
+          "end": 43.78,
+          "english": "was doing my homework for this podcast and I was watching all of your reels, I was like, your energy is contagious.",
+          "translation": "ನಾನು ಈ ಪಾಡ್ಕ್ಯಾಸ್ಟ್ಗಾಗಿ ನನ್ನ ಹೋಮ್ವರ್ಕ್ ಮಾಡುತ್ತಿದ್ದೆ ಮತ್ತು ನಾನು ನಿಮ್ಮ ಎಲ್ಲಾ ರೋಲ್ಗಳನ್ನು ನೋಡುತ್ತಿದ್ದೆ, ನಾನು, ನಿಮ್ಮ ಶಕ್ತಿ ಸಾಂಕ್ರಾಮಿಕವಾಗಿದೆ.",
+          "emotion": "neutral"
+        },
+        {
+          "utterance": 17,
+          "speaker": "SPEAKER_01",
+          "target_voice": "kn_female_02",
+          "start": 44.1,
+          "end": 45.12,
+          "english": "It's very rare to come across",
+          "translation": "ಇದು ಬಹಳ ಅಪರೂಪದ ಭೇಟಿ",
+          "emotion": "neutral"
+        },
+        {
+          "utterance": 18,
+          "speaker": "SPEAKER_00",
+          "target_voice": "kn_female_01",
+          "start": 45.12,
+          "end": 47.32,
+          "english": "people who are bubbly and happy",
+          "translation": "ಬೂದು ಮತ್ತು ಸಂತೋಷದ ಜನರು",
+          "emotion": "calm"
+        },
+        {
+          "utterance": 19,
+          "speaker": "SPEAKER_01",
+          "target_voice": "kn_female_02",
+          "start": 47.32,
+          "end": 48.0,
+          "english": "all the time.",
+          "translation": "ಎಲ್ಲಾ ಸಮಯದಲ್ಲೂ.",
+          "emotion": "neutral"
+        },
+        {
+          "utterance": 20,
+          "speaker": "SPEAKER_00",
+          "target_voice": "kn_female_01",
+          "start": 48.0,
+          "end": 48.76,
+          "english": "And I'm really happy",
+          "translation": "ಮತ್ತು ನಾನು ನಿಜವಾಗಿಯೂ ಸಂತೋಷವಾಗಿದೆ",
+          "emotion": "neutral"
+        },
+        {
+          "utterance": 21,
+          "speaker": "SPEAKER_01",
+          "target_voice": "kn_female_02",
+          "start": 48.76,
+          "end": 50.18,
+          "english": "that you're actually like this in person",
+          "translation": "ನೀವು ನಿಜವಾಗಿ ಈ ರೀತಿಯ ವ್ಯಕ್ತಿ ಎಂದು",
+          "emotion": "neutral"
+        },
+        {
+          "utterance": 22,
+          "speaker": "SPEAKER_00",
+          "target_voice": "kn_female_01",
+          "start": 50.18,
+          "end": 50.66,
+          "english": "as well.",
+          "translation": "ಹಾಗೆಯೇ.",
+          "emotion": "neutral"
+        },
+        {
+          "utterance": 23,
+          "speaker": "SPEAKER_01",
+          "target_voice": "kn_female_02",
+          "start": 51.06,
+          "end": 54.68,
+          "english": "So very excited for this conversation. So tell us a little bit about your journey.",
+          "translation": "ಈ ಸಂಭಾಷಣೆಗೆ ತುಂಬಾ ಉತ್ಸುಕನಾಗಿದ್ದೇನೆ. ಆದ್ದರಿಂದ ನಿಮ್ಮ ಪ್ರಯಾಣದ ಬಗ್ಗೆ ಸ್ವಲ್ಪ ಹೇಳಿ.",
+          "emotion": "surprise"
+        },
+        {
+          "utterance": 24,
+          "speaker": "SPEAKER_00",
+          "target_voice": "kn_female_01",
+          "start": 55.06,
+          "end": 56.06,
+          "english": "Oh, well, where do we start?",
+          "translation": "ಓಹ್, ಸರಿ, ನಾವು ಎಲ್ಲಿಂದ ಪ್ರಾರಂಭಿಸಬೇಕು?",
+          "emotion": "neutral"
+        },
+        {
+          "utterance": 25,
+          "speaker": "SPEAKER_01",
+          "target_voice": "kn_female_02",
+          "start": 56.3,
+          "end": 58.78,
+          "english": "We started with medicine, right? Should we go there?",
+          "translation": "ನಾವು ಔಷಧದೊಂದಿಗೆ ಪ್ರಾರಂಭಿಸಿದ್ದೇವೆ, ಸರಿ? ನಾವು ಅಲ್ಲಿಗೆ ಹೋಗಬೇಕೇ?",
+          "emotion": "calm"
+        },
+        {
+          "utterance": 26,
+          "speaker": "SPEAKER_00",
+          "target_voice": "kn_female_01",
+          "start": 59.92,
+          "end": 61.38,
+          "english": "So why did I want",
+          "translation": "ಹಾಗಾದರೆ ನಾನು ಯಾಕೆ ಬಯಸಿದ್ದೆ",
+          "emotion": "surprise"
+        },
+        {
+          "utterance": 27,
+          "speaker": "SPEAKER_00",
+          "target_voice": "kn_female_01",
+          "start": 61.38,
+          "end": 66.79,
+          "english": "to be a doctor? Yeah. Somehow, because my family, we have a family of",
+          "translation": "ಹೌದು. ಹೇಗಾದರೂ, ನನ್ನ ಕುಟುಂಬದಲ್ಲಿ, ನಾವು",
+          "emotion": "neutral"
+        },
+        {
+          "utterance": 28,
+          "speaker": "SPEAKER_01",
+          "target_voice": "kn_female_02",
+          "start": 66.79,
+          "end": 68.23,
+          "english": "36 doctors at the moment,",
+          "translation": "ಈ ಕ್ಷಣದಲ್ಲಿ 36 ವೈದ್ಯರು,",
+          "emotion": "neutral"
+        },
+        {
+          "utterance": 29,
+          "speaker": "SPEAKER_00",
+          "target_voice": "kn_female_01",
+          "start": 68.51,
+          "end": 68.99,
+          "english": "you know, so",
+          "translation": "ನೀವು ತಿಳಿದಿರುವಂತೆ, ಆದ್ದರಿಂದ",
+          "emotion": "neutral"
+        },
+        {
+          "utterance": 30,
+          "speaker": "SPEAKER_01",
+          "target_voice": "kn_female_02",
+          "start": 68.99,
+          "end": 70.37,
+          "english": "I like how you said,",
+          "translation": "ನೀವು ಹೇಳಿದ ರೀತಿ ನನಗೆ ಇಷ್ಟವಾಯಿತು,",
+          "emotion": "calm"
+        },
+        {
+          "utterance": 31,
+          "speaker": "SPEAKER_00",
+          "target_voice": "kn_female_01",
+          "start": 70.47,
+          "end": 71.03,
+          "english": "at the moment,",
+          "translation": "ಈ ಕ್ಷಣದಲ್ಲಿ,",
+          "emotion": "neutral"
+        },
+        {
+          "utterance": 32,
+          "speaker": "SPEAKER_01",
+          "target_voice": "kn_female_02",
+          "start": 71.33,
+          "end": 74.05,
+          "english": "like this one, because this is ongoing, right? So",
+          "translation": "ಈ ಒಂದು, ಏಕೆಂದರೆ ಇದು ನಡೆಯುತ್ತಿದೆ, ಸರಿ?",
+          "emotion": "surprise"
+        },
+        {
+          "utterance": 33,
+          "speaker": "SPEAKER_00",
+          "target_voice": "kn_female_01",
+          "start": 74.05,
+          "end": 81.49,
+          "english": "when you have so many healers in your family and coming from the Indian diaspora, you choose",
+          "translation": "ನಿಮ್ಮ ಕುಟುಂಬದಲ್ಲಿ ಅನೇಕ ಗುಣಪಡಿಸುವವರು ಇದ್ದಾಗ ಮತ್ತು ಭಾರತೀಯ ವಲಸಿಗರಿಂದ ಬಂದಾಗ, ನೀವು ಆಯ್ಕೆ ಮಾಡಿಕೊಳ್ಳುತ್ತೀರಿ",
+          "emotion": "neutral"
+        },
+        {
+          "utterance": 34,
+          "speaker": "SPEAKER_01",
+          "target_voice": "kn_female_02",
+          "start": 81.83,
+          "end": 84.03,
+          "english": "things which put you at a certain level.",
+          "translation": "ನಿಮ್ಮನ್ನು ಒಂದು ನಿರ್ದಿಷ್ಟ ಮಟ್ಟಕ್ಕೆ ತರುವ ವಿಷಯಗಳು.",
+          "emotion": "surprise"
+        },
+        {
+          "utterance": 35,
+          "speaker": "SPEAKER_00",
+          "target_voice": "kn_female_01",
+          "start": 84.15,
+          "end": 86.29,
+          "english": "And it becoming a doctor is always something which is",
+          "translation": "ಮತ್ತು ಡಾಕ್ಟರ್ ಆಗುವುದು ಯಾವಾಗಲೂ ಏನನ್ನಾದರೂ",
+          "emotion": "calm"
+        },
+        {
+          "utterance": 36,
+          "speaker": "SPEAKER_01",
+          "target_voice": "kn_female_02",
+          "start": 86.29,
+          "end": 87.51,
+          "english": "respected throughout, you know?",
+          "translation": "ಎಲ್ಲಾ ಸಮಯದಲ್ಲೂ ಗೌರವಾನ್ವಿತ, ನಿಮಗೆ ತಿಳಿದಿದೆ?",
+          "emotion": "neutral"
+        }
+      ]
+    }
+  }
+}

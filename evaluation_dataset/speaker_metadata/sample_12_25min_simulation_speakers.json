@@ -1,0 +1,11 @@
+{
+  "sample_id": "sample_12_25min_simulation",
+  "num_speakers": 1,
+  "speakers": [
+    {
+      "speaker_id": "SPEAKER_00",
+      "gender": "female",
+      "f0_hz": 205.0
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block title %}AI Assistant - DubbingAI{% endblock %}
+
+{% block content %}
+<div class="container py-4 py-md-5" style="min-height: 85vh;">
+    <div class="row">
+        <div class="col-lg-10 mx-auto">
+            <div class="glass-card p-4 d-flex flex-column" style="min-height: 75vh;">
+                <!-- Header -->
+                <div class="d-flex align-items-center justify-content-between pb-3 border-bottom border-secondary mb-3">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="avatar-md rounded-circle bg-primary bg-opacity-25 p-2 text-success fs-4">
+                            <i class="bi bi-robot"></i>
+                        </div>
+                        <div>
+                            <h5 class="text-white fw-bold mb-0">Google ADK Dubbing Orchestrator</h5>
+                            <span class="text-white-50 x-small"><i class="bi bi-circle-fill text-success me-1" style="font-size: 8px;"></i> Connected via MCP Toolbox for Databases</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-outline-light btn-sm rounded-pill" id="clearChatBtn">
+                        <i class="bi bi-arrow-clockwise me-1"></i> New Conversation
+                    </button>
+                </div>
+
+                <!-- Chat Messages Scroll Area -->
+                <div class="chat-messages-container flex-grow-1 overflow-auto p-3 mb-3 rounded bg-black border border-secondary" id="chatMessages" style="max-height: 55vh;">
+                    <div class="d-flex align-items-start gap-3 mb-3">
+                        <div class="avatar-sm rounded-circle bg-primary bg-opacity-25 p-2 text-success">
+                            <i class="bi bi-robot"></i>
+                        </div>
+                        <div class="p-3 rounded bg-secondary bg-opacity-25 border border-secondary text-white small max-w-xl">
+                            Hello! I am your <strong>DubbingAI Assistant</strong>. I can help you:
+                            <ul class="mb-0 mt-2 ps-3">
+                                <li>Dub videos into Hindi or Kannada</li>
+                                <li>Verify pause alignment settings</li>
+                                <li>Inspect project processing states</li>
+                                <li>Manage authorized voice cloning profiles</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Suggested Quick Prompts -->
+                <div class="d-flex flex-wrap gap-2 mb-3">
+                    <button class="btn btn-dark btn-sm rounded-pill text-white-50 quick-prompt-btn border-secondary x-small" data-prompt="Dub my latest video into Kannada with pause preservation">
+                        "Dub my latest video into Kannada"
+                    </button>
+                    <button class="btn btn-dark btn-sm rounded-pill text-white-50 quick-prompt-btn border-secondary x-small" data-prompt="What is the status of my active jobs?">
+                        "Check my active job status"
+                    </button>
+                    <button class="btn btn-dark btn-sm rounded-pill text-white-50 quick-prompt-btn border-secondary x-small" data-prompt="How does pause alignment work in DubbingAI?">
+                        "Explain pause alignment"
+                    </button>
+                </div>
+
+                <!-- Chat Input Bar -->
+                <div class="input-group">
+                    <input type="text" id="chatInput" class="form-control bg-dark text-white border-secondary" placeholder="Type instructions for the dubbing orchestrator...">
+                    <button class="btn btn-primary-custom px-4 fw-bold" id="chatSendBtn">
+                        <i class="bi bi-send-fill me-1"></i> Send
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.x-small { font-size: 0.75rem; }
+.max-w-xl { max-width: 80%; }
+</style>
+{% endblock %}

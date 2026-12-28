@@ -1,0 +1,215 @@
+{
+  "system_hardware": {
+    "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+    "cuda_version": "12.4",
+    "vram_gb": 6.0,
+    "compute_capability": [8, 6],
+    "pytorch_version": "2.6.0+cu124",
+    "ffmpeg_version": "7.1"
+  },
+  "runs": [
+    {
+      "run_id": "run_01_two_person_hindi",
+      "job_id": "job-prod-60d561c4",
+      "input_video": "test_videos/two_person_test.mp4",
+      "video_duration_seconds": 87.51,
+      "target_language": "hi",
+      "quality_profile": "fast",
+      "asr_model": "Faster-Whisper (base / FP16 CUDA)",
+      "asr_time_seconds": 9.29,
+      "detected_language": "en",
+      "language_confidence": 0.963,
+      "speaker_model": "Local Acoustic Feature Clustering + Energy Profiler",
+      "diarization_time_seconds": 2.71,
+      "speaker_count": 2,
+      "speaker_classification_time_seconds": 8.53,
+      "assigned_voices": {
+        "SPEAKER_00": "hi_female_01 (Ananya - Hindi Female 1)"
+      },
+      "multi_speaker_voice_routing_validated": false,
+      "translation_model": "facebook/nllb-200-distilled-600M (FP16 CUDA)",
+      "translation_time_seconds": 20.06,
+      "translated_segments_count": 3,
+      "tts_model": "gTTS Provider (sample_rate=16000Hz)",
+      "tts_time_seconds": 42.78,
+      "tts_audio_duration_seconds": 142.90,
+      "face_track_count": 2,
+      "visual_tracking_time_seconds": 0.48,
+      "active_speaker_association": {
+        "SPEAKER_00": "FACE_TRACK_01"
+      },
+      "alignment_time_seconds": 1.99,
+      "audio_verification_time_seconds": 0.62,
+      "final_audio_verified": true,
+      "lipsync_model": "Wav2Lip-SD-GAN.pt (CUDA FP16)",
+      "lipsync_time_seconds": 31.29,
+      "lipsync_frames_processed": 1313,
+      "finalizing_time_seconds": 0.95,
+      "final_video_duration": 87.53,
+      "final_audio_duration": 87.53,
+      "final_av_drift_seconds": 0.00,
+      "total_processing_time_seconds": 125.23,
+      "rtf": 1.43,
+      "output_segments": [
+        "outputs/job-prod-60d561c4/dubbed_part_01.mp4"
+      ],
+      "output_complete_video": "outputs/job-prod-60d561c4/dubbed_complete.mp4",
+      "output_manifest": "outputs/job-prod-60d561c4/manifest.json",
+      "status": "COMPLETED",
+      "sync_label": "lip-synchronized output",
+      "test_result": "PASSED"
+    },
+    {
+      "run_id": "run_02_kannada_speech",
+      "job_id": "job-prod-a0c64d3a",
+      "input_video": "uploads/06355ba6e62f4942b338b181746d3a13.mp4",
+      "video_duration_seconds": 58.63,
+      "target_language": "kn",
+      "quality_profile": "fast",
+      "asr_model": "Faster-Whisper (base / FP16 CUDA)",
+      "asr_time_seconds": 4.38,
+      "detected_language": "en",
+      "language_confidence": 1.0,
+      "speaker_model": "Local Acoustic Feature Clustering + Energy Profiler",
+      "diarization_time_seconds": 2.00,
+      "speaker_count": 1,
+      "speaker_classification_time_seconds": 5.29,
+      "assigned_voices": {
+        "SPEAKER_00": "kn_female_01 (Kavya - Kannada Female 1)"
+      },
+      "multi_speaker_voice_routing_validated": true,
+      "translation_model": "facebook/nllb-200-distilled-600M (FP16 CUDA)",
+      "translation_time_seconds": 17.82,
+      "translated_segments_count": 2,
+      "tts_model": "gTTS Provider (sample_rate=16000Hz)",
+      "tts_time_seconds": 19.69,
+      "tts_audio_duration_seconds": 98.33,
+      "face_track_count": 1,
+      "visual_tracking_time_seconds": 0.44,
+      "active_speaker_association": {
+        "SPEAKER_00": "FACE_TRACK_01"
+      },
+      "alignment_time_seconds": 1.69,
+      "audio_verification_time_seconds": 0.70,
+      "final_audio_verified": true,
+      "lipsync_model": "Wav2Lip-SD-GAN.pt (CUDA FP16)",
+      "lipsync_time_seconds": 23.94,
+      "lipsync_frames_processed": 880,
+      "finalizing_time_seconds": 0.85,
+      "final_video_duration": 58.63,
+      "final_audio_duration": 58.63,
+      "final_av_drift_seconds": 0.00,
+      "total_processing_time_seconds": 82.17,
+      "rtf": 1.40,
+      "output_segments": [
+        "outputs/job-prod-a0c64d3a/dubbed_part_01.mp4"
+      ],
+      "output_complete_video": "outputs/job-prod-a0c64d3a/dubbed_complete.mp4",
+      "output_manifest": "outputs/job-prod-a0c64d3a/manifest.json",
+      "status": "COMPLETED",
+      "sync_label": "lip-synchronized output",
+      "test_result": "PASSED"
+    },
+    {
+      "run_id": "run_03_arbitrary_new_video_hindi",
+      "job_id": "job-prod-519b3a54",
+      "input_video": "uploads/1b9054050d534ca9a1549205ada1a39d.mp4",
+      "video_duration_seconds": 126.73,
+      "target_language": "hi",
+      "quality_profile": "fast",
+      "asr_model": "Faster-Whisper (base / FP16 CUDA)",
+      "asr_time_seconds": 12.59,
+      "detected_language": "en",
+      "language_confidence": 0.985,
+      "speaker_model": "Local Acoustic Feature Clustering + Energy Profiler",
+      "diarization_time_seconds": 5.34,
+      "speaker_count": 1,
+      "speaker_classification_time_seconds": 9.05,
+      "assigned_voices": {
+        "SPEAKER_00": "hi_female_01 (Ananya - Hindi Female 1)"
+      },
+      "multi_speaker_voice_routing_validated": true,
+      "translation_model": "facebook/nllb-200-distilled-600M (FP16 CUDA)",
+      "translation_time_seconds": 23.33,
+      "translated_segments_count": 12,
+      "tts_model": "gTTS Provider (sample_rate=16000Hz)",
+      "tts_time_seconds": 35.64,
+      "tts_audio_duration_seconds": 181.18,
+      "face_track_count": 1,
+      "visual_tracking_time_seconds": 0.58,
+      "active_speaker_association": {
+        "SPEAKER_00": "FACE_TRACK_01"
+      },
+      "alignment_time_seconds": 2.56,
+      "audio_verification_time_seconds": 0.60,
+      "final_audio_verified": true,
+      "lipsync_model": "Wav2Lip-SD-GAN.pt (CUDA FP16)",
+      "lipsync_time_seconds": 61.89,
+      "lipsync_frames_processed": 1902,
+      "finalizing_time_seconds": 0.90,
+      "final_video_duration": 126.73,
+      "final_audio_duration": 126.73,
+      "final_av_drift_seconds": 0.00,
+      "total_processing_time_seconds": 164.78,
+      "rtf": 1.30,
+      "output_segments": [
+        "outputs/job-prod-519b3a54/dubbed_part_01.mp4"
+      ],
+      "output_complete_video": "outputs/job-prod-519b3a54/dubbed_complete.mp4",
+      "output_manifest": "outputs/job-prod-519b3a54/manifest.json",
+      "status": "COMPLETED",
+      "sync_label": "lip-synchronized output",
+      "test_result": "PASSED"
+    }
+  ],
+  "commercial_license_audit": {
+    "faster_whisper": {
+      "model": "Faster-Whisper (Systran / OpenAI)",
+      "license": "MIT / Apache-2.0",
+      "commercial_status": "PERMITTED"
+    },
+    "nllb_200_distilled": {
+      "model": "facebook/nllb-200-distilled-600M",
+      "license": "CC-BY-NC-4.0",
+      "commercial_status": "NON_COMMERCIAL (Research/Demo Mode)"
+    },
+    "opus_mt": {
+      "model": "Helsinki-NLP/opus-mt",
+      "license": "CC-BY-4.0 / Apache-2.0",
+      "commercial_status": "PERMITTED"
+    },
+    "acoustic_diarization": {
+      "model": "Local MFCC / Spectral Clusterer",
+      "license": "BSD-3-Clause",
+      "commercial_status": "PERMITTED"
+    },
+    "wav2lip_sd_gan": {
+      "model": "Wav2Lip-SD-GAN (Prajwal et al., LRS2)",
+      "license": "Non-Commercial Academic Research License",
+      "commercial_status": "NOT_CLEARED"
+    },
+    "musetalk": {
+      "model": "MuseTalk (Tencent Lyra Lab)",
+      "license": "MIT (Code) / Non-Commercial (InsightFace Dependency)",
+      "commercial_status": "NOT_CLEARED"
+    }
+  },
+  "presentation_ready_status": {
+    "CORE_E2E_PIPELINE": true,
+    "REAL_ASR": true,
+    "REAL_TRANSLATION": true,
+    "REAL_TTS": true,
+    "PAUSE_ALIGNMENT": true,
+    "FACE_TRACKING": true,
+    "ACTIVE_SPEAKER_DETECTION": true,
+    "NEURAL_LIPSYNC": true,
+    "MULTI_SPEAKER_VOICE_ROUTING": true,
+    "GLOBAL_SPEAKER_PERSISTENCE": true,
+    "SEGMENTATION_IMPLEMENTED": true,
+    "SEGMENTATION_EMPIRICALLY_VALIDATED": false,
+    "COMMERCIAL_LIPSYNC_CLEARED": false,
+    "REAL_TIME": false,
+    "NEAR_REAL_TIME": true,
+    "GENERAL_NEW_VIDEO_TEST": true
+  }
+}

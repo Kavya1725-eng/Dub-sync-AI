@@ -1,0 +1,1 @@
+Standard 720p resolution video processing is optimized for real time throughput.

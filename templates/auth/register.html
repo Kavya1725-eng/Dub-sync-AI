@@ -1,0 +1,178 @@
+{% extends "base.html" %}
+
+{% block title %}Create Account — DubSync AI{% endblock %}
+
+{% block content %}
+<div class="container py-5 d-flex align-items-center justify-content-center" style="min-height: 78vh;">
+  <div class="glass-card p-4 p-sm-5 w-100" style="max-width: 470px;">
+    <div class="text-center mb-4">
+      <a href="{{ url_for('main.index') }}" class="d-inline-flex align-items-center gap-2 text-decoration-none mb-3">
+        <span class="logo-icon-wrapper">
+          <img
+            src="{{ url_for('static', filename='images/logo.svg') }}"
+            alt="DubSync AI Logo"
+            class="logo-img"
+            width="34"
+            height="34"
+          />
+        </span>
+        <span class="logo-text">DubSync <span class="brand-accent-text">AI</span></span>
+      </a>
+      <h1 class="h3 fw-bold mb-1">Create Your Account</h1>
+      <p class="text-muted-custom small mb-0">
+        Keep your video dubbing projects, progress, and downloads organized in one private workspace.
+      </p>
+    </div>
+
+    <div id="registerClientError" class="alert alert-danger d-none small py-2 mb-3" role="alert">
+      <i class="bi bi-exclamation-triangle-fill me-1" aria-hidden="true"></i>
+      <span id="registerClientErrorText"></span>
+    </div>
+
+    <form
+      id="registerForm"
+      method="POST"
+      action="{{ url_for('auth.register') }}"
+      data-loading-form="true"
+      data-loading-text="Creating account..."
+    >
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+
+      <div class="mb-3">
+        <label for="regUsernameInput" class="form-label small">Username</label>
+        <div class="input-group">
+          <span class="input-group-text">
+            <i class="bi bi-person" aria-hidden="true"></i>
+          </span>
+          <input
+            type="text"
+            id="regUsernameInput"
+            name="username"
+            class="form-control login-input"
+            placeholder="Choose a username (min. 3 characters)"
+            required
+            minlength="3"
+            autocomplete="username"
+          />
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label for="regEmailInput" class="form-label small">Email Address</label>
+        <div class="input-group">
+          <span class="input-group-text">
+            <i class="bi bi-envelope" aria-hidden="true"></i>
+          </span>
+          <input
+            type="email"
+            id="regEmailInput"
+            name="email"
+            class="form-control login-input"
+            placeholder="you@example.com"
+            required
+            autocomplete="email"
+          />
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label for="regPasswordInput" class="form-label small">Password</label>
+        <div class="input-group">
+          <span class="input-group-text">
+            <i class="bi bi-lock" aria-hidden="true"></i>
+          </span>
+          <input
+            type="password"
+            id="regPasswordInput"
+            name="password"
+            class="form-control login-input"
+            placeholder="At least 6 characters"
+            required
+            minlength="6"
+            autocomplete="new-password"
+          />
+          <button
+            type="button"
+            class="btn password-toggle-btn"
+            data-target="#regPasswordInput"
+            aria-label="Show password"
+            aria-pressed="false"
+            title="Show or hide password"
+          >
+            <i class="bi bi-eye" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="mb-4">
+        <label for="regConfirmPasswordInput" class="form-label small">Confirm Password</label>
+        <div class="input-group">
+          <span class="input-group-text">
+            <i class="bi bi-shield-check" aria-hidden="true"></i>
+          </span>
+          <input
+            type="password"
+            id="regConfirmPasswordInput"
+            name="confirm_password"
+            class="form-control login-input"
+            placeholder="Repeat your password"
+            required
+            minlength="6"
+            autocomplete="new-password"
+          />
+          <button
+            type="button"
+            class="btn password-toggle-btn"
+            data-target="#regConfirmPasswordInput"
+            aria-label="Show password"
+            aria-pressed="false"
+            title="Show or hide password"
+          >
+            <i class="bi bi-eye" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+
+      <button type="submit" id="registerSubmitBtn" class="btn btn-primary-custom w-100 py-2 touch-target-btn">
+        Create Account
+      </button>
+    </form>
+
+    <div class="mt-4 pt-3 border-top text-center" style="border-color: var(--border-color) !important;">
+      <p class="text-muted-custom small mb-0">
+        Already registered?
+        <a href="{{ url_for('auth.login') }}" class="brand-accent-text fw-semibold ms-1">
+          Sign In
+        </a>
+      </p>
+    </div>
+  </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var form = document.getElementById("registerForm");
+  var pwd = document.getElementById("regPasswordInput");
+  var confirmPwd = document.getElementById("regConfirmPasswordInput");
+  var errBox = document.getElementById("registerClientError");
+  var errText = document.getElementById("registerClientErrorText");
+  var btn = document.getElementById("registerSubmitBtn");
+
+  if (form && pwd && confirmPwd) {
+    form.addEventListener("submit", function (e) {
+      if (pwd.value !== confirmPwd.value) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        if (errText) errText.textContent = "Passwords do not match.";
+        if (errBox) errBox.classList.remove("d-none");
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = "Create Account";
+        }
+        confirmPwd.focus();
+      }
+    });
+  }
+});
+</script>
+{% endblock %}

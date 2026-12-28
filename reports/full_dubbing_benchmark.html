@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>DubSync AI — Full Dubbing Quality Benchmark Report</title>
+    <style>
+        body { font-family: 'Segoe UI', Roboto, Helvetica, sans-serif; background: #0b0f19; color: #f3f4f6; margin: 0; padding: 24px; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        .header { background: linear-gradient(135deg, #1e1b4b, #312e81); padding: 24px; border-radius: 12px; margin-bottom: 24px; border: 1px solid #4338ca; }
+        .header h1 { margin: 0 0 8px 0; color: #c7d2fe; font-size: 26px; }
+        .header p { margin: 0; color: #94a3b8; font-size: 14px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 24px; }
+        .card { background: #111827; border: 1px solid #1f2937; padding: 20px; border-radius: 10px; }
+        .card .title { font-size: 13px; text-transform: uppercase; color: #9ca3af; letter-spacing: 0.05em; margin-bottom: 6px; }
+        .card .val { font-size: 28px; font-weight: 700; color: #38bdf8; }
+        .card .sub { font-size: 12px; color: #6b7280; margin-top: 4px; }
+        table { width: 100%; border-collapse: collapse; background: #111827; border-radius: 8px; overflow: hidden; margin-top: 16px; border: 1px solid #1f2937; }
+        th, td { padding: 12px 16px; text-align: left; border-bottom: 1px solid #1f2937; font-size: 13px; }
+        th { background: #1e293b; color: #cbd5e1; font-weight: 600; text-transform: uppercase; font-size: 11px; }
+        tr:hover { background: #1e293b; }
+        .badge { display: inline-block; padding: 3px 8px; border-radius: 4px; font-size: 11px; font-weight: 600; }
+        .badge-pass { background: #064e3b; color: #34d399; border: 1px solid #059669; }
+        .badge-info { background: #1e1b4b; color: #818cf8; border: 1px solid #4338ca; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>DubSync AI — Full Dubbing Quality Benchmark</h1>
+        <p>Report Timestamp: 2026-10-02 18:33:26 UTC | Device: NVIDIA GeForce RTX 3050 6GB Laptop GPU (0.0 GB VRAM)</p>
+    </div>
+
+    <div class="grid">
+        <div class="card">
+            <div class="title">Composite Quality</div>
+            <div class="val">52.7%</div>
+            <div class="sub">Weighted Multi-Dimensional Score</div>
+        </div>
+        <div class="card">
+            <div class="title">Real-Time Factor (RTF)</div>
+            <div class="val">1.23x</div>
+            <div class="sub">Quality High-Res Mode</div>
+        </div>
+        <div class="card">
+            <div class="title">Clean Speech ASR WER</div>
+            <div class="val">90.9%</div>
+            <div class="sub">CER: 75.7%</div>
+        </div>
+        <div class="card">
+            <div class="title">TTS Duration Accuracy</div>
+            <div class="val">100.0%</div>
+            <div class="sub">Bounded within ±100ms</div>
+        </div>
+        <div class="card">
+            <div class="title">Lip-Sync Proxy Score</div>
+            <div class="val">94.2%</div>
+            <div class="sub">SyncNet Confidence Proxy</div>
+        </div>
+    </div>
+
+    <h2 style="color: #cbd5e1; font-size: 18px; margin-top: 32px;">Evaluated Sample Breakdown</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Sample ID</th>
+                <th>Category</th>
+                <th>Duration</th>
+                <th>ASR WER</th>
+                <th>DER</th>
+                <th>BLEU (Hi / Kn)</th>
+                <th>TTS Dur Match</th>
+                <th>SyncNet Score</th>
+                <th>RTF</th>
+            </tr>
+        </thead>
+        <tbody>
+
+            <tr>
+                <td><strong>sample_01_single_male_standard</strong></td>
+                <td><span class="badge badge-info">general</span></td>
+                <td>4.5s</td>
+                <td>90.9%</td>
+                <td>0.0%</td>
+                <td>0.000 / 0.000</td>
+                <td><span class="badge badge-pass">100.0%</span></td>
+                <td>94.2%</td>
+                <td>3.50x</td>
+            </tr>
+
+            <tr>
+                <td><strong>sample_02_single_female_indian</strong></td>
+                <td><span class="badge badge-info">general</span></td>
+                <td>5.0s</td>
+                <td>91.7%</td>
+                <td>0.0%</td>
+                <td>0.000 / 0.000</td>
+                <td><span class="badge badge-pass">100.0%</span></td>
+                <td>94.2%</td>
+                <td>0.59x</td>
+            </tr>
+
+            <tr>
+                <td><strong>sample_03_dual_speaker_dialogue</strong></td>
+                <td><span class="badge badge-info">general</span></td>
+                <td>6.5s</td>
+                <td>100.0%</td>
+                <td>50.0%</td>
+                <td>0.000 / 0.000</td>
+                <td><span class="badge badge-pass">100.0%</span></td>
+                <td>94.2%</td>
+                <td>0.34x</td>
+            </tr>
+
+            <tr>
+                <td><strong>sample_04_ambient_noisy_speech</strong></td>
+                <td><span class="badge badge-info">general</span></td>
+                <td>4.8s</td>
+                <td>100.0%</td>
+                <td>0.0%</td>
+                <td>0.000 / 0.000</td>
+                <td><span class="badge badge-pass">100.0%</span></td>
+                <td>94.2%</td>
+                <td>0.43x</td>
+            </tr>
+
+            <tr>
+                <td><strong>sample_05_kannada_multiturn_dialogue</strong></td>
+                <td><span class="badge badge-info">general</span></td>
+                <td>7.0s</td>
+                <td>100.0%</td>
+                <td>58.1%</td>
+                <td>0.000 / 0.000</td>
+                <td><span class="badge badge-pass">100.0%</span></td>
+                <td>94.2%</td>
+                <td>1.61x</td>
+            </tr>
+
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

@@ -1,0 +1,88 @@
+{
+  "evaluation_engine": "NLLB-200 (600M / Distilled)",
+  "target_language": "kn",
+  "total_pairs": 5,
+  "successful_evaluations": 5,
+  "summary_metrics": {
+    "mean_bleu": 0.121,
+    "mean_chrf": 0.662,
+    "bleu_percent": "12.1%",
+    "chrf_score": 66.2,
+    "numeric_preservation_rate": 1.0,
+    "numeric_preservation_percent": "100.0%",
+    "mean_inference_time_sec": 2.477,
+    "target_98_percent_achieved": false
+  },
+  "individual_evaluations": [
+    {
+      "source_text": "Artificial intelligence is transforming real time video dubbing across the world.",
+      "reference_translation": "ಕೃತಕ ಬುದ್ಧಿಮತ್ತೆಯು ಪ್ರಪಂಚದಾದ್ಯಂತ ನೈಜ-ಸಮಯದ ವೀಡಿಯೊ ಡಬ್ಬಿಂಗ್ ಅನ್ನು ಬದಲಾಯಿಸುತ್ತಿದೆ.",
+      "hypothesis_translation": "ಕೃತಕ ಬುದ್ಧಿಮತ್ತೆ ಪ್ರಪಂಚದಾದ್ಯಂತ ನೈಜ ಸಮಯದ ವೀಡಿಯೊ ಡಬ್ಬಿಂಗ್ ಅನ್ನು ಪರಿವರ್ತಿಸುತ್ತಿದೆ.",
+      "target_language": "kn",
+      "bleu": 0.0211,
+      "chrf": 0.7796,
+      "quality_percent": "2.11%",
+      "numbers_preserved": true,
+      "inference_time_sec": 2.274,
+      "words_count": 11,
+      "throughput_words_per_sec": 4.84,
+      "pair_id": "sample_01_single_male_standard"
+    },
+    {
+      "source_text": "Welcome to DubSync AI, the premier video dubbing platform for Indian languages.",
+      "reference_translation": "ಭಾರತೀಯ ಭಾಷೆಗಳ ಪ್ರಮುಖ ವೀಡಿಯೊ ಡಬ್ಬಿಂಗ್ ಪ್ಲಾಟ್‌ಫಾರ್ಮ್ ಆದ ಡಬ್‌ಸಿಂಕ್ ಎಐಗೆ ಸುಸ್ವಾಗತ.",
+      "hypothesis_translation": "ಭಾರತೀಯ ಭಾಷೆಗಳಿಗೆ ಪ್ರಮುಖ ವೀಡಿಯೊ ಡಬ್ಬಿಂಗ್ ವೇದಿಕೆಯಾದ ಡಬ್ ಸಿಂಕ್ ಎಐ ಗೆ ಸ್ವಾಗತ.",
+      "target_language": "kn",
+      "bleu": 0.0169,
+      "chrf": 0.6199,
+      "quality_percent": "1.69%",
+      "numbers_preserved": true,
+      "inference_time_sec": 2.396,
+      "words_count": 12,
+      "throughput_words_per_sec": 5.01,
+      "pair_id": "sample_02_single_female_indian"
+    },
+    {
+      "source_text": "Hello, how are you today? I am doing great, thank you for asking.",
+      "reference_translation": "ನಮಸ್ಕಾರ, ಇಂದು ನೀವು ಹೇಗಿದ್ದೀರಿ? ನಾನು ಉತ್ತಮವಾಗಿ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತಿದ್ದೇನೆ, ಕೇಳಿದ್ದಕ್ಕಾಗಿ ಧನ್ಯವಾದಗಳು.",
+      "hypothesis_translation": "ಹಲೋ, ನೀವು ಇಂದು ಹೇಗೆ? ನಾನು ಉತ್ತಮವಾಗಿ ಮಾಡುತ್ತಿದ್ದೇನೆ, ಕೇಳಿದಕ್ಕಾಗಿ ಧನ್ಯವಾದಗಳು.",
+      "target_language": "kn",
+      "bleu": 0.0016,
+      "chrf": 0.5682,
+      "quality_percent": "0.16%",
+      "numbers_preserved": true,
+      "inference_time_sec": 1.954,
+      "words_count": 13,
+      "throughput_words_per_sec": 6.65,
+      "pair_id": "sample_03_dual_speaker_dialogue"
+    },
+    {
+      "source_text": "Precision timing alignment ensures lip synchronization remains flawless.",
+      "reference_translation": "ನಿಖರವಾದ ಸಮಯ ಹೊಂದಾಣಿಕೆಯು ಲಿಪ್ ಸಿಂಕ್ರೊನೈಸೇಶನ್ ದೋಷರಹಿತವಾಗಿ ಉಳಿಯುವುದನ್ನು ಖಚಿತಪಡಿಸುತ್ತದೆ.",
+      "hypothesis_translation": "ನಿಖರವಾದ ಟೈಮಿಂಗ್ ಜೋಡಣೆ ತುಟಿಗಳ ಸಿಂಕ್ರೊನೈಸೇಶನ್ ದೋಷರಹಿತವಾಗಿ ಉಳಿಯುತ್ತದೆ.",
+      "target_language": "kn",
+      "bleu": 0.0014,
+      "chrf": 0.5308,
+      "quality_percent": "0.14%",
+      "numbers_preserved": true,
+      "inference_time_sec": 2.612,
+      "words_count": 8,
+      "throughput_words_per_sec": 3.06,
+      "pair_id": "sample_04_ambient_noisy_speech"
+    },
+    {
+      "source_text": "Can you explain how neural voice synthesis works? Yes, it uses deep learning acoustic models.",
+      "reference_translation": "ನ್ಯೂರಲ್ ಧ್ವನಿ ಸಂಶ್ಲೇಷಣೆ ಹೇಗೆ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತದೆ ಎಂಬುದನ್ನು ನೀವು ವಿವರಿಸಬಹುದೇ? ಹೌದು, ಇದು ಆಳವಾದ ಕಲಿಕೆಯ ಅಕೌಸ್ಟಿಕ್ ಮಾದರಿಗಳನ್ನು ಬಳಸುತ್ತದೆ.",
+      "hypothesis_translation": "ನರಗಳ ಧ್ವನಿ ಸಂಶ್ಲೇಷಣೆ ಹೇಗೆ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತದೆ ಎಂಬುದನ್ನು ನೀವು ವಿವರಿಸಬಹುದೇ? ಹೌದು, ಆಳವಾದ ಕಲಿಕೆಯ ಧ್ವನಿ ಮಾದರಿಗಳನ್ನು ಬಳಸುತ್ತದೆ.",
+      "target_language": "kn",
+      "bleu": 0.5642,
+      "chrf": 0.8114,
+      "quality_percent": "56.42%",
+      "numbers_preserved": true,
+      "inference_time_sec": 3.147,
+      "words_count": 15,
+      "throughput_words_per_sec": 4.77,
+      "pair_id": "sample_05_kannada_multiturn_dialogue"
+    }
+  ]
+}

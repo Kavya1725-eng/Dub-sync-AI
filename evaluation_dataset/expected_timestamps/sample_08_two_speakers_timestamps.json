@@ -1,0 +1,21 @@
+{
+  "duration": 6.5,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 2.5,
+      "speaker_id": "SPEAKER_00",
+      "gender": "male",
+      "f0": 130.0,
+      "text": "Hello how are you today?"
+    },
+    {
+      "start": 3.0,
+      "end": 6.5,
+      "speaker_id": "SPEAKER_01",
+      "gender": "female",
+      "f0": 215.0,
+      "text": "I am doing great thank you for asking."
+    }
+  ]
+}

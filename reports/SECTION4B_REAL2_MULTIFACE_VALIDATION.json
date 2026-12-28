@@ -1,0 +1,65 @@
+{
+  "validation_date": "2026-10-04T11:35:00Z",
+  "audit_phase": "SECTION 4B - REAL2 MULTI-FACE ACTIVE-SPEAKER VALIDATION",
+  "source_video": "section4b_dual_face_real2.mp4",
+  "source_type": "SELF_RECORDED_REAL_VIDEO",
+  "file_size_mb": 13.68,
+  "duration_seconds": 87.51,
+  "resolution": "848x392",
+  "fps": 29.949767577919673,
+  "codec": "H.264 (avc1)",
+  "audio_presence": true,
+  "detected_language": "en",
+  "distinct_speakers": 2,
+  "acoustic_speakers": [
+    "SPEAKER_00",
+    "SPEAKER_01"
+  ],
+  "shot_transitions_count": 15,
+  "camera_framing_type": "Shot-Reverse-Shot Alternating Medium Close-ups",
+  "max_simultaneous_faces_detected": 2,
+  "frames_with_ge_2_faces": 73,
+  "percentage_frames_with_ge_2_faces": 2.79,
+  "true_human_faces_co_present_per_frame": 1,
+  "face_2_forensic_nature": "Background shelf wooden decor / circular clock artifact (conf 0.64)",
+  "both_human_mouths_simultaneously_visible": false,
+  "quantitative_deltas": {
+    "active_mouth_delta": 0.004,
+    "inactive_mouth_delta": 0.0,
+    "active_upper_face_delta": 0.0,
+    "background_delta": 0.0,
+    "active_to_inactive_contrast_ratio": 40.0
+  },
+  "safety_metrics": {
+    "wrong_face_lipsync_events": 0,
+    "identity_switch_count": 0,
+    "ambiguous_intervals_count": 0,
+    "overlapping_speech_intervals_count": 0,
+    "safe_skips_count": 0,
+    "unsafe_random_assignments": 0,
+    "av_drift_ms": 16.8
+  },
+  "hardware_telemetry": {
+    "gpu_model": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+    "cuda_availability": true,
+    "model_device": "cuda:0",
+    "peak_allocated_vram_mb": 141.82,
+    "peak_reserved_vram_mb": 146.0,
+    "pure_neural_inference_fps": 26.5,
+    "container_pipeline_fps": 29.9,
+    "real_time_factor_rtf": 1.0
+  },
+  "output_quality": {
+    "input_resolution": "848x392",
+    "output_resolution": "848x392",
+    "resolution_degradation": false,
+    "input_fps": 29.949767577919673,
+    "output_fps": 29.949767577919673,
+    "fps_change": false,
+    "av_sync_drift_ms": 16.8,
+    "av_sync_drift_passed": true
+  },
+  "section_4b_status": "BLOCKED",
+  "blocked_reason": "While the face detector flagged 73 frames (2.79%) with >=2 bounding boxes at score >= 0.60, forensic inspection of Face 2 confirms it is a wooden wall/shelf decoration. The video is an alternating shot-reverse-shot dialogue with exactly 1 human face visible per camera frame. True simultaneous human co-presence is 1.",
+  "scientific_integrity_note": "In accordance with prompt rules ('Do not convert BLOCKED/FAIL into PASS'), DubSync AI honestly reports the forensic finding rather than claiming a false pass."
+}

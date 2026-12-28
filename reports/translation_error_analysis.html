@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>DubSync AI — Translation Error Analysis</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background: #0f172a; color: #f8fafc; margin: 0; padding: 24px; }
+        h1, h2, h3 { color: #38bdf8; }
+        .metric-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 20px 0; }
+        .card { background: #1e293b; padding: 16px; border-radius: 8px; border: 1px solid #334155; }
+        .card .value { font-size: 24px; font-weight: bold; color: #38bdf8; }
+        table { width: 100%; border-collapse: collapse; margin-top: 16px; background: #1e293b; border-radius: 8px; overflow: hidden; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #334155; font-size: 13px; }
+        th { background: #0f172a; color: #94a3b8; font-weight: 600; }
+        .badge { padding: 4px 8px; border-radius: 4px; font-size: 11px; font-weight: 600; text-transform: uppercase; }
+        .CORRECT { background: rgba(34, 197, 94, 0.2); color: #4ade80; }
+        .NUMBER_MISMATCH { background: rgba(239, 68, 68, 0.2); color: #f87171; }
+        .TERMINOLOGY_DRIFT { background: rgba(234, 179, 8, 0.2); color: #facc15; }
+        .DICTIONARY_MISMATCH { background: rgba(168, 85, 247, 0.2); color: #c084fc; }
+        .UNDER_TRANSLATION { background: rgba(249, 115, 22, 0.2); color: #fb923c; }
+        .SEMANTIC_DIVERGENCE { background: rgba(239, 68, 68, 0.2); color: #f87171; }
+        .alert { background: #1e293b; border-left: 4px solid #38bdf8; padding: 12px 16px; border-radius: 4px; margin-bottom: 24px; }
+    </style>
+</head>
+<body>
+    <h1>DubSync AI — Translation Quality & Fine-Grained Error Analysis</h1>
+    <div class="alert">
+        <strong>Metric Governance:</strong> BLEU is reported as an n-gram precision metric (0.00–1.00) alongside character-level chrF. BLEU is NOT converted to an arbitrary "accuracy percentage".
+    </div>
+
+    <h2>English → Hindi (hin_Deva)</h2>
+    <div class="metric-grid">
+        <div class="card"><div class="label">Mean BLEU</div><div class="value">0.5104</div></div>
+        <div class="card"><div class="label">Mean chrF</div><div class="value">0.7379</div></div>
+        <div class="card"><div class="label">Number Preservation</div><div class="value">100.0%</div></div>
+        <div class="card"><div class="label">Total Pairs Evaluated</div><div class="value">14</div></div>
+    </div>
+
+    <table>
+        <thead>
+            <tr><th>Sample ID</th><th>English Source</th><th>Reference Hindi</th><th>Hypothesis Translation</th><th>Category</th><th>Correction</th><th>BLEU</th><th>chrF</th></tr>
+        </thead>
+        <tbody><tr>
+                <td><code>sample_01_clean_english</code></td>
+                <td>Artificial intelligence is transforming real time video dubbing across the world.</td>
+                <td style="color:#a5d6a7;">कृत्रिम बुद्धिमत्ता दुनिया भर में रीयल-टाइम वीडियो डबिंग को बदल रही है।</td>
+                <td style="color:#90caf9;">कृत्रिम बुद्धिमत्ता दुनिया भर में वास्तविक समय वीडियो डबिंग को बदल रही है।</td>
+                <td><span class="badge CORRECT">CORRECT</span></td>
+                <td><small>Translation matches semantic reference closely.</small></td>
+                <td><strong>0.67</strong></td>
+                <td><strong>0.80</strong></td>
+            </tr><tr>
+                <td><code>sample_02_indian_english</code></td>
+                <td>Welcome to DubSync AI, the premier video dubbing platform for Indian languages.</td>
+                <td style="color:#a5d6a7;">डबसिंक एआई में आपका स्वागत है, जो भारतीय भाषाओं के लिए प्रमुख वीडियो डबिंग प्लेटफॉर्म है।</td>
+                <td style="color:#90caf9;">DubSync AI में आपका स्वागत है, जो भारतीय भाषाओं के लिए अग्रणी वीडियो डबिंग प्लेटफॉर्म है।</td>
+                <td><span class="badge CORRECT">CORRECT</span></td>
+                <td><small>Translation matches semantic reference closely.</small></td>
+                <td><strong>0.67</strong></td>
+                <td><strong>0.76</strong></td>
+            </tr><tr>
+                <td><code>sample_03_british_english</code></td>
+                <td>Precision timing alignment ensures lip synchronization remains flawless.</td>
+                <td style="color:#a5d6a7;">सटीक समय संरेखण यह सुनिश्चित करता है कि लिप सिंक्रोनाइज़ेशन निर्दोष रहे।</td>
+                <td style="color:#90caf9;">सटीक समय संरेखण सुनिश्चित करता है कि होंठ सिंक्रनाइज़ेशन त्रुटिहीन रहता है।</td>
+                <td><span class="badge TERMINOLOGY_DRIFT">TERMINOLOGY_DRIFT</span></td>
+                <td><small>Use standard terminology: 'सटीक समय संरेखण यह सुनिश्चित करता है कि लिप सिंक्रोनाइज़ेशन निर्दोष रहे।'</small></td>
+                <td><strong>0.31</strong></td>
+                <td><strong>0.60</strong></td>
+            </tr><tr>
+                <td><code>sample_04_american_english</code></td>
+                <td>Global speaker persistence maintains identity across all video partitions.</td>
+                <td style="color:#a5d6a7;">ग्लोबल स्पीकर दृढ़ता सभी वीडियो विभाजन में पहचान बनाए रखती है।</td>
+                <td style="color:#90caf9;">वैश्विक स्पीकर स्थिरता सभी वीडियो विभाजनों पर पहचान बनाए रखती है।</td>
+                <td><span class="badge TERMINOLOGY_DRIFT">TERMINOLOGY_DRIFT</span></td>
+                <td><small>Use standard terminology: 'ग्लोबल स्पीकर दृढ़ता सभी वीडियो विभाजन में पहचान बनाए रखती है।'</small></td>
+                <td><strong>0.29</strong></td>
+                <td><strong>0.64</strong></td>
+            </tr><tr>
+                <td><code>sample_05_hindi_target</code></td>
+                <td>The neural translation engine preserves technical terms and numbers accurately.</td>
+                <td style="color:#a5d6a7;">न्यूरल अनुवाद इंजन तकनीकी शब्दों और संख्याओं को सटीक रूप से संरक्षित करता है।</td>
+                <td style="color:#90caf9;">तंत्रिका अनुवाद इंजन तकनीकी शब्दों और संख्याओं को सटीक रूप से संरक्षित करता है।</td>
+                <td><span class="badge CORRECT">CORRECT</span></td>
+                <td><small>Translation matches semantic reference closely.</small></td>
+                <td><strong>0.92</strong></td>
+                <td><strong>0.90</strong></td>
+            </tr><tr>
+                <td><code>sample_06_kannada_target</code></td>
+                <td>High quality Indian language dubbing bridges communication across cultures.</td>
+                <td style="color:#a5d6a7;">उच्च गुणवत्ता वाली भारतीय भाषा डबिंग संस्कृतियों में संचार को जोड़ती है।</td>
+                <td style="color:#90caf9;">उच्च गुणवत्ता वाली भारतीय भाषा डबिंग से संस्कृतियों के बीच संचार को बढ़ावा मिलता है।</td>
+                <td><span class="badge CORRECT">CORRECT</span></td>
+                <td><small>Translation matches semantic reference closely.</small></td>
+                <td><strong>0.39</strong></td>
+                <td><strong>0.73</strong></td>
+            </tr><tr>
+                <td><code>sample_07_single_speaker</code></td>
+                <td>Continuous speech recognition operates efficiently on GPU tensors.</td>
+                <td style="color:#a5d6a7;">निरंतर वाक् पहचान जीपीयू टेंसर्स पर कुशलता से काम करती है।</td>
+                <td style="color:#90caf9;">निरंतर भाषण पहचान GPU टेंसर पर कुशलता से काम करता है।</td>
+                <td><span class="badge DICTIONARY_MISMATCH">DICTIONARY_MISMATCH</span></td>
+                <td><small>Apply custom dictionary mapping: 'GPU' -> 'जीपीयू'</small></td>
+                <td><strong>0.27</strong></td>
+                <td><strong>0.51</strong></td>
+            </tr><tr>
+                <td><code>sample_08_two_speakers</code></td>
+                <td>Hello how are you today? I am doing great thank you for asking.</td>
+                <td style="color:#a5d6a7;">नमस्ते आज आप कैसे हैं? मैं बहुत अच्छा कर रहा हूँ पूछने के लिए धन्यवाद।</td>
+                <td style="color:#90caf9;">मैं पूछने के लिए बहुत अच्छा कर रहा हूँ धन्यवाद.</td>
+                <td><span class="badge TERMINOLOGY_DRIFT">TERMINOLOGY_DRIFT</span></td>
+                <td><small>Use standard terminology: 'नमस्ते आज आप कैसे हैं? मैं बहुत अच्छा कर रहा हूँ पूछने के लिए धन्यवाद।'</small></td>
+                <td><strong>0.33</strong></td>
+                <td><strong>0.55</strong></td>
+            </tr><tr>
+                <td><code>sample_09_three_speakers</code></td>
+                <td>Let us begin the discussion. I agree with the proposal. We should verify the results first.</td>
+                <td style="color:#a5d6a7;">आइए चर्चा शुरू करें। मैं प्रस्ताव से सहमत हूँ। हमें पहले परिणामों को सत्यापित करना चाहिए।</td>
+                <td style="color:#90caf9;">आइए चर्चा शुरू करें। मैं प्रस्ताव से सहमत हूं। हमें पहले परिणामों की जांच करनी चाहिए।</td>
+                <td><span class="badge CORRECT">CORRECT</span></td>
+                <td><small>Translation matches semantic reference closely.</small></td>
+                <td><strong>0.54</strong></td>
+                <td><strong>0.76</strong></td>
+            </tr><tr>
+                <td><code>sample_10_10min_simulation</code></td>
+                <td>This is part one of the ten minute video segmentation pipeline.</td>
+                <td style="color:#a5d6a7;">यह दस मिनट के वीडियो विभाजन पाइपलाइन का पहला भाग है।</td>
+                <td style="color:#90caf9;">यह दस मिनट का वीडियो विभाजन पाइपलाइन का पहला हिस्सा है।</td>
+                <td><span class="badge CORRECT">CORRECT</span></td>
+                <td><small>Translation matches semantic reference closely.</small></td>
+                <td><strong>0.48</strong></td>
+                <td><strong>0.77</strong></td>
+            </tr><tr>
+                <td><code>sample_11_20min_simulation</code></td>
+                <td>This is part two of the twenty minute video segmentation pipeline.</td>
+                <td style="color:#a5d6a7;">यह बीस मिनट के वीडियो विभाजन पाइपलाइन का दूसरा भाग है।</td>
+                <td style="color:#90caf9;">यह बीस मिनट का वीडियो विभाजन पाइपलाइन का दूसरा भाग है।</td>
+                <td><span class="badge CORRECT">CORRECT</span></td>
+                <td><small>Translation matches semantic reference closely.</small></td>
+                <td><strong>0.70</strong></td>
+                <td><strong>0.91</strong></td>
+            </tr><tr>
+                <td><code>sample_12_25min_simulation</code></td>
+                <td>This is part three of the maximum twenty five minute video segmentation pipeline.</td>
+                <td style="color:#a5d6a7;">यह अधिकतम पच्चीस मिनट के वीडियो विभाजन पाइपलाइन का तीसरा भाग है।</td>
+                <td style="color:#90caf9;">यह अधिकतम पच्चीस मिनट का वीडियो विभाजन पाइपलाइन का तीसरा भाग है।</td>
+                <td><span class="badge CORRECT">CORRECT</span></td>
+                <td><small>Translation matches semantic reference closely.</small></td>
+                <td><strong>0.73</strong></td>
+                <td><strong>0.93</strong></td>
+            </tr><tr>
+                <td><code>sample_13_720p_video</code></td>
+                <td>Standard 720p resolution video processing is optimized for real time throughput.</td>
+                <td style="color:#a5d6a7;">मानक 720p रिज़ॉल्यूशन वीडियो प्रोसेसिंग रीयल-टाइम थ्रूपुट के लिए अनुकूलित है।</td>
+                <td style="color:#90caf9;">मानक 720p रिज़ॉल्यूशन वीडियो प्रसंस्करण वास्तविक समय आउटपुट के लिए अनुकूलित है।</td>
+                <td><span class="badge TERMINOLOGY_DRIFT">TERMINOLOGY_DRIFT</span></td>
+                <td><small>Use standard terminology: 'मानक 720p रिज़ॉल्यूशन वीडियो प्रोसेसिंग रीयल-टाइम थ्रूपुट के लिए अनुकूलित है।'</small></td>
+                <td><strong>0.42</strong></td>
+                <td><strong>0.67</strong></td>
+            </tr><tr>
+                <td><code>sample_14_1080p_video</code></td>
+                <td>Full HD 1080p video pipeline maintains crisp visual fidelity with high precision lip sync.</td>
+                <td style="color:#a5d6a7;">फुल एचडी 1080p वीडियो पाइपलाइन उच्च परिशुद्धता लिप सिंक के साथ स्पष्ट दृश्य निष्ठा बनाए रखती है।</td>
+                <td style="color:#90caf9;">फुल एचडी 1080 पी वीडियो पाइपलाइन उच्च परिशुद्धता के होंठ सिंक्रनाइज़ेशन के साथ स्पष्ट दृश्य निष्ठा बनाए रखता है।</td>
+                <td><span class="badge CORRECT">CORRECT</span></td>
+                <td><small>Translation matches semantic reference closely.</small></td>
+                <td><strong>0.42</strong></td>
+                <td><strong>0.79</strong></td>
+            </tr></tbody>
+    </table>
+
+    <h2 style="margin-top: 40px;">English → Kannada (kan_Knda)</h2>
+    <div class="metric-grid">
+        <div class="card"><div class="label">Mean BLEU</div><div class="value">0.1800</div></div>
+        <div class="card"><div class="label">Mean chrF</div><div class="value">0.6772</div></div>
+        <div class="card"><div class="label">Number Preservation</div><div class="value">100.0%</div></div>
+        <div class="card"><div class="label">Total Pairs Evaluated</div><div class="value">14</div></div>
+    </div>
+
+    <table>
+        <thead>
+            <tr><th>Sample ID</th><th>English Source</th><th>Reference Kannada</th><th>Hypothesis Translation</th><th>Category</th><th>Correction</th><th>BLEU</th><th>chrF</th></tr>
+        </thead>
+        <tbody><tr>
+                <td><code>sample_01_clean_english</code></td>
+                <td>Artificial intelligence is transforming real time video dubbing across the world.</td>
+                <td style="color:#a5d6a7;">ಕೃತಕ ಬುದ್ಧಿಮತ್ತೆಯು ಪ್ರಪಂಚದಾದ್ಯಂತ ನೈಜ-ಸಮಯದ ವೀಡಿಯೊ ಡಬ್ಬಿಂಗ್ ಅನ್ನು ಬದಲಾಯಿಸುತ್ತಿದೆ.</td>
+                <td style="color:#90caf9;">ಕೃತಕ ಬುದ್ಧಿಮತ್ತೆ ಪ್ರಪಂಚದಾದ್ಯಂತ ನೈಜ ಸಮಯದ ವೀಡಿಯೊ ಡಬ್ಬಿಂಗ್ ಅನ್ನು ಪರಿವರ್ತಿಸುತ್ತಿದೆ.</td>
+                <td><span class="badge CORRECT">CORRECT</span></td>
+                <td><small>Translation matches semantic reference closely.</small></td>
+                <td><strong>0.02</strong></td>
+                <td><strong>0.78</strong></td>
+            </tr><tr>
+                <td><code>sample_02_indian_english</code></td>
+                <td>Welcome to DubSync AI, the premier video dubbing platform for Indian languages.</td>
+                <td style="color:#a5d6a7;">ಭಾರತೀಯ ಭಾಷೆಗಳ ಪ್ರಮುಖ ವೀಡಿಯೊ ಡಬ್ಬಿಂಗ್ ಪ್ಲಾಟ್‌ಫಾರ್ಮ್ ಆದ ಡಬ್‌ಸಿಂಕ್ ಎಐಗೆ ಸುಸ್ವಾಗತ.</td>
+                <td style="color:#90caf9;">ಭಾರತೀಯ ಭಾಷೆಗಳಿಗೆ ಪ್ರಮುಖ ವೀಡಿಯೊ ಡಬ್ಬಿಂಗ್ ವೇದಿಕೆಯಾದ ಡಬ್ ಸಿಂಕ್ ಎಐ ಗೆ ಸ್ವಾಗತ.</td>
+                <td><span class="badge TERMINOLOGY_DRIFT">TERMINOLOGY_DRIFT</span></td>
+                <td><small>Use standard terminology: 'ಭಾರತೀಯ ಭಾಷೆಗಳ ಪ್ರಮುಖ ವೀಡಿಯೊ ಡಬ್ಬಿಂಗ್ ಪ್ಲಾಟ್‌ಫಾರ್ಮ್ ಆದ ಡಬ್‌ಸಿಂಕ್ ಎಐಗೆ ಸುಸ್ವಾಗತ.'</small></td>
+                <td><strong>0.02</strong></td>
+                <td><strong>0.62</strong></td>
+            </tr><tr>
+                <td><code>sample_03_british_english</code></td>
+                <td>Precision timing alignment ensures lip synchronization remains flawless.</td>
+                <td style="color:#a5d6a7;">ನಿಖರವಾದ ಸಮಯ ಹೊಂದಾಣಿಕೆಯು ಲಿಪ್ ಸಿಂಕ್ರೊನೈಸೇಶನ್ ದೋಷರಹಿತವಾಗಿ ಉಳಿಯುವುದನ್ನು ಖಚಿತಪಡಿಸುತ್ತದೆ.</td>
+                <td style="color:#90caf9;">ನಿಖರವಾದ ಟೈಮಿಂಗ್ ಜೋಡಣೆ ತುಟಿಗಳ ಸಿಂಕ್ರೊನೈಸೇಶನ್ ದೋಷರಹಿತವಾಗಿ ಉಳಿಯುತ್ತದೆ.</td>
+                <td><span class="badge TERMINOLOGY_DRIFT">TERMINOLOGY_DRIFT</span></td>
+                <td><small>Use standard terminology: 'ನಿಖರವಾದ ಸಮಯ ಹೊಂದಾಣಿಕೆಯು ಲಿಪ್ ಸಿಂಕ್ರೊನೈಸೇಶನ್ ದೋಷರಹಿತವಾಗಿ ಉಳಿಯುವುದನ್ನು ಖಚಿತಪಡಿಸುತ್ತದೆ.'</small></td>
+                <td><strong>0.00</strong></td>
+                <td><strong>0.53</strong></td>
+            </tr><tr>
+                <td><code>sample_04_american_english</code></td>
+                <td>Global speaker persistence maintains identity across all video partitions.</td>
+                <td style="color:#a5d6a7;">ಜಾಗತಿಕ ಸ್ಪೀಕರ್ ಸ್ಥಿರತೆಯು ಎಲ್ಲಾ ವೀಡಿಯೊ ವಿಭಾಗಗಳಲ್ಲಿ ಗುರುತನ್ನು ನಿರ್ವಹಿಸುತ್ತದೆ.</td>
+                <td style="color:#90caf9;">ಜಾಗತಿಕ ಸ್ಪೀಕರ್ ಸ್ಥಿರತೆ ಎಲ್ಲಾ ವೀಡಿಯೊ ವಿಭಾಗಗಳಲ್ಲಿ ಗುರುತನ್ನು ಕಾಪಾಡುತ್ತದೆ.</td>
+                <td><span class="badge CORRECT">CORRECT</span></td>
+                <td><small>Translation matches semantic reference closely.</small></td>
+                <td><strong>0.41</strong></td>
+                <td><strong>0.78</strong></td>
+            </tr><tr>
+                <td><code>sample_05_hindi_target</code></td>
+                <td>The neural translation engine preserves technical terms and numbers accurately.</td>
+                <td style="color:#a5d6a7;">ನ್ಯೂರಲ್ ಅನುವಾದ ಎಂಜಿನ್ ತಾಂತ್ರಿಕ ಪದಗಳನ್ನು ಮತ್ತು ಸಂಖ್ಯೆಗಳನ್ನು ನಿಖರವಾಗಿ ಸಂರಕ್ಷಿಸುತ್ತದೆ.</td>
+                <td style="color:#90caf9;">ನರ ಅನುವಾದ ಯಂತ್ರವು ತಾಂತ್ರಿಕ ಪದಗಳು ಮತ್ತು ಸಂಖ್ಯೆಗಳನ್ನು ನಿಖರವಾಗಿ ಸಂರಕ್ಷಿಸುತ್ತದೆ.</td>
+                <td><span class="badge CORRECT">CORRECT</span></td>
+                <td><small>Translation matches semantic reference closely.</small></td>
+                <td><strong>0.33</strong></td>
+                <td><strong>0.73</strong></td>
+            </tr><tr>
+                <td><code>sample_06_kannada_target</code></td>
+                <td>High quality Indian language dubbing bridges communication across cultures.</td>
+                <td style="color:#a5d6a7;">ಉತ್ತಮ ಗುಣಮಟ್ಟದ ಭಾರತೀಯ ಭಾಷಾ ಡಬ್ಬಿಂಗ್ ಸಂಸ್ಕೃತಿಗಳಾದ್ಯಂತ ಸಂವಹನವನ್ನು ಬೆಸೆಯುತ್ತದೆ.</td>
+                <td style="color:#90caf9;">ಉತ್ತಮ ಗುಣಮಟ್ಟದ ಭಾರತೀಯ ಭಾಷೆ ಡಬ್ಬಿಂಗ್ ಸಂಸ್ಕೃತಿಗಳ ನಡುವಿನ ಸಂವಹನವನ್ನು ಸೇತುವೆಯನ್ನಾಗಿ ಮಾಡುತ್ತದೆ.</td>
+                <td><span class="badge CORRECT">CORRECT</span></td>
+                <td><small>Translation matches semantic reference closely.</small></td>
+                <td><strong>0.02</strong></td>
+                <td><strong>0.71</strong></td>
+            </tr><tr>
+                <td><code>sample_07_single_speaker</code></td>
+                <td>Continuous speech recognition operates efficiently on GPU tensors.</td>
+                <td style="color:#a5d6a7;">ನಿರಂತರ ಭಾಷಣ ಗುರುತಿಸುವಿಕೆಯು ಜಿಪಿಯು ಟೆನ್ಸರ್‌ಗಳಲ್ಲಿ ಪರಿಣಾಮಕಾರಿಯಾಗಿ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತದೆ.</td>
+                <td style="color:#90caf9;">ನಿರಂತರ ಭಾಷಣ ಗುರುತಿಸುವಿಕೆ ಜಿಪಿಯು ಟೆನ್ಸರ್ಗಳಲ್ಲಿ ಪರಿಣಾಮಕಾರಿಯಾಗಿ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತದೆ.</td>
+                <td><span class="badge CORRECT">CORRECT</span></td>
+                <td><small>Translation matches semantic reference closely.</small></td>
+                <td><strong>0.00</strong></td>
+                <td><strong>0.90</strong></td>
+            </tr><tr>
+                <td><code>sample_08_two_speakers</code></td>
+                <td>Hello how are you today? I am doing great thank you for asking.</td>
+                <td style="color:#a5d6a7;">ನಮಸ್ಕಾರ ಇಂದು ನೀವು ಹೇಗಿದ್ದೀರಿ? ನಾನು ಉತ್ತಮವಾಗಿ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತಿದ್ದೇನೆ ಕೇಳಿದ್ದಕ್ಕಾಗಿ ಧನ್ಯವಾದಗಳು.</td>
+                <td style="color:#90caf9;">ಹಲೋ. ಇಂದು ನೀವು ಹೇಗೆ? ನಾನು ಕೇಳಿದಕ್ಕಾಗಿ ತುಂಬಾ ಧನ್ಯವಾದಗಳು.</td>
+                <td><span class="badge SEMANTIC_DIVERGENCE">SEMANTIC_DIVERGENCE</span></td>
+                <td><small>Align closely with ground truth: 'ನಮಸ್ಕಾರ ಇಂದು ನೀವು ಹೇಗಿದ್ದೀರಿ? ನಾನು ಉತ್ತಮವಾಗಿ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತಿದ್ದೇನೆ ಕೇಳಿದ್ದಕ್ಕಾಗಿ ಧನ್ಯವಾದಗಳು.'</small></td>
+                <td><strong>0.00</strong></td>
+                <td><strong>0.35</strong></td>
+            </tr><tr>
+                <td><code>sample_09_three_speakers</code></td>
+                <td>Let us begin the discussion. I agree with the proposal. We should verify the results first.</td>
+                <td style="color:#a5d6a7;">ಚರ್ಚೆಯನ್ನು ಪ್ರಾರಂಭಿಸೋಣ. ನಾನು ಪ್ರಸ್ತಾಪವನ್ನು ಒಪ್ಪುತ್ತೇನೆ. ನಾವು ಮೊದಲು ಫಲಿತಾಂಶಗಳನ್ನು ಪರಿಶೀಲಿಸಬೇಕು.</td>
+                <td style="color:#90caf9;">ನಾವು ಚರ್ಚೆಯನ್ನು ಆರಂಭಿಸೋಣ. ನಾನು ಪ್ರಸ್ತಾಪಕ್ಕೆ ಒಪ್ಪುತ್ತೇನೆ. ನಾವು ಮೊದಲು ಫಲಿತಾಂಶಗಳನ್ನು ಪರಿಶೀಲಿಸಬೇಕು.</td>
+                <td><span class="badge CORRECT">CORRECT</span></td>
+                <td><small>Translation matches semantic reference closely.</small></td>
+                <td><strong>0.43</strong></td>
+                <td><strong>0.84</strong></td>
+            </tr><tr>
+                <td><code>sample_10_10min_simulation</code></td>
+                <td>This is part one of the ten minute video segmentation pipeline.</td>
+                <td style="color:#a5d6a7;">ಇದು ಹತ್ತು ನಿಮಿಷಗಳ ವೀಡಿಯೊ ವಿಭಜನೆ ಪೈಪ್‌ಲೈನ್‌ನ ಮೊದಲ ಭಾಗವಾಗಿದೆ.</td>
+                <td style="color:#90caf9;">ಇದು ಹತ್ತು ನಿಮಿಷಗಳ ವೀಡಿಯೊ ವಿಭಾಗದ ಪೈಪ್ಲೈನ್ನ ಮೊದಲ ಭಾಗವಾಗಿದೆ.</td>
+                <td><span class="badge CORRECT">CORRECT</span></td>
+                <td><small>Translation matches semantic reference closely.</small></td>
+                <td><strong>0.41</strong></td>
+                <td><strong>0.76</strong></td>
+            </tr><tr>
+                <td><code>sample_11_20min_simulation</code></td>
+                <td>This is part two of the twenty minute video segmentation pipeline.</td>
+                <td style="color:#a5d6a7;">ಇದು ಇಪ್ಪತ್ತು ನಿಮಿಷಗಳ ವೀಡಿಯೊ ವಿಭಜನೆ ಪೈಪ್‌ಲೈನ್‌ನ ಎರಡನೇ ಭಾಗವಾಗಿದೆ.</td>
+                <td style="color:#90caf9;">ಇದು ಇಪ್ಪತ್ತು ನಿಮಿಷಗಳ ವಿಡಿಯೋ ವಿಭಾಗದ ಎರಡನೇ ಭಾಗ.</td>
+                <td><span class="badge TERMINOLOGY_DRIFT">TERMINOLOGY_DRIFT</span></td>
+                <td><small>Use standard terminology: 'ಇದು ಇಪ್ಪತ್ತು ನಿಮಿಷಗಳ ವೀಡಿಯೊ ವಿಭಜನೆ ಪೈಪ್‌ಲೈನ್‌ನ ಎರಡನೇ ಭಾಗವಾಗಿದೆ.'</small></td>
+                <td><strong>0.02</strong></td>
+                <td><strong>0.49</strong></td>
+            </tr><tr>
+                <td><code>sample_12_25min_simulation</code></td>
+                <td>This is part three of the maximum twenty five minute video segmentation pipeline.</td>
+                <td style="color:#a5d6a7;">ಇದು ಗರಿಷ್ಠ ಇಪ್ಪತ್ತೈದು ನಿಮಿಷಗಳ ವೀಡಿಯೊ ವಿಭಜನೆ ಪೈಪ್‌ಲೈನ್‌ನ ಮೂರನೇ ಭಾಗವಾಗಿದೆ.</td>
+                <td style="color:#90caf9;">ಇದು ಗರಿಷ್ಠ ಇಪ್ಪತ್ತೈದು ನಿಮಿಷಗಳ ವೀಡಿಯೊ ವಿಭಾಗದ ಪೈಪ್ಲೈನ್ನ ಮೂರನೇ ಭಾಗವಾಗಿದೆ.</td>
+                <td><span class="badge CORRECT">CORRECT</span></td>
+                <td><small>Translation matches semantic reference closely.</small></td>
+                <td><strong>0.51</strong></td>
+                <td><strong>0.81</strong></td>
+            </tr><tr>
+                <td><code>sample_13_720p_video</code></td>
+                <td>Standard 720p resolution video processing is optimized for real time throughput.</td>
+                <td style="color:#a5d6a7;">ಪ್ರಮಾಣಿತ 720p ರೆಸಲ್ಯೂಶನ್ ವೀಡಿಯೊ ಪ್ರಕ್ರಿಯೆಯು ನೈಜ-ಸಮಯದ ಥ್ರೂಪುಟ್‌ಗಾಗಿ ಆಪ್ಟಿಮೈಸ್ ಮಾಡಲಾಗಿದೆ.</td>
+                <td style="color:#90caf9;">ಪ್ರಮಾಣಿತ 720p ರೆಸಲ್ಯೂಶನ್ ವೀಡಿಯೊ ಸಂಸ್ಕರಣೆಯನ್ನು ನೈಜ-ಸಮಯದ ಸಂಚಾರಕ್ಕಾಗಿ ಅತ್ಯುತ್ತಮವಾಗಿಸಲಾಗಿದೆ.</td>
+                <td><span class="badge TERMINOLOGY_DRIFT">TERMINOLOGY_DRIFT</span></td>
+                <td><small>Use standard terminology: 'ಪ್ರಮಾಣಿತ 720p ರೆಸಲ್ಯೂಶನ್ ವೀಡಿಯೊ ಪ್ರಕ್ರಿಯೆಯು ನೈಜ-ಸಮಯದ ಥ್ರೂಪುಟ್‌ಗಾಗಿ ಆಪ್ಟಿಮೈಸ್ ಮಾಡಲಾಗಿದೆ.'</small></td>
+                <td><strong>0.32</strong></td>
+                <td><strong>0.53</strong></td>
+            </tr><tr>
+                <td><code>sample_14_1080p_video</code></td>
+                <td>Full HD 1080p video pipeline maintains crisp visual fidelity with high precision lip sync.</td>
+                <td style="color:#a5d6a7;">ಫುಲ್ ಎಚ್‌ಡಿ 1080p ವೀಡಿಯೊ ಪೈಪ್‌ಲೈನ್ ಹೆಚ್ಚಿನ ನಿಖರತೆಯ ಲಿಪ್ ಸಿಂಕ್‌ನೊಂದಿಗೆ ಗರಿಗರಿಯಾದ ದೃಶ್ಯ ನಿಷ್ಠೆಯನ್ನು ನಿರ್ವಹಿಸುತ್ತದೆ.</td>
+                <td style="color:#90caf9;">ಪೂರ್ಣ ಎಚ್ಡಿ 1080p ವೀಡಿಯೊ ಪೈಪ್ಲೈನ್ ಹೆಚ್ಚಿನ ನಿಖರತೆಯ ಲಿಪ್ ಸಿಂಕ್ರೊನೈಸೇಶನ್ನೊಂದಿಗೆ ಸ್ಪಷ್ಟ ದೃಶ್ಯ ನಿಷ್ಠೆಯನ್ನು ಕಾಪಾಡುತ್ತದೆ.</td>
+                <td><span class="badge TERMINOLOGY_DRIFT">TERMINOLOGY_DRIFT</span></td>
+                <td><small>Use standard terminology: 'ಫುಲ್ ಎಚ್‌ಡಿ 1080p ವೀಡಿಯೊ ಪೈಪ್‌ಲೈನ್ ಹೆಚ್ಚಿನ ನಿಖರತೆಯ ಲಿಪ್ ಸಿಂಕ್‌ನೊಂದಿಗೆ ಗರಿಗರಿಯಾದ ದೃಶ್ಯ ನಿಷ್ಠೆಯನ್ನು ನಿರ್ವಹಿಸುತ್ತದೆ.'</small></td>
+                <td><strong>0.02</strong></td>
+                <td><strong>0.64</strong></td>
+            </tr></tbody>
+    </table>
+</body>
+</html>

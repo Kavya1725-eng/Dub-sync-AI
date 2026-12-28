@@ -1,0 +1,79 @@
+[
+  {
+    "id": "ISSUE_01_PROPER_NOUN_PUN",
+    "source": "You got literally the sheen in you.",
+    "target_language": "hi",
+    "observed_translation": "आप शाब्दिक रूप से तुम में चमकता है।",
+    "problem_type": "Colloquial / Proper Noun Pun",
+    "severity": "MEDIUM",
+    "recommended_correction": "आप में सचमुच वो चमक और आकर्षण है।",
+    "resolution_mechanism": "Custom Glossary / Post-processing Rule",
+    "tts_compatibility": "Fully Compatible"
+  },
+  {
+    "id": "ISSUE_02_PASSIVE_AGENT_SYNTAX",
+    "source": "and today we're joined by the wonderful Dr. Sana Sajin.",
+    "target_language": "hi",
+    "observed_translation": "और आज हम शामिल हो गए हैं अद्भुत डॉ. साना साजिन द्वारा।",
+    "problem_type": "Grammar / Passive-Agent Syntax Error",
+    "severity": "HIGH",
+    "recommended_correction": "और आज हमारे साथ जुड़ी हैं अद्भुत डॉ. साना साजन।",
+    "resolution_mechanism": "Conversational Phrasing Rule",
+    "tts_compatibility": "Fully Compatible"
+  },
+  {
+    "id": "ISSUE_03_IDIOM_CALQUE",
+    "source": "people who are bubbly and happy all the time.",
+    "target_language": "hi",
+    "observed_translation": "लोग जो बुलबुला और खुश हैं हर समय.",
+    "problem_type": "Colloquial / Literal Idiom Translation",
+    "severity": "MEDIUM",
+    "recommended_correction": "वे लोग जो हमेशा हंसमुख और खुशमिज़ाज रहते हैं।",
+    "resolution_mechanism": "Custom Glossary ('bubbly' -> 'हंसमुख')",
+    "tts_compatibility": "Fully Compatible"
+  },
+  {
+    "id": "ISSUE_04_CONVERSATIONAL_CALQUE",
+    "source": "I was watching all of your reels, I was like, your energy is contagious.",
+    "target_language": "hi",
+    "observed_translation": "मैं अपने सभी रीलों को देख रहा था, मैं था जैसे, अपनी ऊर्जा संक्रामक है.",
+    "problem_type": "Colloquial / Calque Filler ('I was like')",
+    "severity": "HIGH",
+    "recommended_correction": "मैं आपकी सारी रील्स देख रहा था और मुझे लगा कि आपकी ऊर्जा वाकई प्रभावशाली है।",
+    "resolution_mechanism": "Colloquial Rule ('I was like' -> 'मुझे लगा')",
+    "tts_compatibility": "Fully Compatible"
+  },
+  {
+    "id": "ISSUE_05_ERGATIVE_MARKER",
+    "source": "We started with medicine, right? Should we go there?",
+    "target_language": "hi",
+    "observed_translation": "हम दवा के साथ शुरू किया, है ना? हम वहाँ जाना चाहिए?",
+    "problem_type": "Grammar / Ergative Postposition ('ने')",
+    "severity": "MEDIUM",
+    "recommended_correction": "हमने मेडिकल से शुरुआत की थी, है ना? क्या हमें उस बारे में बात करनी चाहिए?",
+    "resolution_mechanism": "Grammar Post-processor",
+    "tts_compatibility": "Fully Compatible"
+  },
+  {
+    "id": "ISSUE_06_GENDER_INFLECTION",
+    "source": "So why did I want to be a doctor? Yeah. Somehow, because my family...",
+    "target_language": "hi",
+    "observed_translation": "तो मैं क्यों चाहता था हाँ. किसी तरह, क्योंकि मेरे परिवार में...",
+    "problem_type": "Gender Agreement (Female Speaker)",
+    "severity": "HIGH",
+    "recommended_correction": "तो मैं डॉक्टर क्यों बनना चाहती थी? हाँ, किसी तरह मेरे परिवार की वजह से...",
+    "resolution_mechanism": "Speaker Profile Gender Conditioning",
+    "tts_compatibility": "Fully Compatible"
+  },
+  {
+    "id": "ISSUE_07_KANNADA_CASE_MARKER",
+    "source": "am I the oldest person in the room.",
+    "target_language": "kn",
+    "observed_translation": "ನಾನು ಕೊಠಡಿಯಲ್ಲಿ ಅತ್ಯಂತ ಹಳೆಯ ವ್ಯಕ್ತಿಯಾಗಿದ್ದೇನೆ.",
+    "problem_type": "Grammar / Natural Adjective Phrasing",
+    "severity": "LOW",
+    "recommended_correction": "ಈ ಕೋಣೆಯಲ್ಲಿ ನಾನೇ ಎಲ್ಲರಿಗಿಂತ ಹಿರಿಯ ವ್ಯಕ್ತಿಯಾಗಿದ್ದೇನೆಯೇ?",
+    "resolution_mechanism": "Conversational Post-processing",
+    "tts_compatibility": "Fully Compatible"
+  }
+]

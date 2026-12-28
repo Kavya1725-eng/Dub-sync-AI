@@ -1,0 +1,332 @@
+{
+  "completed_at": "2026-12-27T12:02:59",
+  "source_url": "local://uploads/youtube_9ea555bf1790.mp4",
+  "source_mp4": "C:\\Users\\User\\dubsync_voice\\work\\shorts_final\\source_local_short_10s.mp4",
+  "source_audit": {
+    "exists": true,
+    "size_bytes": 465287,
+    "decodable": true,
+    "decode_error": "",
+    "has_video": true,
+    "has_audio": true,
+    "video": {
+      "codec_name": "h264",
+      "width": 360,
+      "height": 640,
+      "fps": 29.9,
+      "r_frame_rate": "29.9/1",
+      "duration": 10.17
+    },
+    "audio": {
+      "codec_name": "aac",
+      "sample_rate": 44100,
+      "channels": 2,
+      "duration": 10.17
+    },
+    "video_duration_s": 10.17,
+    "audio_duration_s": 10.17,
+    "av_duration_drift_s": 0.0,
+    "decoded_audio_stats": {
+      "sample_rate": 16000,
+      "duration_s": 10.1704,
+      "peak_linear": 1.0,
+      "rms_linear": 0.3573,
+      "clipped_samples": 3,
+      "clipped": true
+    }
+  },
+  "runs": {
+    "hi": {
+      "status": "PASS",
+      "job_id": "135aa589-8e90-4af8-bb94-94e1ac949f51",
+      "job_status": "COMPLETED",
+      "error_message": null,
+      "exception": null,
+      "elapsed_s": 27.75,
+      "full_pipeline_rtf": 2.729,
+      "saved_output_mp4": "C:\\Users\\User\\dubsync_voice\\work\\shorts_final\\dubbed_shorts_hi_xla3v5cRPlk.mp4",
+      "original_output_path": "outputs\\135aa589-8e90-4af8-bb94-94e1ac949f51\\dubbed_complete.mp4",
+      "output_audit": {
+        "exists": true,
+        "size_bytes": 385318,
+        "decodable": true,
+        "decode_error": "",
+        "has_video": true,
+        "has_audio": true,
+        "video": {
+          "codec_name": "h264",
+          "width": 202,
+          "height": 360,
+          "fps": 15.0,
+          "r_frame_rate": "15.0/1",
+          "duration": 10.07
+        },
+        "audio": {
+          "codec_name": "aac",
+          "sample_rate": 48000,
+          "channels": 1,
+          "duration": 10.07
+        },
+        "video_duration_s": 10.07,
+        "audio_duration_s": 10.07,
+        "av_duration_drift_s": 0.0,
+        "decoded_audio_stats": {
+          "sample_rate": 16000,
+          "duration_s": 10.048,
+          "peak_linear": 0.8646,
+          "rms_linear": 0.1146,
+          "clipped_samples": 0,
+          "clipped": false
+        }
+      },
+      "gpu_pre": {
+        "temp_c": 50,
+        "vram_used_mb": 91,
+        "vram_total_mb": 6144,
+        "gpu_util_pct": 0
+      },
+      "gpu_post": {
+        "temp_c": 53,
+        "vram_used_mb": 359,
+        "vram_total_mb": 6144,
+        "gpu_util_pct": 0
+      },
+      "transcript": [
+        "And not just that, all right? If you're a South Indian,",
+        "this is not how you",
+        "talk. This is how you're",
+        "supposed to talk.",
+        "If you have a nice accent or something, that means you're faking it.",
+        "If you cannot have a",
+        "nice accent. Correct."
+      ],
+      "translation": "और सिर्फ इतना ही नहीं, अगर आप दक्षिण भारतीय हैं, यह नहीं है कि आप कैसे बात करो. इस तरह आप कर रहे हैं बात करने के लिए कहा जाता है. यदि आपके पास एक अच्छा उच्चारण या कुछ ऐसा है, तो इसका मतलब है कि आप इसे नकली कर रहे हैं। यदि आप एक नहीं कर सकते हैं अच्छा उच्चारण. सही.",
+      "tts_provider": "indic_tts",
+      "sync_type": "lip_synchronized",
+      "sync_label": "lip-synchronized output",
+      "is_fallback": false,
+      "fallback_reason": null,
+      "stage_durations": {
+        "validation": 0.421,
+        "audio_extraction": 0.079,
+        "transcribing": 1.542,
+        "speaker_diarization": 1.24,
+        "speaker_classification": 0.974,
+        "visual_tracking": 0.293,
+        "translating": 11.66,
+        "generating_speech": 6.209,
+        "aligning_audio": 1.974,
+        "audio_verification": 0.144,
+        "lip_sync": 2.151,
+        "finalizing": 0.22
+      },
+      "lipsync_used": null,
+      "translated_segments": [
+        {
+          "segment_id": 1,
+          "speaker_id": "SPEAKER_00",
+          "start": 0.0,
+          "end": 1.78,
+          "original_text": "And not just that, all right? If you're a South Indian,",
+          "translated_text": "और सिर्फ इतना ही नहीं, अगर आप दक्षिण भारतीय हैं,"
+        },
+        {
+          "segment_id": 2,
+          "speaker_id": "SPEAKER_01",
+          "start": 2.3,
+          "end": 3.2,
+          "original_text": "this is not how you",
+          "translated_text": "यह नहीं है कि आप कैसे"
+        },
+        {
+          "segment_id": 3,
+          "speaker_id": "SPEAKER_02",
+          "start": 3.2,
+          "end": 4.1,
+          "original_text": "talk. This is how you're",
+          "translated_text": "बात करो. इस तरह आप कर रहे हैं"
+        },
+        {
+          "segment_id": 4,
+          "speaker_id": "SPEAKER_01",
+          "start": 4.1,
+          "end": 4.72,
+          "original_text": "supposed to talk.",
+          "translated_text": "बात करने के लिए कहा जाता है."
+        },
+        {
+          "segment_id": 5,
+          "speaker_id": "SPEAKER_03",
+          "start": 4.84,
+          "end": 8.0,
+          "original_text": "If you have a nice accent or something, that means you're faking it.",
+          "translated_text": "यदि आपके पास एक अच्छा उच्चारण या कुछ ऐसा है, तो इसका मतलब है कि आप इसे नकली कर रहे हैं।"
+        },
+        {
+          "segment_id": 6,
+          "speaker_id": "SPEAKER_00",
+          "start": 8.14,
+          "end": 9.08,
+          "original_text": "If you cannot have a",
+          "translated_text": "यदि आप एक नहीं कर सकते हैं"
+        },
+        {
+          "segment_id": 7,
+          "speaker_id": "SPEAKER_02",
+          "start": 9.08,
+          "end": 9.88,
+          "original_text": "nice accent. Correct.",
+          "translated_text": "अच्छा उच्चारण. सही."
+        }
+      ],
+      "final_audio_verified": true
+    },
+    "kn": {
+      "status": "PASS",
+      "job_id": "b22e995d-4fff-4a3b-bea3-6c3d60f79f20",
+      "job_status": "COMPLETED",
+      "error_message": null,
+      "exception": null,
+      "elapsed_s": 26.2,
+      "full_pipeline_rtf": 2.576,
+      "saved_output_mp4": "C:\\Users\\User\\dubsync_voice\\work\\shorts_final\\dubbed_shorts_kn_xla3v5cRPlk.mp4",
+      "original_output_path": "outputs\\b22e995d-4fff-4a3b-bea3-6c3d60f79f20\\dubbed_complete.mp4",
+      "output_audit": {
+        "exists": true,
+        "size_bytes": 385307,
+        "decodable": true,
+        "decode_error": "",
+        "has_video": true,
+        "has_audio": true,
+        "video": {
+          "codec_name": "h264",
+          "width": 202,
+          "height": 360,
+          "fps": 15.0,
+          "r_frame_rate": "15.0/1",
+          "duration": 10.07
+        },
+        "audio": {
+          "codec_name": "aac",
+          "sample_rate": 48000,
+          "channels": 1,
+          "duration": 10.07
+        },
+        "video_duration_s": 10.07,
+        "audio_duration_s": 10.07,
+        "av_duration_drift_s": 0.0,
+        "decoded_audio_stats": {
+          "sample_rate": 16000,
+          "duration_s": 10.048,
+          "peak_linear": 0.8541,
+          "rms_linear": 0.1097,
+          "clipped_samples": 0,
+          "clipped": false
+        }
+      },
+      "gpu_pre": {
+        "temp_c": 51,
+        "vram_used_mb": 359,
+        "vram_total_mb": 6144,
+        "gpu_util_pct": 0
+      },
+      "gpu_post": {
+        "temp_c": 53,
+        "vram_used_mb": 359,
+        "vram_total_mb": 6144,
+        "gpu_util_pct": 0
+      },
+      "transcript": [
+        "And not just that, all right? If you're a South Indian,",
+        "this is not how you",
+        "talk. This is how you're",
+        "supposed to talk.",
+        "If you have a nice accent or something, that means you're faking it.",
+        "If you cannot have a",
+        "nice accent. Correct."
+      ],
+      "translation": "ಮತ್ತು ಅಷ್ಟೇ ಅಲ್ಲ, ನೀವು ದಕ್ಷಿಣ ಭಾರತೀಯರಾಗಿದ್ದರೆ, ಈ ನೀವು ಹೇಗೆ ಅಲ್ಲ ಮಾತನಾಡು. ಈ ರೀತಿ ನೀನು ಮಾತಾಡಬೇಕಿತ್ತು. ನೀವು ಒಂದು ಸುಂದರ ಉಚ್ಚಾರಣೆ ಅಥವಾ ಏನಾದರೂ ಹೊಂದಿದ್ದರೆ, ನೀವು ಅದನ್ನು ನಟಿಸುತ್ತಿದ್ದೀರಿ ಎಂದು ಅರ್ಥ. ನೀವು ಒಂದು ಹೊಂದಲು ಸಾಧ್ಯವಿಲ್ಲ ವೇಳೆ ಸುಂದರ ಉಚ್ಚಾರಣೆ.",
+      "tts_provider": "indic_tts",
+      "sync_type": "lip_synchronized",
+      "sync_label": "lip-synchronized output",
+      "is_fallback": false,
+      "fallback_reason": null,
+      "stage_durations": {
+        "validation": 0.431,
+        "audio_extraction": 0.084,
+        "transcribing": 0.722,
+        "speaker_diarization": 0.134,
+        "speaker_classification": 0.995,
+        "visual_tracking": 0.342,
+        "translating": 0.693,
+        "generating_speech": 20.056,
+        "aligning_audio": 0.19,
+        "audio_verification": 0.064,
+        "lip_sync": 1.389,
+        "finalizing": 0.225
+      },
+      "lipsync_used": null,
+      "translated_segments": [
+        {
+          "segment_id": 1,
+          "speaker_id": "SPEAKER_00",
+          "start": 0.0,
+          "end": 1.78,
+          "original_text": "And not just that, all right? If you're a South Indian,",
+          "translated_text": "ಮತ್ತು ಅಷ್ಟೇ ಅಲ್ಲ, ನೀವು ದಕ್ಷಿಣ ಭಾರತೀಯರಾಗಿದ್ದರೆ,"
+        },
+        {
+          "segment_id": 2,
+          "speaker_id": "SPEAKER_01",
+          "start": 2.3,
+          "end": 3.2,
+          "original_text": "this is not how you",
+          "translated_text": "ಈ ನೀವು ಹೇಗೆ ಅಲ್ಲ"
+        },
+        {
+          "segment_id": 3,
+          "speaker_id": "SPEAKER_02",
+          "start": 3.2,
+          "end": 4.1,
+          "original_text": "talk. This is how you're",
+          "translated_text": "ಮಾತನಾಡು. ಈ ರೀತಿ ನೀನು"
+        },
+        {
+          "segment_id": 4,
+          "speaker_id": "SPEAKER_01",
+          "start": 4.1,
+          "end": 4.72,
+          "original_text": "supposed to talk.",
+          "translated_text": "ಮಾತಾಡಬೇಕಿತ್ತು."
+        },
+        {
+          "segment_id": 5,
+          "speaker_id": "SPEAKER_03",
+          "start": 4.84,
+          "end": 8.0,
+          "original_text": "If you have a nice accent or something, that means you're faking it.",
+          "translated_text": "ನೀವು ಒಂದು ಸುಂದರ ಉಚ್ಚಾರಣೆ ಅಥವಾ ಏನಾದರೂ ಹೊಂದಿದ್ದರೆ, ನೀವು ಅದನ್ನು ನಟಿಸುತ್ತಿದ್ದೀರಿ ಎಂದು ಅರ್ಥ."
+        },
+        {
+          "segment_id": 6,
+          "speaker_id": "SPEAKER_00",
+          "start": 8.14,
+          "end": 9.08,
+          "original_text": "If you cannot have a",
+          "translated_text": "ನೀವು ಒಂದು ಹೊಂದಲು ಸಾಧ್ಯವಿಲ್ಲ ವೇಳೆ"
+        },
+        {
+          "segment_id": 7,
+          "speaker_id": "SPEAKER_02",
+          "start": 9.08,
+          "end": 9.88,
+          "original_text": "nice accent. Correct.",
+          "translated_text": "ಸುಂದರ ಉಚ್ಚಾರಣೆ."
+        }
+      ],
+      "final_audio_verified": true
+    }
+  },
+  "elapsed_total_s": 70.25,
+  "all_passed": true
+}

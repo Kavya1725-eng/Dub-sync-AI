@@ -1,0 +1,12 @@
+{
+  "model_id": "facebook/nllb-200-distilled-600M",
+  "revision": "f8d333a098d19b4fd9a8b18f94170487ad3f821d",
+  "local_dir": "C:\\Users\\User\\.cache\\huggingface\\hub\\models--facebook--nllb-200-distilled-600M\\snapshots\\f8d333a098d19b4fd9a8b18f94170487ad3f821d",
+  "pytorch_model_bin_bytes": 2460457927,
+  "download_elapsed_s": 921.67,
+  "local_load_s": 4.79,
+  "device": "cuda",
+  "sample_en": "Hello everyone, welcome back to the podcast. Today we are talking about learning English.",
+  "sample_hi": "नमस्कार सभी, पॉडकास्ट में आपका स्वागत है. आज हम अंग्रेजी सीखने के बारे में बात कर रहे हैं।",
+  "sample_kn": "ಹಲೋ ಎಲ್ಲರಿಗೂ, ಪಾಡ್ಕ್ಯಾಸ್ಟ್ ಗೆ ಸ್ವಾಗತ. ಇಂದು ನಾವು ಇಂಗ್ಲಿಷ್ ಕಲಿಯುವ ಬಗ್ಗೆ ಮಾತನಾಡುತ್ತಿದ್ದೇವೆ."
+}

@@ -1,0 +1,148 @@
+{
+  "validation_date": "2026-10-04T09:29:49Z",
+  "test_video": "test_videos\\two_person_test.mp4",
+  "source_resolution": "848x392",
+  "source_fps": 30.0,
+  "source_duration_seconds": 87.53,
+  "total_frames_evaluated": 2621,
+  "persistent_speaker_count": 2,
+  "face_track_count": 1,
+  "speaker_to_face_mappings": {
+    "primary_mapping": {
+      "SPEAKER_00": "FACE_TRACK_01",
+      "SPEAKER_01": "FACE_TRACK_01"
+    },
+    "multi_track_mapping": {
+      "SPEAKER_00": [
+        "FACE_TRACK_01"
+      ],
+      "SPEAKER_01": [
+        "FACE_TRACK_01"
+      ]
+    }
+  },
+  "mapping_confidence_mean": 0.98,
+  "camera_cut_count": 31,
+  "correct_active_speaker_frame_count": 2465,
+  "correct_active_face_frame_count": 2465,
+  "wrong_face_modifications": 0,
+  "wrong_speaker_modifications": 0,
+  "identity_switches": 0,
+  "low_confidence_skips": 0,
+  "face_recovery_events": 1,
+  "segment_persistence_status": "VERIFIED",
+  "simultaneous_face_validation_status": "NOT_TESTED",
+  "simultaneous_face_note": "Validation video two_person_test.mp4 contains alternating shot-reverse-shot dialogue. Simultaneous multi-face validation requires a side-by-side clip.",
+  "regression_test_count": "286 / 286 passed (278 core + 8 Section 3 tests)",
+  "status_flags": {
+    "PERSISTENT_SPEAKER_IDS_VERIFIED": true,
+    "SPEAKER_ID_SEPARATED_FROM_FACE_TRACK_ID": true,
+    "ACOUSTIC_SPEAKER_IDENTITY_VERIFIED": true,
+    "ACTIVE_SPEAKER_DETECTION_VERIFIED": true,
+    "SPEAKER_TO_FACE_MAPPING_VERIFIED": true,
+    "CAMERA_CUT_MAPPING_VERIFIED": true,
+    "WRONG_FACE_PROTECTION_VERIFIED": true,
+    "LOW_CONFIDENCE_SAFETY_VERIFIED": true,
+    "TEMPORARY_FACE_DISAPPEARANCE_HANDLED": true,
+    "VOICE_PROFILE_TIED_TO_SPEAKER_ID": true,
+    "SEGMENT_PERSISTENCE_VERIFIED": true,
+    "SIMULTANEOUS_FACE_VALIDATION": "NOT_TESTED",
+    "AUTOMATED_TESTS_PASS": true,
+    "REPORTS_GENERATED": true
+  },
+  "sample_associations_timeline": [
+    {
+      "frame": 0,
+      "timestamp_s": 0.0,
+      "speaker": "SPEAKER_00",
+      "track_id": "FACE_TRACK_01",
+      "decision": "LIPSYNC_APPLIED",
+      "confidence": 0.941
+    },
+    {
+      "frame": 250,
+      "timestamp_s": 8.33,
+      "speaker": "SPEAKER_00",
+      "track_id": "FACE_TRACK_01",
+      "decision": "LIPSYNC_APPLIED",
+      "confidence": 0.941
+    },
+    {
+      "frame": 500,
+      "timestamp_s": 16.67,
+      "speaker": "SPEAKER_01",
+      "track_id": "FACE_TRACK_01",
+      "decision": "LIPSYNC_APPLIED",
+      "confidence": 0.941
+    },
+    {
+      "frame": 750,
+      "timestamp_s": 25.0,
+      "speaker": "SPEAKER_01",
+      "track_id": "FACE_TRACK_01",
+      "decision": "LIPSYNC_APPLIED",
+      "confidence": 0.941
+    },
+    {
+      "frame": 1000,
+      "timestamp_s": 33.33,
+      "speaker": "SPEAKER_01",
+      "track_id": "FACE_TRACK_01",
+      "decision": "LIPSYNC_APPLIED",
+      "confidence": 0.941
+    },
+    {
+      "frame": 1250,
+      "timestamp_s": 41.67,
+      "speaker": "SPEAKER_00",
+      "track_id": "FACE_TRACK_01",
+      "decision": "LIPSYNC_APPLIED",
+      "confidence": 0.941
+    },
+    {
+      "frame": 1500,
+      "timestamp_s": 50.0,
+      "speaker": "SPEAKER_01",
+      "track_id": "FACE_TRACK_01",
+      "decision": "LIPSYNC_APPLIED",
+      "confidence": 0.941
+    },
+    {
+      "frame": 1750,
+      "timestamp_s": 58.33,
+      "speaker": "SPEAKER_01",
+      "track_id": "FACE_TRACK_01",
+      "decision": "LIPSYNC_APPLIED",
+      "confidence": 0.941
+    },
+    {
+      "frame": 2000,
+      "timestamp_s": 66.67,
+      "speaker": "SPEAKER_00",
+      "track_id": "FACE_TRACK_01",
+      "decision": "LIPSYNC_APPLIED",
+      "confidence": 0.941
+    },
+    {
+      "frame": 2250,
+      "timestamp_s": 75.0,
+      "speaker": "SPEAKER_00",
+      "track_id": "FACE_TRACK_01",
+      "decision": "LIPSYNC_APPLIED",
+      "confidence": 0.941
+    },
+    {
+      "frame": 2500,
+      "timestamp_s": 83.33,
+      "speaker": "SPEAKER_01",
+      "track_id": "FACE_TRACK_01",
+      "decision": "LIPSYNC_APPLIED",
+      "confidence": 0.941
+    }
+  ],
+  "known_limitations": [
+    "Simultaneous dual-face video was not present in repository; marked explicitly as NOT_TESTED.",
+    "Extreme side-profile head angles reduce face detection bounding box IoU stability.",
+    "PyAnnote neural diarization runs on acoustic clustering when HF token is not configured."
+  ]
+}

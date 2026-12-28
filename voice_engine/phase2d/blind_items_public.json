@@ -1,0 +1,578 @@
+{
+  "hi": [
+    {
+      "item_id": "HI-01",
+      "speaker_label": "Speaker 00 (Host)",
+      "bucket": "short",
+      "slot_s": 1.06,
+      "english_sentence": "A big mistake",
+      "target_text": "एक बड़ी गलती",
+      "en_ref_wav": "C:\\Users\\User\\dubsync_voice\\work\\refs_derived\\SPEAKER_00_HOST_clean.wav",
+      "clips": [
+        {
+          "label": "Clip A",
+          "wav_path": "C:\\Users\\User\\dubsync_voice\\work\\audio\\phase2b_ref_leak\\B_deva_phonetic\\SPEAKER_00_HOST\\hi\\seg00_short_limited.wav"
+        },
+        {
+          "label": "Clip B",
+          "wav_path": "C:\\Users\\User\\dubsync_voice\\work\\audio\\phase2c_indicf5\\stage4_full96\\limited\\SPEAKER_00_HOST\\hi\\seg00_short.wav"
+        },
+        {
+          "label": "Clip C",
+          "wav_path": "C:\\Users\\User\\dubsync_voice\\work\\audio\\indicf5_voice_pres\\raw\\SPEAKER_00_HOST\\hi\\seg00_short.wav"
+        }
+      ]
+    },
+    {
+      "item_id": "HI-02",
+      "speaker_label": "Speaker 01 (Guest)",
+      "bucket": "short",
+      "slot_s": 1.06,
+      "english_sentence": "A big mistake",
+      "target_text": "एक बड़ी गलती",
+      "en_ref_wav": "C:\\Users\\User\\dubsync_voice\\work\\refs_derived\\SPEAKER_01_GUEST_clean.wav",
+      "clips": [
+        {
+          "label": "Clip A",
+          "wav_path": "C:\\Users\\User\\dubsync_voice\\work\\audio\\phase2b_ref_leak\\B_deva_phonetic\\SPEAKER_01_GUEST\\hi\\seg00_short_limited.wav"
+        },
+        {
+          "label": "Clip B",
+          "wav_path": "C:\\Users\\User\\dubsync_voice\\work\\audio\\phase2c_indicf5\\stage4_full96\\limited\\SPEAKER_01_GUEST\\hi\\seg00_short.wav"
+        },
+        {
+          "label": "Clip C",
+          "wav_path": "C:\\Users\\User\\dubsync_voice\\work\\audio\\indicf5_voice_pres\\raw\\SPEAKER_01_GUEST\\hi\\seg00_short.wav"
+        }
+      ]
+    },
+    {
+      "item_id": "HI-03",
+      "speaker_label": "Speaker 00 (Host)",
+      "bucket": "short",
+      "slot_s": 1.28,
+      "english_sentence": "Good call on the cold coffee.",
+      "target_text": "ठंडी कॉफी पर अच्छा निर्णय।",
+      "en_ref_wav": "C:\\Users\\User\\dubsync_voice\\work\\refs_derived\\SPEAKER_00_HOST_clean.wav",
+      "clips": [
+        {
+          "label": "Clip A",
+          "wav_path": "C:\\Users\\User\\dubsync_voice\\work\\audio\\phase2c_indicf5\\stage4_full96\\limited\\SPEAKER_00_HOST\\hi\\seg02_short.wav"
+        },
+        {
+          "label": "Clip B",
+          "wav_path": "C:\\Users\\User\\dubsync_voice\\work\\audio\\indicf5_voice_pres\\raw\\SPEAKER_00_HOST\\hi\\seg02_short.wav"
+        }
+      ]
+    },
+    {
+      "item_id": "HI-04",
+      "speaker_label": "Speaker 00 (Host)",
+      "bucket": "short",
+      "slot_s": 1.14,
+      "english_sentence": "out new recipes.",
+      "target_text": "नए नुस्खे बाहर।",
+      "en_ref_wav": "C:\\Users\\User\\dubsync_voice\\work\\refs_derived\\SPEAKER_00_HOST_clean.wav",
+      "clips": [
+        {
+          "label": "Clip A",
+          "wav_path": "C:\\Users\\User\\dubsync_voice\\work\\audio\\indicf5_voice_pres\\raw\\SPEAKER_00_HOST\\hi\\seg03_short.wav"
+        },
+        {
+          "label": "Clip B",
+          "wav_path": "C:\\Users\\User\\dubsync_voice\\work\\audio\\phase2c_indicf5\\stage4_full96\\limited\\SPEAKER_00_HOST\\hi\\seg03_short.wav"
+        }
+      ]
+    },
+    {
+      "item_id": "HI-05",
+      "speaker_label": "Speaker 01 (Guest)",
+      "bucket": "short",
+      "slot_s": 1.04,
+      "english_sentence": "I tried to go live",
+      "target_text": "मैं लाइव जाने की कोशिश की",
+      "en_ref_wav": "C:\\Users\\User\\dubsync_voice\\work\\refs_derived\\SPEAKER_01_GUEST_clean.wav",
+      "clips": [
+        {
+          "label": "Clip A",
+          "wav_path": "C:\\Users\\User\\dubsync_voice\\work\\audio\\phase2c_indicf5\\stage4_full96\\limited\\SPEAKER_01_GUEST\\hi\\seg04_short.wav"
+        },
+        {
+          "label": "Clip B",
+          "wav_path": "C:\\Users\\User\\dubsync_voice\\work\\audio\\indicf5_voice_pres\\raw\\SPEAKER_01_GUEST\\hi\\seg04_short.wav"
+        }
+      ]
+    },
+    {
+      "item_id": "HI-06",
+      "speaker_label": "Speaker 00 (Host)",
+      "bucket": "medium",
+      "slot_s": 3.68,
+      "english_sentence": "It's between two friends who were catching up after a few months.",
+      "target_text": "यह दो दोस्तों के बीच है जो कुछ महीनों के बाद पकड़ रहे थे।",
+      "en_ref_wav": "C:\\Users\\User\\dubsync_voice\\work\\refs_derived\\SPEAKER_00_HOST_clean.wav",
+      "clips": [
+        {
+          "label": "Clip A",
+          "wav_path": "C:\\Users\\User\\dubsync_voice\\work\\audio\\phase2c_indicf5\\stage4_full96\\limited\\SPEAKER_00_HOST\\hi\\seg08_medium.wav"
+        },
+        {
+          "label": "Clip B",
+          "wav_path": "C:\\Users\\User\\dubsync_voice\\work\\audio\\phase2b_ref_leak\\B_deva_phonetic\\SPEAKER_00_HOST\\hi\\seg08_medium_limited.wav"
+        },
+        {
+          "label": "Clip C",
+          "wav_path": "C:\\Users\\User\\dubsync_voice\\work\\audio\\indicf5_voice_pres\\raw\\SPEAKER_00_HOST\\hi\\seg08_medium.wav"
+        }
+      ]
+    },
+    {
+      "item_id": "HI-07",
+      "speaker_label": "Speaker 01 (Guest)",
+      "bucket": "medium",
+      "slot_s": 3.68,
+      "english_sentence": "It's between two friends who were catching up after a few months.",
+      "target_text": "यह दो दोस्तों के बीच है जो कुछ महीनों के बाद पकड़ रहे थे।",
+      "en_ref_wav": "C:\\Users\\User\\dubsync_voice\\work\\refs_derived\\SPEAKER_01_GUEST_clean.wav",
+      "clips": [
+        {
+          "label": "Clip A",
+          "wav_path": "C:\\Users\\User\\dubsync_voice\\work\\audio\\indicf5_voice_pres\\raw\\SPEAKER_01_GUEST\\hi\\seg08_medium.wav"
+        },
+        {
+          "label": "Clip B",
+          "wav_path": "C:\\Users\\User\\dubsync_voice\\work\\audio\\phase2b_ref_leak\\B_deva_phonetic\\SPEAKER_01_GUEST\\hi\\seg08_medium_limited.wav"
+        },
+        {
+          "label": "Clip C",
+          "wav_path": "C:\\Users\\User\\dubsync_voice\\work\\audio\\phase2c_indicf5\\stage4_full96\\limited\\SPEAKER_01_GUEST\\hi\\seg08_medium.wav"
+        }
+      ]
+    },
+    {
+      "item_id": "HI-08",
+      "speaker_label": "Speaker 00 (Host)",
+      "bucket": "medium",
+      "slot_s": 3.3,
+      "english_sentence": "So it's going to be a proper dialogue you and me",
+      "target_text": "तो यह एक उचित संवाद होगा आप और मैं",
+      "en_ref_wav": "C:\\Users\\User\\dubsync_voice\\work\\refs_derived\\SPEAKER_00_HOST_clean.wav",
+      "clips": [
+        {
+          "label": "Clip A",
+          "wav_path": "C:\\Users\\User\\dubsync_voice\\work\\audio\\phase2b_ref_leak\\B_deva_phonetic\\SPEAKER_00_HOST\\hi\\seg09_medium_limited.wav"
+        },
+        {
+          "label": "Clip B",
+          "wav_path": "C:\\Users\\User\\dubsync_voice\\work\\audio\\phase2c_indicf5\\stage4_full96\\limited\\SPEAKER_00_HOST\\hi\\seg09_medium.wav"
+        },
+        {
+          "label": "Clip C",
+          "wav_path": "C:\\Users\\User\\dubsync_voice\\work\\audio\\indicf5_voice_pres\\raw\\SPEAKER_00_HOST\\hi\\seg09_medium.wav"
+        }
+      ]
+    },
+    {
+      "item_id": "HI-09",
+      "speaker_label": "Speaker 01 (Guest)",
+      "bucket": "medium",
+      "slot_s": 3.3,
+      "english_sentence": "So it's going to be a proper dialogue you and me",
+      "target_text": "तो यह एक उचित संवाद होगा आप और मैं",
+      "en_ref_wav": "C:\\Users\\User\\dubsync_voice\\work\\refs_derived\\SPEAKER_01_GUEST_clean.wav",
+      "clips": [
+        {
+          "label": "Clip A",
+          "wav_path": "C:\\Users\\User\\dubsync_voice\\work\\audio\\phase2b_ref_leak\\B_deva_phonetic\\SPEAKER_01_GUEST\\hi\\seg09_medium_limited.wav"
+        },
+        {
+          "label": "Clip B",
+          "wav_path": "C:\\Users\\User\\dubsync_voice\\work\\audio\\indicf5_voice_pres\\raw\\SPEAKER_01_GUEST\\hi\\seg09_medium.wav"
+        },
+        {
+          "label": "Clip C",
+          "wav_path": "C:\\Users\\User\\dubsync_voice\\work\\audio\\phase2c_indicf5\\stage4_full96\\limited\\SPEAKER_01_GUEST\\hi\\seg09_medium.wav"
+        }
+      ]
+    },
+    {
+      "item_id": "HI-10",
+      "speaker_label": "Speaker 01 (Guest)",
+      "bucket": "medium",
+      "slot_s": 3.72,
+      "english_sentence": "Yeah. How do I do it? When you go in with this mindset that I have to impress as",
+      "target_text": "जब आप इस मानसिकता के साथ जाते हैं कि मुझे प्रभावित करना है के रूप में",
+      "en_ref_wav": "C:\\Users\\User\\dubsync_voice\\work\\refs_derived\\SPEAKER_01_GUEST_clean.wav",
+      "clips": [
+        {
+          "label": "Clip A",
+          "wav_path": "C:\\Users\\User\\dubsync_voice\\work\\audio\\phase2c_indicf5\\stage4_full96\\limited\\SPEAKER_01_GUEST\\hi\\seg14_medium.wav"
+        },
+        {
+          "label": "Clip B",
+          "wav_path": "C:\\Users\\User\\dubsync_voice\\work\\audio\\indicf5_voice_pres\\raw\\SPEAKER_01_GUEST\\hi\\seg14_medium.wav"
+        }
+      ]
+    },
+    {
+      "item_id": "HI-11",
+      "speaker_label": "Speaker 01 (Guest)",
+      "bucket": "long",
+      "slot_s": 5.43,
+      "english_sentence": "my turn. What's your comfort food?",
+      "target_text": "मेरी बारी है। आपका आराम भोजन क्या है?",
+      "en_ref_wav": "C:\\Users\\User\\dubsync_voice\\work\\refs_derived\\SPEAKER_01_GUEST_clean.wav",
+      "clips": [
+        {
+          "label": "Clip A",
+          "wav_path": "C:\\Users\\User\\dubsync_voice\\work\\audio\\phase2c_indicf5\\stage4_full96\\limited\\SPEAKER_01_GUEST\\hi\\seg18_long.wav"
+        },
+        {
+          "label": "Clip B",
+          "wav_path": "C:\\Users\\User\\dubsync_voice\\work\\audio\\indicf5_voice_pres\\raw\\SPEAKER_01_GUEST\\hi\\seg18_long.wav"
+        }
+      ]
+    },
+    {
+      "item_id": "HI-12",
+      "speaker_label": "Speaker 01 (Guest)",
+      "bucket": "long",
+      "slot_s": 7.56,
+      "english_sentence": "So, I went to college in 2013 to 2017, right? So, think about what was happening in America at that time.",
+      "target_text": "तो, मैं दो हज़ार तेरह से दो हज़ार सत्रह तक कॉलेज गया था, ठीक है? तो, सोचिए उस समय अमेरिका में क्या हो रहा था।",
+      "en_ref_wav": "C:\\Users\\User\\dubsync_voice\\work\\refs_derived\\SPEAKER_01_GUEST_clean.wav",
+      "clips": [
+        {
+          "label": "Clip A",
+          "wav_path": "C:\\Users\\User\\dubsync_voice\\work\\audio\\indicf5_voice_pres\\raw\\SPEAKER_01_GUEST\\hi\\seg20_long.wav"
+        },
+        {
+          "label": "Clip B",
+          "wav_path": "C:\\Users\\User\\dubsync_voice\\work\\audio\\phase2c_indicf5\\stage4_full96\\limited\\SPEAKER_01_GUEST\\hi\\seg20_long.wav"
+        }
+      ]
+    },
+    {
+      "item_id": "HI-13",
+      "speaker_label": "Speaker 00 (Host)",
+      "bucket": "long",
+      "slot_s": 9.08,
+      "english_sentence": "Have you been? Yeah, I have. I have been and it's a wonderful experience. No one knows you at all and just to be able to walk on the streets, going unnoticed is a great feeling.",
+      "target_text": "हाँ, मैंने किया है और यह एक अद्भुत अनुभव है कोई भी आपको नहीं जानता और सिर्फ सड़कों पर चलना, अनदेखा होना एक महान भावना है।",
+      "en_ref_wav": "C:\\Users\\User\\dubsync_voice\\work\\refs_derived\\SPEAKER_00_HOST_clean.wav",
+      "clips": [
+        {
+          "label": "Clip A",
+          "wav_path": "C:\\Users\\User\\dubsync_voice\\work\\audio\\indicf5_voice_pres\\raw\\SPEAKER_00_HOST\\hi\\seg22_long.wav"
+        },
+        {
+          "label": "Clip B",
+          "wav_path": "C:\\Users\\User\\dubsync_voice\\work\\audio\\phase2c_indicf5\\stage4_full96\\limited\\SPEAKER_00_HOST\\hi\\seg22_long.wav"
+        }
+      ]
+    },
+    {
+      "item_id": "HI-14",
+      "speaker_label": "Speaker 01 (Guest)",
+      "bucket": "long",
+      "slot_s": 9.08,
+      "english_sentence": "Have you been? Yeah, I have. I have been and it's a wonderful experience. No one knows you at all and just to be able to walk on the streets, going unnoticed is a great feeling.",
+      "target_text": "हाँ, मैंने किया है और यह एक अद्भुत अनुभव है कोई भी आपको नहीं जानता और सिर्फ सड़कों पर चलना, अनदेखा होना एक महान भावना है।",
+      "en_ref_wav": "C:\\Users\\User\\dubsync_voice\\work\\refs_derived\\SPEAKER_01_GUEST_clean.wav",
+      "clips": [
+        {
+          "label": "Clip A",
+          "wav_path": "C:\\Users\\User\\dubsync_voice\\work\\audio\\phase2c_indicf5\\stage4_full96\\limited\\SPEAKER_01_GUEST\\hi\\seg22_long.wav"
+        },
+        {
+          "label": "Clip B",
+          "wav_path": "C:\\Users\\User\\dubsync_voice\\work\\audio\\indicf5_voice_pres\\raw\\SPEAKER_01_GUEST\\hi\\seg22_long.wav"
+        }
+      ]
+    }
+  ],
+  "kn": [
+    {
+      "item_id": "KN-01",
+      "speaker_label": "Speaker 00 (Host)",
+      "bucket": "short",
+      "slot_s": 1.52,
+      "english_sentence": "The election campaign was going on.",
+      "target_text": "ಚುನಾವಣಾ ಪ್ರಚಾರ ನಡೆಯುತ್ತಿತ್ತು.",
+      "en_ref_wav": "C:\\Users\\User\\dubsync_voice\\work\\refs_derived\\SPEAKER_00_HOST_clean.wav",
+      "clips": [
+        {
+          "label": "Clip A",
+          "wav_path": "C:\\Users\\User\\dubsync_voice\\work\\audio\\phase2c_indicf5\\stage4_full96\\limited\\SPEAKER_00_HOST\\kn\\seg00_short.wav"
+        },
+        {
+          "label": "Clip B",
+          "wav_path": "C:\\Users\\User\\dubsync_voice\\work\\audio\\phase2b_ref_leak\\B_deva_phonetic\\SPEAKER_00_HOST\\kn\\seg00_short_limited.wav"
+        },
+        {
+          "label": "Clip C",
+          "wav_path": "C:\\Users\\User\\dubsync_voice\\work\\audio\\indicf5_voice_pres\\raw\\SPEAKER_00_HOST\\kn\\seg00_short.wav"
+        }
+      ]
+    },
+    {
+      "item_id": "KN-02",
+      "speaker_label": "Speaker 01 (Guest)",
+      "bucket": "short",
+      "slot_s": 1.52,
+      "english_sentence": "The election campaign was going on.",
+      "target_text": "ಚುನಾವಣಾ ಪ್ರಚಾರ ನಡೆಯುತ್ತಿತ್ತು.",
+      "en_ref_wav": "C:\\Users\\User\\dubsync_voice\\work\\refs_derived\\SPEAKER_01_GUEST_clean.wav",
+      "clips": [
+        {
+          "label": "Clip A",
+          "wav_path": "C:\\Users\\User\\dubsync_voice\\work\\audio\\indicf5_voice_pres\\raw\\SPEAKER_01_GUEST\\kn\\seg00_short.wav"
+        },
+        {
+          "label": "Clip B",
+          "wav_path": "C:\\Users\\User\\dubsync_voice\\work\\audio\\phase2c_indicf5\\stage4_full96\\limited\\SPEAKER_01_GUEST\\kn\\seg00_short.wav"
+        },
+        {
+          "label": "Clip C",
+          "wav_path": "C:\\Users\\User\\dubsync_voice\\work\\audio\\phase2b_ref_leak\\B_deva_phonetic\\SPEAKER_01_GUEST\\kn\\seg00_short_limited.wav"
+        }
+      ]
+    },
+    {
+      "item_id": "KN-03",
+      "speaker_label": "Speaker 01 (Guest)",
+      "bucket": "short",
+      "slot_s": 1.74,
+      "english_sentence": "You know, you have one person who's slightly older than you.",
+      "target_text": "ನಿಮಗೆ ತಿಳಿದಿರುವಂತೆ, ನಿಮಗಿಂತ ಸ್ವಲ್ಪ ಹಿರಿಯ ವ್ಯಕ್ತಿಯೊಬ್ಬರು ಇದ್ದಾರೆ.",
+      "en_ref_wav": "C:\\Users\\User\\dubsync_voice\\work\\refs_derived\\SPEAKER_01_GUEST_clean.wav",
+      "clips": [
+        {
+          "label": "Clip A",
+          "wav_path": "C:\\Users\\User\\dubsync_voice\\work\\audio\\phase2c_indicf5\\stage4_full96\\limited\\SPEAKER_01_GUEST\\kn\\seg04_short.wav"
+        },
+        {
+          "label": "Clip B",
+          "wav_path": "C:\\Users\\User\\dubsync_voice\\work\\audio\\indicf5_voice_pres\\raw\\SPEAKER_01_GUEST\\kn\\seg04_short.wav"
+        }
+      ]
+    },
+    {
+      "item_id": "KN-04",
+      "speaker_label": "Speaker 00 (Host)",
+      "bucket": "short",
+      "slot_s": 1.1,
+      "english_sentence": "So, what does that mean? It's only",
+      "target_text": "ಹಾಗಾದರೆ ಇದರ ಅರ್ಥವೇನು?",
+      "en_ref_wav": "C:\\Users\\User\\dubsync_voice\\work\\refs_derived\\SPEAKER_00_HOST_clean.wav",
+      "clips": [
+        {
+          "label": "Clip A",
+          "wav_path": "C:\\Users\\User\\dubsync_voice\\work\\audio\\indicf5_voice_pres\\raw\\SPEAKER_00_HOST\\kn\\seg07_short.wav"
+        },
+        {
+          "label": "Clip B",
+          "wav_path": "C:\\Users\\User\\dubsync_voice\\work\\audio\\phase2c_indicf5\\stage4_full96\\limited\\SPEAKER_00_HOST\\kn\\seg07_short.wav"
+        }
+      ]
+    },
+    {
+      "item_id": "KN-05",
+      "speaker_label": "Speaker 00 (Host)",
+      "bucket": "medium",
+      "slot_s": 2.24,
+      "english_sentence": "performance pressure on you. That's beautiful. So,",
+      "target_text": "ನಿಮ್ಮ ಕಾರ್ಯಕ್ಷಮತೆಯ ಮೇಲೆ ಒತ್ತಡ. ಅದು ಸುಂದರವಾಗಿರುತ್ತದೆ.",
+      "en_ref_wav": "C:\\Users\\User\\dubsync_voice\\work\\refs_derived\\SPEAKER_00_HOST_clean.wav",
+      "clips": [
+        {
+          "label": "Clip A",
+          "wav_path": "C:\\Users\\User\\dubsync_voice\\work\\audio\\phase2c_indicf5\\stage4_full96\\limited\\SPEAKER_00_HOST\\kn\\seg08_medium.wav"
+        },
+        {
+          "label": "Clip B",
+          "wav_path": "C:\\Users\\User\\dubsync_voice\\work\\audio\\phase2b_ref_leak\\B_deva_phonetic\\SPEAKER_00_HOST\\kn\\seg08_medium_limited.wav"
+        },
+        {
+          "label": "Clip C",
+          "wav_path": "C:\\Users\\User\\dubsync_voice\\work\\audio\\indicf5_voice_pres\\raw\\SPEAKER_00_HOST\\kn\\seg08_medium.wav"
+        }
+      ]
+    },
+    {
+      "item_id": "KN-06",
+      "speaker_label": "Speaker 01 (Guest)",
+      "bucket": "medium",
+      "slot_s": 2.24,
+      "english_sentence": "performance pressure on you. That's beautiful. So,",
+      "target_text": "ನಿಮ್ಮ ಕಾರ್ಯಕ್ಷಮತೆಯ ಮೇಲೆ ಒತ್ತಡ. ಅದು ಸುಂದರವಾಗಿರುತ್ತದೆ.",
+      "en_ref_wav": "C:\\Users\\User\\dubsync_voice\\work\\refs_derived\\SPEAKER_01_GUEST_clean.wav",
+      "clips": [
+        {
+          "label": "Clip A",
+          "wav_path": "C:\\Users\\User\\dubsync_voice\\work\\audio\\indicf5_voice_pres\\raw\\SPEAKER_01_GUEST\\kn\\seg08_medium.wav"
+        },
+        {
+          "label": "Clip B",
+          "wav_path": "C:\\Users\\User\\dubsync_voice\\work\\audio\\phase2c_indicf5\\stage4_full96\\limited\\SPEAKER_01_GUEST\\kn\\seg08_medium.wav"
+        },
+        {
+          "label": "Clip C",
+          "wav_path": "C:\\Users\\User\\dubsync_voice\\work\\audio\\phase2b_ref_leak\\B_deva_phonetic\\SPEAKER_01_GUEST\\kn\\seg08_medium_limited.wav"
+        }
+      ]
+    },
+    {
+      "item_id": "KN-07",
+      "speaker_label": "Speaker 00 (Host)",
+      "bucket": "medium",
+      "slot_s": 3.57,
+      "english_sentence": "So, I went to college in 2013 to",
+      "target_text": "ಆದ್ದರಿಂದ, ನಾನು ಎರಡು ಸಾವಿರದ ಹದಿಮೂರು ರಲ್ಲಿ ಕಾಲೇಜಿಗೆ ಹೋದರು",
+      "en_ref_wav": "C:\\Users\\User\\dubsync_voice\\work\\refs_derived\\SPEAKER_00_HOST_clean.wav",
+      "clips": [
+        {
+          "label": "Clip A",
+          "wav_path": "C:\\Users\\User\\dubsync_voice\\work\\audio\\phase2c_indicf5\\stage4_full96\\limited\\SPEAKER_00_HOST\\kn\\seg09_medium.wav"
+        },
+        {
+          "label": "Clip B",
+          "wav_path": "C:\\Users\\User\\dubsync_voice\\work\\audio\\indicf5_voice_pres\\raw\\SPEAKER_00_HOST\\kn\\seg09_medium.wav"
+        }
+      ]
+    },
+    {
+      "item_id": "KN-08",
+      "speaker_label": "Speaker 01 (Guest)",
+      "bucket": "medium",
+      "slot_s": 2.5,
+      "english_sentence": "world was different, then I graduated almost 10 years ago.",
+      "target_text": "ಪ್ರಪಂಚವು ವಿಭಿನ್ನವಾಗಿತ್ತು, ನಂತರ ನಾನು ಸುಮಾರು ಹತ್ತು ವರ್ಷಗಳ ಹಿಂದೆ ಪದವಿ ಪಡೆದಿದ್ದೇನೆ.",
+      "en_ref_wav": "C:\\Users\\User\\dubsync_voice\\work\\refs_derived\\SPEAKER_01_GUEST_clean.wav",
+      "clips": [
+        {
+          "label": "Clip A",
+          "wav_path": "C:\\Users\\User\\dubsync_voice\\work\\audio\\phase2c_indicf5\\stage4_full96\\limited\\SPEAKER_01_GUEST\\kn\\seg14_medium.wav"
+        },
+        {
+          "label": "Clip B",
+          "wav_path": "C:\\Users\\User\\dubsync_voice\\work\\audio\\indicf5_voice_pres\\raw\\SPEAKER_01_GUEST\\kn\\seg14_medium.wav"
+        }
+      ]
+    },
+    {
+      "item_id": "KN-09",
+      "speaker_label": "Speaker 00 (Host)",
+      "bucket": "long",
+      "slot_s": 5.37,
+      "english_sentence": "I didn't want you to see that, but now that you said it, you studied at NYU, studied Paul Science.",
+      "target_text": "ನೀವು ಅದನ್ನು ನೋಡಬೇಕೆಂದು ನಾನು ಬಯಸಲಿಲ್ಲ, ಆದರೆ ಈಗ ನೀವು ಅದನ್ನು ಹೇಳಿದ್ದೀರಿ, ನೀವು ಎನ್ ವೈ ಯು ಯಲ್ಲಿ ಅಧ್ಯಯನ ಮಾಡಿದ್ದೀರಿ, ಪಾಲ್ ಸೈನ್ಸ್ ಅನ್ನು ಅಧ್ಯಯನ ಮಾಡಿದ್ದೀರಿ.",
+      "en_ref_wav": "C:\\Users\\User\\dubsync_voice\\work\\refs_derived\\SPEAKER_00_HOST_clean.wav",
+      "clips": [
+        {
+          "label": "Clip A",
+          "wav_path": "C:\\Users\\User\\dubsync_voice\\work\\audio\\phase2c_indicf5\\stage4_full96\\limited\\SPEAKER_00_HOST\\kn\\seg16_long.wav"
+        },
+        {
+          "label": "Clip B",
+          "wav_path": "C:\\Users\\User\\dubsync_voice\\work\\audio\\indicf5_voice_pres\\raw\\SPEAKER_00_HOST\\kn\\seg16_long.wav"
+        }
+      ]
+    },
+    {
+      "item_id": "KN-10",
+      "speaker_label": "Speaker 00 (Host)",
+      "bucket": "long",
+      "slot_s": 8.1,
+      "english_sentence": "You decided to come back to India. Why so? You could have chosen a life out there with better AQI and a very different world.",
+      "target_text": "ನೀವು ಭಾರತಕ್ಕೆ ಮರಳಲು ನಿರ್ಧರಿಸಿದ್ದೀರಿ. ಯಾಕೆ? ನೀವು ಉತ್ತಮ ಎ ಕ್ಯೂ ಐ ಮತ್ತು ವಿಭಿನ್ನ ಜಗತ್ತಿನೊಂದಿಗೆ ಅಲ್ಲಿನ ಜೀವನವನ್ನು ಆರಿಸಬಹುದಿತ್ತು.",
+      "en_ref_wav": "C:\\Users\\User\\dubsync_voice\\work\\refs_derived\\SPEAKER_00_HOST_clean.wav",
+      "clips": [
+        {
+          "label": "Clip A",
+          "wav_path": "C:\\Users\\User\\dubsync_voice\\work\\audio\\indicf5_voice_pres\\raw\\SPEAKER_00_HOST\\kn\\seg18_long.wav"
+        },
+        {
+          "label": "Clip B",
+          "wav_path": "C:\\Users\\User\\dubsync_voice\\work\\audio\\phase2c_indicf5\\stage4_full96\\limited\\SPEAKER_00_HOST\\kn\\seg18_long.wav"
+        }
+      ]
+    },
+    {
+      "item_id": "KN-11",
+      "speaker_label": "Speaker 00 (Host)",
+      "bucket": "long",
+      "slot_s": 5.02,
+      "english_sentence": "that's a resume introduction. Let's say I have a question in a class, and I want to ask it, but I'm feeling super shy and I'm not confident.",
+      "target_text": "ಒಂದು ತರಗತಿಯಲ್ಲಿ ನಾನು ಪ್ರಶ್ನೆಯನ್ನು ಕೇಳುತ್ತಿದ್ದೇನೆ, ಮತ್ತು ನಾನು ಅದನ್ನು ಕೇಳಲು ಬಯಸುತ್ತೇನೆ, ಆದರೆ ನಾನು ಸೂಪರ್ ನಾಚಿಕೆ ಮತ್ತು ನನಗೆ ಆತ್ಮವಿಶ್ವಾಸವಿಲ್ಲ.",
+      "en_ref_wav": "C:\\Users\\User\\dubsync_voice\\work\\refs_derived\\SPEAKER_00_HOST_clean.wav",
+      "clips": [
+        {
+          "label": "Clip A",
+          "wav_path": "C:\\Users\\User\\dubsync_voice\\work\\audio\\indicf5_voice_pres\\raw\\SPEAKER_00_HOST\\kn\\seg20_long.wav"
+        },
+        {
+          "label": "Clip B",
+          "wav_path": "C:\\Users\\User\\dubsync_voice\\work\\audio\\phase2c_indicf5\\stage4_full96\\limited\\SPEAKER_00_HOST\\kn\\seg20_long.wav"
+        }
+      ]
+    },
+    {
+      "item_id": "KN-12",
+      "speaker_label": "Speaker 01 (Guest)",
+      "bucket": "long",
+      "slot_s": 5.02,
+      "english_sentence": "that's a resume introduction. Let's say I have a question in a class, and I want to ask it, but I'm feeling super shy and I'm not confident.",
+      "target_text": "ಒಂದು ತರಗತಿಯಲ್ಲಿ ನಾನು ಪ್ರಶ್ನೆಯನ್ನು ಕೇಳುತ್ತಿದ್ದೇನೆ, ಮತ್ತು ನಾನು ಅದನ್ನು ಕೇಳಲು ಬಯಸುತ್ತೇನೆ, ಆದರೆ ನಾನು ಸೂಪರ್ ನಾಚಿಕೆ ಮತ್ತು ನನಗೆ ಆತ್ಮವಿಶ್ವಾಸವಿಲ್ಲ.",
+      "en_ref_wav": "C:\\Users\\User\\dubsync_voice\\work\\refs_derived\\SPEAKER_01_GUEST_clean.wav",
+      "clips": [
+        {
+          "label": "Clip A",
+          "wav_path": "C:\\Users\\User\\dubsync_voice\\work\\audio\\phase2c_indicf5\\stage4_full96\\limited\\SPEAKER_01_GUEST\\kn\\seg20_long.wav"
+        },
+        {
+          "label": "Clip B",
+          "wav_path": "C:\\Users\\User\\dubsync_voice\\work\\audio\\indicf5_voice_pres\\raw\\SPEAKER_01_GUEST\\kn\\seg20_long.wav"
+        }
+      ]
+    },
+    {
+      "item_id": "KN-13",
+      "speaker_label": "Speaker 00 (Host)",
+      "bucket": "long",
+      "slot_s": 5.22,
+      "english_sentence": "say I have a question in a class, and I wanted to ask her if I'm feeling super shy and uncomfortable. How do I do it? When you go",
+      "target_text": "ಒಂದು ತರಗತಿಯಲ್ಲಿ ನಾನು ಒಂದು ಪ್ರಶ್ನೆ ಹೊಂದಿದ್ದೇನೆ, ಮತ್ತು ನಾನು ಅವಳನ್ನು ಕೇಳಲು ಬಯಸುತ್ತೇನೆ ನಾನು ಸೂಪರ್ ನಾಚಿಕೆ ಮತ್ತು ಅನಾನುಕೂಲತೆಯನ್ನು ಅನುಭವಿಸುತ್ತಿದ್ದೇನೆ. ನಾನು ಅದನ್ನು ಹೇಗೆ ಮಾಡುತ್ತೇನೆ?",
+      "en_ref_wav": "C:\\Users\\User\\dubsync_voice\\work\\refs_derived\\SPEAKER_00_HOST_clean.wav",
+      "clips": [
+        {
+          "label": "Clip A",
+          "wav_path": "C:\\Users\\User\\dubsync_voice\\work\\audio\\phase2c_indicf5\\stage4_full96\\limited\\SPEAKER_00_HOST\\kn\\seg22_long.wav"
+        },
+        {
+          "label": "Clip B",
+          "wav_path": "C:\\Users\\User\\dubsync_voice\\work\\audio\\indicf5_voice_pres\\raw\\SPEAKER_00_HOST\\kn\\seg22_long.wav"
+        }
+      ]
+    },
+    {
+      "item_id": "KN-14",
+      "speaker_label": "Speaker 01 (Guest)",
+      "bucket": "long",
+      "slot_s": 5.22,
+      "english_sentence": "say I have a question in a class, and I wanted to ask her if I'm feeling super shy and uncomfortable. How do I do it? When you go",
+      "target_text": "ಒಂದು ತರಗತಿಯಲ್ಲಿ ನಾನು ಒಂದು ಪ್ರಶ್ನೆ ಹೊಂದಿದ್ದೇನೆ, ಮತ್ತು ನಾನು ಅವಳನ್ನು ಕೇಳಲು ಬಯಸುತ್ತೇನೆ ನಾನು ಸೂಪರ್ ನಾಚಿಕೆ ಮತ್ತು ಅನಾನುಕೂಲತೆಯನ್ನು ಅನುಭವಿಸುತ್ತಿದ್ದೇನೆ. ನಾನು ಅದನ್ನು ಹೇಗೆ ಮಾಡುತ್ತೇನೆ?",
+      "en_ref_wav": "C:\\Users\\User\\dubsync_voice\\work\\refs_derived\\SPEAKER_01_GUEST_clean.wav",
+      "clips": [
+        {
+          "label": "Clip A",
+          "wav_path": "C:\\Users\\User\\dubsync_voice\\work\\audio\\indicf5_voice_pres\\raw\\SPEAKER_01_GUEST\\kn\\seg22_long.wav"
+        },
+        {
+          "label": "Clip B",
+          "wav_path": "C:\\Users\\User\\dubsync_voice\\work\\audio\\phase2c_indicf5\\stage4_full96\\limited\\SPEAKER_01_GUEST\\kn\\seg22_long.wav"
+        }
+      ]
+    }
+  ]
+}

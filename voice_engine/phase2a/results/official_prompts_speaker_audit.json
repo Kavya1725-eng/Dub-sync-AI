@@ -1,0 +1,118 @@
+{
+  "prompts": [
+    "KAN_F_HAPPY_00001",
+    "MAR_F_HAPPY_00001",
+    "MAR_F_WIKI_00001",
+    "MAR_M_WIKI_00001",
+    "PAN_F_HAPPY_00001",
+    "PAN_F_HAPPY_00002",
+    "TAM_F_HAPPY_00001"
+  ],
+  "pairwise_cosine_distance": [
+    {
+      "a": "KAN_F_HAPPY_00001",
+      "b": "MAR_F_HAPPY_00001",
+      "cosine_dist": 0.2516
+    },
+    {
+      "a": "KAN_F_HAPPY_00001",
+      "b": "MAR_F_WIKI_00001",
+      "cosine_dist": 0.2435
+    },
+    {
+      "a": "KAN_F_HAPPY_00001",
+      "b": "MAR_M_WIKI_00001",
+      "cosine_dist": 0.3879
+    },
+    {
+      "a": "KAN_F_HAPPY_00001",
+      "b": "PAN_F_HAPPY_00001",
+      "cosine_dist": 0.2172
+    },
+    {
+      "a": "KAN_F_HAPPY_00001",
+      "b": "PAN_F_HAPPY_00002",
+      "cosine_dist": 0.2095
+    },
+    {
+      "a": "KAN_F_HAPPY_00001",
+      "b": "TAM_F_HAPPY_00001",
+      "cosine_dist": 0.2637
+    },
+    {
+      "a": "MAR_F_HAPPY_00001",
+      "b": "MAR_F_WIKI_00001",
+      "cosine_dist": 0.148
+    },
+    {
+      "a": "MAR_F_HAPPY_00001",
+      "b": "MAR_M_WIKI_00001",
+      "cosine_dist": 0.3893
+    },
+    {
+      "a": "MAR_F_HAPPY_00001",
+      "b": "PAN_F_HAPPY_00001",
+      "cosine_dist": 0.1988
+    },
+    {
+      "a": "MAR_F_HAPPY_00001",
+      "b": "PAN_F_HAPPY_00002",
+      "cosine_dist": 0.2328
+    },
+    {
+      "a": "MAR_F_HAPPY_00001",
+      "b": "TAM_F_HAPPY_00001",
+      "cosine_dist": 0.1777
+    },
+    {
+      "a": "MAR_F_WIKI_00001",
+      "b": "MAR_M_WIKI_00001",
+      "cosine_dist": 0.3508
+    },
+    {
+      "a": "MAR_F_WIKI_00001",
+      "b": "PAN_F_HAPPY_00001",
+      "cosine_dist": 0.1917
+    },
+    {
+      "a": "MAR_F_WIKI_00001",
+      "b": "PAN_F_HAPPY_00002",
+      "cosine_dist": 0.1923
+    },
+    {
+      "a": "MAR_F_WIKI_00001",
+      "b": "TAM_F_HAPPY_00001",
+      "cosine_dist": 0.2023
+    },
+    {
+      "a": "MAR_M_WIKI_00001",
+      "b": "PAN_F_HAPPY_00001",
+      "cosine_dist": 0.3759
+    },
+    {
+      "a": "MAR_M_WIKI_00001",
+      "b": "PAN_F_HAPPY_00002",
+      "cosine_dist": 0.3755
+    },
+    {
+      "a": "MAR_M_WIKI_00001",
+      "b": "TAM_F_HAPPY_00001",
+      "cosine_dist": 0.3504
+    },
+    {
+      "a": "PAN_F_HAPPY_00001",
+      "b": "PAN_F_HAPPY_00002",
+      "cosine_dist": 0.0627
+    },
+    {
+      "a": "PAN_F_HAPPY_00001",
+      "b": "TAM_F_HAPPY_00001",
+      "cosine_dist": 0.2114
+    },
+    {
+      "a": "PAN_F_HAPPY_00002",
+      "b": "TAM_F_HAPPY_00001",
+      "cosine_dist": 0.2094
+    }
+  ]
+}

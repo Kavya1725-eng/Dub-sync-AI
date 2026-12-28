@@ -1,0 +1,303 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard — DubSync AI{% endblock %}
+
+{% block content %}
+<div class="container py-4 py-md-5">
+  <!-- Personalized Welcome Header -->
+  <div class="glass-card p-4 p-md-5 mb-4">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-8">
+        <div class="ds-eyebrow mb-2">
+          <i class="bi bi-grid-1x2-fill" aria-hidden="true"></i>
+          <span>Personal Workspace</span>
+        </div>
+        <h1 class="h2 fw-bold mb-2">
+          Welcome, <span class="brand-accent-text">{{ current_user.username }}</span>
+        </h1>
+        <p class="text-muted-custom mb-4">
+          Start a new English-to-Hindi or Kannada video dubbing job, monitor active progress, and download your completed MP4 outputs.
+        </p>
+        <div class="d-flex flex-wrap gap-2">
+          <a href="{{ url_for('dubbing.upload_page') }}" class="btn btn-primary-custom touch-target-btn">
+            <i class="bi bi-plus-circle-fill" aria-hidden="true"></i>
+            <span>Start New Dubbing</span>
+          </a>
+          <a href="{{ url_for('dubbing.history_page') }}" class="btn btn-secondary-custom touch-target-btn">
+            <i class="bi bi-clock-history" aria-hidden="true"></i>
+            <span>Processing History</span>
+          </a>
+          <a href="{{ url_for('auth.account') }}" class="btn btn-secondary-custom touch-target-btn">
+            <i class="bi bi-person" aria-hidden="true"></i>
+            <span>Account</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="col-lg-4">
+        <div class="surface-inset p-3 p-md-4 h-100">
+          <div class="d-flex align-items-center gap-2 mb-3">
+            <img
+              src="{{ url_for('static', filename='images/logo.svg') }}"
+              alt="DubSync AI"
+              width="24"
+              height="24"
+            />
+            <span class="fw-bold small">Supported Languages &amp; Limits</span>
+          </div>
+          <div class="d-flex justify-content-between small py-1">
+            <span class="text-muted-custom">Input Language</span>
+            <span class="fw-semibold">English</span>
+          </div>
+          <div class="d-flex justify-content-between small py-1">
+            <span class="text-muted-custom">Output Languages</span>
+            <span class="brand-accent-text fw-semibold">Hindi &amp; Kannada</span>
+          </div>
+          <div class="d-flex justify-content-between small py-1">
+            <span class="text-muted-custom">Max Upload Size</span>
+            <span class="fw-semibold">{{ max_upload_label|default('8 GB') }}</span>
+          </div>
+          <div class="d-flex justify-content-between small py-1">
+            <span class="text-muted-custom">Max Duration</span>
+            <span class="fw-semibold">{{ max_duration_minutes|default(25) }} minutes</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Real Job Summary Metrics -->
+  <div class="row g-3 mb-4">
+    <div class="col-6 col-lg-3">
+      <div class="glass-card p-3 p-md-4 h-100">
+        <div class="d-flex align-items-center justify-content-between mb-2">
+          <span class="text-muted-custom x-small text-uppercase fw-bold">Total Videos</span>
+          <i class="bi bi-collection-play brand-accent-text fs-5" aria-hidden="true"></i>
+        </div>
+        <div class="h2 fw-extrabold mb-1">{{ total_jobs }}</div>
+        <span class="x-small text-muted-custom">Your submitted projects</span>
+      </div>
+    </div>
+
+    <div class="col-6 col-lg-3">
+      <div class="glass-card p-3 p-md-4 h-100">
+        <div class="d-flex align-items-center justify-content-between mb-2">
+          <span class="text-muted-custom x-small text-uppercase fw-bold">Processing</span>
+          <i class="bi bi-hourglass-split text-warning fs-5" aria-hidden="true"></i>
+        </div>
+        <div class="h2 fw-extrabold mb-1">{{ in_progress_jobs }}</div>
+        <span class="x-small text-muted-custom">Active in queue</span>
+      </div>
+    </div>
+
+    <div class="col-6 col-lg-3">
+      <div class="glass-card p-3 p-md-4 h-100">
+        <div class="d-flex align-items-center justify-content-between mb-2">
+          <span class="text-muted-custom x-small text-uppercase fw-bold">Completed</span>
+          <i class="bi bi-check-circle-fill text-success fs-5" aria-hidden="true"></i>
+        </div>
+        <div class="h2 fw-extrabold mb-1">{{ completed_jobs }}</div>
+        <span class="x-small text-muted-custom">Ready for preview</span>
+      </div>
+    </div>
+
+    <div class="col-6 col-lg-3">
+      <div class="glass-card p-3 p-md-4 h-100">
+        <div class="d-flex align-items-center justify-content-between mb-2">
+          <span class="text-muted-custom x-small text-uppercase fw-bold">Failed</span>
+          <i class="bi bi-exclamation-circle text-danger fs-5" aria-hidden="true"></i>
+        </div>
+        <div class="h2 fw-extrabold mb-1">{{ failed_jobs }}</div>
+        <span class="x-small text-muted-custom">Needs retry</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recent Processing Jobs -->
+  <div class="glass-card p-3 p-md-4">
+    <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+      <div>
+        <h2 class="h5 fw-bold mb-1">Recent Processing Jobs</h2>
+        <p class="text-muted-custom small mb-0">
+          Real-time statuses and completed video actions for your account (IST).
+        </p>
+      </div>
+      <div class="d-flex gap-2">
+        <a href="{{ url_for('dubbing.history_page') }}" class="btn btn-secondary-custom btn-sm">
+          All History
+        </a>
+        <a href="{{ url_for('dubbing.upload_page') }}" class="btn btn-primary-custom btn-sm">
+          <i class="bi bi-plus-lg" aria-hidden="true"></i>New Dubbing
+        </a>
+      </div>
+    </div>
+
+    {% if jobs %}
+      <!-- Desktop Table View (>= lg) -->
+      <div class="table-responsive d-none d-lg-block">
+        <table class="table table-hover mb-0 align-middle">
+          <thead>
+            <tr>
+              <th scope="col">Video</th>
+              <th scope="col">Language</th>
+              <th scope="col">Status</th>
+              <th scope="col">Submitted (IST)</th>
+              <th scope="col" class="text-end">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for job in jobs %}
+            {% set st = (job.status or '')|lower %}
+            {% set has_file = output_available_map.get(job.id, False) if output_available_map is defined else (job.output_video_path is not none) %}
+            <tr>
+              <td>
+                <div class="d-flex align-items-center gap-3">
+                  <div class="sample-thumbnail">
+                    <i class="bi bi-film brand-accent-text" aria-hidden="true"></i>
+                  </div>
+                  <div>
+                    <a
+                      href="{{ url_for('dubbing.result_page' if st == 'completed' else 'dubbing.processing_page', job_id=job.id) }}"
+                      class="fw-semibold d-block text-truncate"
+                      style="max-width: 240px; color: var(--text-primary);"
+                    >
+                      {{ job.original_filename }}
+                    </a>
+                    <span class="text-muted-custom x-small d-block">
+                      {{ (job.duration_seconds|round(1)) ~ 's' if job.duration_seconds else 'Pending duration' }}
+                    </span>
+                  </div>
+                </div>
+              </td>
+              <td>
+                <span class="badge ds-badge-primary">
+                  {{ 'Hindi (हिंदी)' if job.target_language == 'hi' else 'Kannada (ಕನ್ನಡ)' }}
+                </span>
+              </td>
+              <td>
+                {% if st == 'completed' %}
+                  <span class="badge-status-ready">
+                    <i class="bi bi-check-circle-fill" aria-hidden="true"></i>Completed
+                  </span>
+                {% elif st == 'failed' %}
+                  <span class="badge-status-failed">
+                    <i class="bi bi-exclamation-triangle-fill" aria-hidden="true"></i>Failed
+                  </span>
+                {% elif st in ('pending', 'queued', 'uploading', 'downloading_url', 'checking_length') %}
+                  <span class="badge-status-processing">
+                    <i class="bi bi-cloud-arrow-up" aria-hidden="true"></i>Queued
+                  </span>
+                {% else %}
+                  <span class="badge-status-processing">
+                    <i class="bi bi-hourglass-split" aria-hidden="true"></i>Processing
+                  </span>
+                {% endif %}
+              </td>
+              <td>
+                <span class="text-muted-custom small">{{ job.created_at | format_ist }}</span>
+              </td>
+              <td class="text-end">
+                <div class="d-inline-flex flex-wrap justify-content-end gap-1">
+                  {% if st == 'completed' %}
+                    <a
+                      href="{{ url_for('dubbing.result_page', job_id=job.id) }}"
+                      class="btn btn-secondary-custom btn-sm"
+                    >
+                      <i class="bi bi-play-circle" aria-hidden="true"></i>Preview
+                    </a>
+                    {% if has_file %}
+                      <a
+                        href="{{ url_for('dubbing.download_output', job_id=job.id) }}"
+                        class="btn btn-primary-custom btn-sm"
+                        title="Download Dubbed Video"
+                      >
+                        <i class="bi bi-download" aria-hidden="true"></i>
+                        <span>Download</span>
+                      </a>
+                    {% else %}
+                      <span class="badge-status-pending">Unavailable</span>
+                    {% endif %}
+                  {% else %}
+                    <a
+                      href="{{ url_for('dubbing.processing_page', job_id=job.id) }}"
+                      class="btn btn-secondary-custom btn-sm"
+                    >
+                      <i class="bi bi-eye" aria-hidden="true"></i>View Progress
+                    </a>
+                  {% endif %}
+                </div>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Tablet & Mobile Card View (< lg) -->
+      <div class="d-lg-none d-grid gap-3">
+        {% for job in jobs %}
+        {% set st = (job.status or '')|lower %}
+        {% set has_file = output_available_map.get(job.id, False) if output_available_map is defined else (job.output_video_path is not none) %}
+        <div class="surface-inset p-3 rounded-3">
+          <div class="d-flex align-items-start justify-content-between gap-2 mb-2">
+            <a
+              href="{{ url_for('dubbing.result_page' if st == 'completed' else 'dubbing.processing_page', job_id=job.id) }}"
+              class="fw-bold small text-break"
+              style="color: var(--text-primary);"
+            >
+              {{ job.original_filename }}
+            </a>
+            {% if st == 'completed' %}
+              <span class="badge-status-ready flex-shrink-0">Completed</span>
+            {% elif st == 'failed' %}
+              <span class="badge-status-failed flex-shrink-0">Failed</span>
+            {% else %}
+              <span class="badge-status-processing flex-shrink-0">Processing</span>
+            {% endif %}
+          </div>
+          <div class="d-flex flex-wrap align-items-center gap-2 mb-3 x-small text-muted-custom">
+            <span class="badge ds-badge-primary">
+              {{ 'Hindi (हिंदी)' if job.target_language == 'hi' else 'Kannada (ಕನ್ನಡ)' }}
+            </span>
+            <span>{{ (job.duration_seconds|round(1)) ~ 's' if job.duration_seconds else 'Pending duration' }}</span>
+            <span>&bull; {{ job.created_at | format_ist }}</span>
+          </div>
+          <div class="d-flex flex-wrap gap-2">
+            {% if st == 'completed' %}
+              <a href="{{ url_for('dubbing.result_page', job_id=job.id) }}" class="btn btn-secondary-custom btn-sm flex-grow-1">
+                <i class="bi bi-play-circle" aria-hidden="true"></i>Preview
+              </a>
+              {% if has_file %}
+                <a href="{{ url_for('dubbing.download_output', job_id=job.id) }}" class="btn btn-primary-custom btn-sm flex-grow-1">
+                  <i class="bi bi-download" aria-hidden="true"></i>Download
+                </a>
+              {% else %}
+                <span class="badge-status-pending">Unavailable</span>
+              {% endif %}
+            {% else %}
+              <a href="{{ url_for('dubbing.processing_page', job_id=job.id) }}" class="btn btn-secondary-custom btn-sm w-100">
+                <i class="bi bi-eye" aria-hidden="true"></i>View Progress
+              </a>
+            {% endif %}
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="text-center py-5">
+        <div class="feature-icon-wrapper mx-auto">
+          <i class="bi bi-film" aria-hidden="true"></i>
+        </div>
+        <h3 class="h5 fw-bold mb-2">No Videos Dubbed Yet</h3>
+        <p class="text-muted-custom small mb-4">
+          Upload an English video or paste a supported video link to create your first Hindi or Kannada dubbed output.
+        </p>
+        <a href="{{ url_for('dubbing.upload_page') }}" class="btn btn-primary-custom">
+          <i class="bi bi-play-circle-fill" aria-hidden="true"></i>
+          <span>Start New Dubbing</span>
+        </a>
+      </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

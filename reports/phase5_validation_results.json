@@ -1,0 +1,631 @@
+{
+  "phase": "5",
+  "completed_at": "2026-12-27T12:35:15",
+  "default_flag_dubsync_indicf5_enabled": false,
+  "g2p_checks": {
+    "unknown_rule_southern": "साउथर्न",
+    "samples": [
+      {
+        "english": "If you are a Southern Indian speaking English.",
+        "devanagari_phonetic": "इफ़ यू आर अ साउदर्न इंडियन स्पीकिंग इंग्लिश.",
+        "ascii_leak": false,
+        "word_count": 8,
+        "dict_hits": 8,
+        "dict_coverage_pct": 100.0,
+        "number_count": 0,
+        "acronym_count": 0,
+        "unknown_words": [],
+        "method": "hybrid_lexicon_plus_matra_g2p"
+      },
+      {
+        "english": "Dr. Priya Sharma and Marcus Jackson joined the AI podcast in 2026.",
+        "devanagari_phonetic": "डॉक्टर परिय शरम ऐंड मरकुस जकसोन जॉयनड द ए आई पॉडकास्ट इन ट्वेंटी ट्वेंटी सिक्स.",
+        "ascii_leak": false,
+        "word_count": 12,
+        "dict_hits": 7,
+        "dict_coverage_pct": 58.3,
+        "number_count": 1,
+        "acronym_count": 1,
+        "unknown_words": [
+          "priya",
+          "sharma",
+          "marcus",
+          "jackson",
+          "joined"
+        ],
+        "method": "hybrid_lexicon_plus_matra_g2p"
+      },
+      {
+        "english": "On the 1st and 2nd day, we tested GPU VRAM and API URLs with MP4 files.",
+        "devanagari_phonetic": "ऑन द फ़र्स्ट ऐंड सेकंड डे, वी टेसटेड जी पी यू वी रैम ऐंड ए पी आई यू आर एलज़ विद एम पी फ़ोर फ़िलेस.",
+        "ascii_leak": false,
+        "word_count": 16,
+        "dict_hits": 14,
+        "dict_coverage_pct": 87.5,
+        "number_count": 2,
+        "acronym_count": 5,
+        "unknown_words": [
+          "tested",
+          "files"
+        ],
+        "method": "hybrid_lexicon_plus_matra_g2p"
+      },
+      {
+        "english": "About 24 minutes in Bengaluru, Hyderabad, and Chennai for BBC and CNN.",
+        "devanagari_phonetic": "अबाउट ट्वेंटी फ़ोर मिनट्स इन बेंगलुरु, हैदराबाद, ऐंड चेन्नई फ़ॉर बी बी सी ऐंड सी एन एन.",
+        "ascii_leak": false,
+        "word_count": 12,
+        "dict_hits": 12,
+        "dict_coverage_pct": 100.0,
+        "number_count": 1,
+        "acronym_count": 2,
+        "unknown_words": [],
+        "method": "hybrid_lexicon_plus_matra_g2p"
+      },
+      {
+        "english": "Supernatural storytelling with awesome technology and coffee.",
+        "devanagari_phonetic": "सुपेरनटुरल सटोरिटेलइंग विद ऑसोम टेकनोलोगी ऐंड कोफ़ी.",
+        "ascii_leak": false,
+        "word_count": 7,
+        "dict_hits": 2,
+        "dict_coverage_pct": 28.6,
+        "number_count": 0,
+        "acronym_count": 0,
+        "unknown_words": [
+          "supernatural",
+          "storytelling",
+          "awesome",
+          "technology",
+          "coffee"
+        ],
+        "method": "hybrid_lexicon_plus_matra_g2p"
+      }
+    ],
+    "all_ascii_clean": true
+  },
+  "runs": {
+    "hi": {
+      "status": "PASS",
+      "job_id": "261de85d-7978-4f4a-b970-99d61ae61edd",
+      "job_status": "COMPLETED",
+      "error_message": null,
+      "exception": null,
+      "elapsed_s": 33.87,
+      "full_pipeline_rtf": 3.33,
+      "saved_output_mp4": "C:\\Users\\User\\dubsync_voice\\work\\phase5_final\\phase5_indicf5_hi_10s.mp4",
+      "output_audit": {
+        "exists": true,
+        "size_bytes": 389218,
+        "decodable": true,
+        "decode_error": "",
+        "has_video": true,
+        "has_audio": true,
+        "video": {
+          "codec_name": "h264",
+          "width": 202,
+          "height": 360,
+          "fps": 15.0,
+          "r_frame_rate": "15.0/1",
+          "duration": 10.07
+        },
+        "audio": {
+          "codec_name": "aac",
+          "sample_rate": 48000,
+          "channels": 1,
+          "duration": 10.07
+        },
+        "video_duration_s": 10.07,
+        "audio_duration_s": 10.07,
+        "av_duration_drift_s": 0.0,
+        "decoded_audio_stats": {
+          "sample_rate": 16000,
+          "duration_s": 10.048,
+          "peak_linear": 0.8409,
+          "rms_linear": 0.1697,
+          "clipped_samples": 0,
+          "clipped": false
+        }
+      },
+      "asr_segment_count_raw": 7,
+      "translation_unit_count": 3,
+      "translated_segments": [
+        {
+          "segment_id": 1,
+          "speaker_id": "SPEAKER_00",
+          "start": 0.0,
+          "end": 4.72,
+          "original_text": "And not just that, all right? If you're a South Indian, this is not how you talk. This is how you're supposed to talk.",
+          "translated_text": "और सिर्फ इतना ही नहीं, अगर आप दक्षिण भारतीय हैं, तो आप इस तरह से बात नहीं करते हैं. यह है कि आप कैसे बात करनी चाहिए."
+        },
+        {
+          "segment_id": 2,
+          "speaker_id": "SPEAKER_03",
+          "start": 4.84,
+          "end": 8.0,
+          "original_text": "If you have a nice accent or something, that means you're faking it.",
+          "translated_text": "यदि आपके पास एक अच्छा उच्चारण या कुछ ऐसा है, तो इसका मतलब है कि आप इसे नकली कर रहे हैं।"
+        },
+        {
+          "segment_id": 3,
+          "speaker_id": "SPEAKER_00",
+          "start": 8.14,
+          "end": 9.88,
+          "original_text": "If you cannot have a nice accent. Correct.",
+          "translated_text": "यदि आप एक अच्छा उच्चारण नहीं कर सकते हैं. सही."
+        }
+      ],
+      "translation": "और सिर्फ इतना ही नहीं, अगर आप दक्षिण भारतीय हैं, तो आप इस तरह से बात नहीं करते हैं. यह है कि आप कैसे बात करनी चाहिए. यदि आपके पास एक अच्छा उच्चारण या कुछ ऐसा है, तो इसका मतलब है कि आप इसे नकली कर रहे हैं। यदि आप एक अच्छा उच्चारण नहीं कर सकते हैं. सही.",
+      "tts_provider": "indicf5",
+      "indicf5_enabled": true,
+      "indicf5_segments_count": 3,
+      "tts_fallback_segments_count": 0,
+      "tts_segment_count": 3,
+      "indicf5_speaker_refs": {
+        "SPEAKER_00": {
+          "verified": true,
+          "duration_s": 2.72,
+          "sample_rate": 16000,
+          "peak": 0.9937,
+          "reference_text_english": "And not just that, all right? If you're a Southern, if you cannot have a...",
+          "reference_text_phonetic": "ऐंड नॉट जस्ट दैट, ऑल राइट? इफ़ यूआर अ साउदर्न, इफ़ यू कैनॉट हैव अ...",
+          "transcript_source": "targeted_faster_whisper_base_beam5",
+          "word_count": 15,
+          "dict_hits": 15,
+          "dict_coverage_pct": 100.0,
+          "number_count": 0,
+          "acronym_count": 0,
+          "unknown_words": [],
+          "method": "hybrid_lexicon_plus_matra_g2p"
+        },
+        "SPEAKER_01": {
+          "verified": true,
+          "duration_s": 1.52,
+          "sample_rate": 16000,
+          "peak": 0.9862,
+          "reference_text_english": "this is not how you are supposed to talk",
+          "reference_text_phonetic": "दिस इज़ नॉट हाउ यू आर सपोज़्ड टू टॉक",
+          "transcript_source": "targeted_faster_whisper_base_beam5",
+          "word_count": 9,
+          "dict_hits": 9,
+          "dict_coverage_pct": 100.0,
+          "number_count": 0,
+          "acronym_count": 0,
+          "unknown_words": [],
+          "method": "hybrid_lexicon_plus_matra_g2p"
+        },
+        "SPEAKER_02": {
+          "verified": true,
+          "duration_s": 1.7,
+          "sample_rate": 16000,
+          "peak": 1.0,
+          "reference_text_english": "This is how you're nice accent.",
+          "reference_text_phonetic": "दिस इज़ हाउ यूआर नाइस ऐक्सेंट.",
+          "transcript_source": "targeted_faster_whisper_base_beam5",
+          "word_count": 6,
+          "dict_hits": 6,
+          "dict_coverage_pct": 100.0,
+          "number_count": 0,
+          "acronym_count": 0,
+          "unknown_words": [],
+          "method": "hybrid_lexicon_plus_matra_g2p"
+        },
+        "SPEAKER_03": {
+          "verified": true,
+          "duration_s": 3.16,
+          "sample_rate": 16000,
+          "peak": 1.0,
+          "reference_text_english": "If you have a nice accent or something that means you are faking it.",
+          "reference_text_phonetic": "इफ़ यू हैव अ नाइस ऐक्सेंट ऑर समथिंग दैट मीन्स यू आर फ़ेकिंग इट.",
+          "transcript_source": "targeted_faster_whisper_base_beam5",
+          "word_count": 14,
+          "dict_hits": 14,
+          "dict_coverage_pct": 100.0,
+          "number_count": 0,
+          "acronym_count": 0,
+          "unknown_words": [],
+          "method": "hybrid_lexicon_plus_matra_g2p"
+        }
+      },
+      "tts_segment_telemetry": [
+        {
+          "segment_id": 1,
+          "provider": "indicf5",
+          "real_provider": "indicf5",
+          "is_fallback": false,
+          "fallback_reason": null,
+          "speaker_id": "261de85d_SPEAKER_00",
+          "config_selected": "C4_refcache_bf16_nfe16",
+          "duration": 4.779,
+          "isolated_tts_rtf": 0.5658,
+          "overflow_detected": false,
+          "overflow_s": 0.0
+        },
+        {
+          "segment_id": 2,
+          "provider": "indicf5",
+          "real_provider": "indicf5",
+          "is_fallback": false,
+          "fallback_reason": null,
+          "speaker_id": "261de85d_SPEAKER_03",
+          "config_selected": "C4_refcache_bf16_nfe16",
+          "duration": 4.277,
+          "isolated_tts_rtf": 0.3955,
+          "overflow_detected": false,
+          "overflow_s": 0.0021
+        },
+        {
+          "segment_id": 3,
+          "provider": "indicf5",
+          "real_provider": "indicf5",
+          "is_fallback": false,
+          "fallback_reason": null,
+          "speaker_id": "261de85d_SPEAKER_00",
+          "config_selected": "C4_refcache_bf16_nfe16",
+          "duration": 1.952,
+          "isolated_tts_rtf": 0.5755,
+          "overflow_detected": false,
+          "overflow_s": 0.0086
+        }
+      ],
+      "timing_metrics": {
+        "target_duration": 9.62,
+        "generated_duration": 10.17,
+        "timing_error": 0.55,
+        "timing_error_ms": 550.0,
+        "segment_count": 3,
+        "overlap_count": 1,
+        "clipped_segment_count": 0,
+        "unexpected_silence_count": 0,
+        "sample_rate": 16000,
+        "channels": 1,
+        "final_audio_verified": true,
+        "total_segments": 3,
+        "total_target_duration": 9.62,
+        "total_generated_duration": 11.008,
+        "total_adjusted_duration": 10.069,
+        "total_original_speech_duration": 9.62,
+        "total_silence_duration": 0.101,
+        "mean_absolute_timing_error": 0.2,
+        "mean_absolute_timing_error_ms": 199.7,
+        "rmse": 0.274,
+        "maximum_timing_error": 0.465,
+        "total_timing_drift": 0.599,
+        "drift_percentage": 4.67,
+        "number_of_overlaps_detected": 1,
+        "max_overlap_duration": 0.0,
+        "number_of_clipping_corrections": 0,
+        "speed_adjustment_count": 2,
+        "pause_absorbed_count": 3,
+        "synchronization_accuracy_score": 93.77,
+        "final_audio_duration": 10.17,
+        "target_language": "hi",
+        "storage_uri": "private://audio/261de85d-7978-4f4a-b970-99d61ae61edd/final_aligned_audio_hi.wav",
+        "audio_verification_status": "verified",
+        "timing_disclaimer": "DubSync AI utilizes cadence-preserving pause absorption and bounded tempo scaling. Acoustic dubbing operates within realistic bounds; perfect frame-accurate phonetic synchronization is subject to natural linguistic syllable duration variations."
+      },
+      "sync_type": "lip_synchronized",
+      "final_audio_verified": true,
+      "stage_durations": {
+        "validation": 0.521,
+        "audio_extraction": 0.072,
+        "transcribing": 2.103,
+        "speaker_diarization": 1.229,
+        "speaker_classification": 0.887,
+        "visual_tracking": 0.368,
+        "translating": 18.109,
+        "generating_speech": 7.478,
+        "aligning_audio": 0.357,
+        "audio_verification": 0.07,
+        "lip_sync": 1.321,
+        "finalizing": 0.223
+      },
+      "gpu_pre": {
+        "temp_c": 51,
+        "vram_used_mb": 1536,
+        "vram_total_mb": 6144,
+        "gpu_util_pct": 0
+      },
+      "gpu_post": {
+        "temp_c": 56,
+        "vram_used_mb": 1842,
+        "vram_total_mb": 6144,
+        "gpu_util_pct": 0
+      }
+    },
+    "kn": {
+      "status": "PASS",
+      "job_id": "2a3f0a72-ffc8-4e42-91ac-bd42bb2731f1",
+      "job_status": "COMPLETED",
+      "error_message": null,
+      "exception": null,
+      "elapsed_s": 16.41,
+      "full_pipeline_rtf": 1.614,
+      "saved_output_mp4": "C:\\Users\\User\\dubsync_voice\\work\\phase5_final\\phase5_indicf5_kn_10s.mp4",
+      "output_audit": {
+        "exists": true,
+        "size_bytes": 389477,
+        "decodable": true,
+        "decode_error": "",
+        "has_video": true,
+        "has_audio": true,
+        "video": {
+          "codec_name": "h264",
+          "width": 202,
+          "height": 360,
+          "fps": 15.0,
+          "r_frame_rate": "15.0/1",
+          "duration": 10.07
+        },
+        "audio": {
+          "codec_name": "aac",
+          "sample_rate": 48000,
+          "channels": 1,
+          "duration": 10.07
+        },
+        "video_duration_s": 10.07,
+        "audio_duration_s": 10.07,
+        "av_duration_drift_s": 0.0,
+        "decoded_audio_stats": {
+          "sample_rate": 16000,
+          "duration_s": 10.048,
+          "peak_linear": 0.8481,
+          "rms_linear": 0.1795,
+          "clipped_samples": 0,
+          "clipped": false
+        }
+      },
+      "asr_segment_count_raw": 7,
+      "translation_unit_count": 3,
+      "translated_segments": [
+        {
+          "segment_id": 1,
+          "speaker_id": "SPEAKER_00",
+          "start": 0.0,
+          "end": 4.72,
+          "original_text": "And not just that, all right? If you're a South Indian, this is not how you talk. This is how you're supposed to talk.",
+          "translated_text": "ಮತ್ತು ಅದಷ್ಟೇ ಅಲ್ಲ, ನೀವು ದಕ್ಷಿಣ ಭಾರತೀಯರಾಗಿದ್ದರೆ, ನೀವು ಹೀಗೆ ಮಾತನಾಡಬಾರದು. ನೀವು ಹೀಗೆ ಮಾತನಾಡಬೇಕು."
+        },
+        {
+          "segment_id": 2,
+          "speaker_id": "SPEAKER_03",
+          "start": 4.84,
+          "end": 8.0,
+          "original_text": "If you have a nice accent or something, that means you're faking it.",
+          "translated_text": "ನೀವು ಒಂದು ಸುಂದರ ಉಚ್ಚಾರಣೆ ಅಥವಾ ಏನಾದರೂ ಹೊಂದಿದ್ದರೆ, ನೀವು ಅದನ್ನು ನಟಿಸುತ್ತಿದ್ದೀರಿ ಎಂದು ಅರ್ಥ."
+        },
+        {
+          "segment_id": 3,
+          "speaker_id": "SPEAKER_00",
+          "start": 8.14,
+          "end": 9.88,
+          "original_text": "If you cannot have a nice accent. Correct.",
+          "translated_text": "ನೀವು ಉತ್ತಮ ಉಚ್ಚಾರಣೆಯನ್ನು ಹೊಂದಲು ಸಾಧ್ಯವಾಗದಿದ್ದರೆ. ಸರಿ."
+        }
+      ],
+      "translation": "ಮತ್ತು ಅದಷ್ಟೇ ಅಲ್ಲ, ನೀವು ದಕ್ಷಿಣ ಭಾರತೀಯರಾಗಿದ್ದರೆ, ನೀವು ಹೀಗೆ ಮಾತನಾಡಬಾರದು. ನೀವು ಹೀಗೆ ಮಾತನಾಡಬೇಕು. ನೀವು ಒಂದು ಸುಂದರ ಉಚ್ಚಾರಣೆ ಅಥವಾ ಏನಾದರೂ ಹೊಂದಿದ್ದರೆ, ನೀವು ಅದನ್ನು ನಟಿಸುತ್ತಿದ್ದೀರಿ ಎಂದು ಅರ್ಥ. ನೀವು ಉತ್ತಮ ಉಚ್ಚಾರಣೆಯನ್ನು ಹೊಂದಲು ಸಾಧ್ಯವಾಗದಿದ್ದರೆ. ಸರಿ.",
+      "tts_provider": "indicf5",
+      "indicf5_enabled": true,
+      "indicf5_segments_count": 3,
+      "tts_fallback_segments_count": 0,
+      "tts_segment_count": 3,
+      "indicf5_speaker_refs": {
+        "SPEAKER_00": {
+          "verified": true,
+          "duration_s": 2.72,
+          "sample_rate": 16000,
+          "peak": 0.9937,
+          "reference_text_english": "And not just that, all right? If you're a Southern, if you cannot have a...",
+          "reference_text_phonetic": "ऐंड नॉट जस्ट दैट, ऑल राइट? इफ़ यूआर अ साउदर्न, इफ़ यू कैनॉट हैव अ...",
+          "transcript_source": "targeted_faster_whisper_base_beam5",
+          "word_count": 15,
+          "dict_hits": 15,
+          "dict_coverage_pct": 100.0,
+          "number_count": 0,
+          "acronym_count": 0,
+          "unknown_words": [],
+          "method": "hybrid_lexicon_plus_matra_g2p"
+        },
+        "SPEAKER_01": {
+          "verified": true,
+          "duration_s": 1.52,
+          "sample_rate": 16000,
+          "peak": 0.9862,
+          "reference_text_english": "this is not how you are supposed to talk",
+          "reference_text_phonetic": "दिस इज़ नॉट हाउ यू आर सपोज़्ड टू टॉक",
+          "transcript_source": "targeted_faster_whisper_base_beam5",
+          "word_count": 9,
+          "dict_hits": 9,
+          "dict_coverage_pct": 100.0,
+          "number_count": 0,
+          "acronym_count": 0,
+          "unknown_words": [],
+          "method": "hybrid_lexicon_plus_matra_g2p"
+        },
+        "SPEAKER_02": {
+          "verified": true,
+          "duration_s": 1.7,
+          "sample_rate": 16000,
+          "peak": 1.0,
+          "reference_text_english": "This is how you're nice accent.",
+          "reference_text_phonetic": "दिस इज़ हाउ यूआर नाइस ऐक्सेंट.",
+          "transcript_source": "targeted_faster_whisper_base_beam5",
+          "word_count": 6,
+          "dict_hits": 6,
+          "dict_coverage_pct": 100.0,
+          "number_count": 0,
+          "acronym_count": 0,
+          "unknown_words": [],
+          "method": "hybrid_lexicon_plus_matra_g2p"
+        },
+        "SPEAKER_03": {
+          "verified": true,
+          "duration_s": 3.16,
+          "sample_rate": 16000,
+          "peak": 1.0,
+          "reference_text_english": "If you have a nice accent or something that means you are faking it.",
+          "reference_text_phonetic": "इफ़ यू हैव अ नाइस ऐक्सेंट ऑर समथिंग दैट मीन्स यू आर फ़ेकिंग इट.",
+          "transcript_source": "targeted_faster_whisper_base_beam5",
+          "word_count": 14,
+          "dict_hits": 14,
+          "dict_coverage_pct": 100.0,
+          "number_count": 0,
+          "acronym_count": 0,
+          "unknown_words": [],
+          "method": "hybrid_lexicon_plus_matra_g2p"
+        }
+      },
+      "tts_segment_telemetry": [
+        {
+          "segment_id": 1,
+          "provider": "indicf5",
+          "real_provider": "indicf5",
+          "is_fallback": false,
+          "fallback_reason": null,
+          "speaker_id": "2a3f0a72_SPEAKER_00",
+          "config_selected": "C4_refcache_bf16_nfe16",
+          "duration": 4.021,
+          "isolated_tts_rtf": 0.3716,
+          "overflow_detected": false,
+          "overflow_s": 0.0
+        },
+        {
+          "segment_id": 2,
+          "provider": "indicf5",
+          "real_provider": "indicf5",
+          "is_fallback": false,
+          "fallback_reason": null,
+          "speaker_id": "2a3f0a72_SPEAKER_03",
+          "config_selected": "C4_refcache_bf16_nfe16",
+          "duration": 4.587,
+          "isolated_tts_rtf": 0.3712,
+          "overflow_detected": false,
+          "overflow_s": 0.0242
+        },
+        {
+          "segment_id": 3,
+          "provider": "indicf5",
+          "real_provider": "indicf5",
+          "is_fallback": false,
+          "fallback_reason": null,
+          "speaker_id": "2a3f0a72_SPEAKER_00",
+          "config_selected": "C4_refcache_bf16_nfe16",
+          "duration": 2.357,
+          "isolated_tts_rtf": 0.512,
+          "overflow_detected": false,
+          "overflow_s": 0.0
+        }
+      ],
+      "timing_metrics": {
+        "target_duration": 9.62,
+        "generated_duration": 10.17,
+        "timing_error": 0.55,
+        "timing_error_ms": 550.0,
+        "segment_count": 3,
+        "overlap_count": 1,
+        "clipped_segment_count": 0,
+        "unexpected_silence_count": 0,
+        "sample_rate": 16000,
+        "channels": 1,
+        "final_audio_verified": true,
+        "total_segments": 3,
+        "total_target_duration": 9.62,
+        "total_generated_duration": 10.965,
+        "total_adjusted_duration": 10.039,
+        "total_original_speech_duration": 9.62,
+        "total_silence_duration": 0.131,
+        "mean_absolute_timing_error": 0.606,
+        "mean_absolute_timing_error_ms": 605.7,
+        "rmse": 0.648,
+        "maximum_timing_error": 0.828,
+        "total_timing_drift": 1.817,
+        "drift_percentage": 4.36,
+        "number_of_overlaps_detected": 1,
+        "max_overlap_duration": 0.0,
+        "number_of_clipping_corrections": 0,
+        "speed_adjustment_count": 2,
+        "pause_absorbed_count": 2,
+        "synchronization_accuracy_score": 81.11,
+        "final_audio_duration": 10.17,
+        "target_language": "kn",
+        "storage_uri": "private://audio/2a3f0a72-ffc8-4e42-91ac-bd42bb2731f1/final_aligned_audio_kn.wav",
+        "audio_verification_status": "verified",
+        "timing_disclaimer": "DubSync AI utilizes cadence-preserving pause absorption and bounded tempo scaling. Acoustic dubbing operates within realistic bounds; perfect frame-accurate phonetic synchronization is subject to natural linguistic syllable duration variations."
+      },
+      "sync_type": "lip_synchronized",
+      "final_audio_verified": true,
+      "stage_durations": {
+        "validation": 0.439,
+        "audio_extraction": 0.072,
+        "transcribing": 0.684,
+        "speaker_diarization": 0.115,
+        "speaker_classification": 0.789,
+        "visual_tracking": 0.235,
+        "translating": 6.496,
+        "generating_speech": 5.404,
+        "aligning_audio": 0.173,
+        "audio_verification": 0.071,
+        "lip_sync": 0.834,
+        "finalizing": 0.206
+      },
+      "gpu_pre": {
+        "temp_c": 52,
+        "vram_used_mb": 1842,
+        "vram_total_mb": 6144,
+        "gpu_util_pct": 0
+      },
+      "gpu_post": {
+        "temp_c": 61,
+        "vram_used_mb": 1842,
+        "vram_total_mb": 6144,
+        "gpu_util_pct": 0
+      }
+    }
+  },
+  "worker_startup": {
+    "state": "READY",
+    "checkpoint_revision": "fb652a96e508091045890dae5bb99fe511facbcf",
+    "temp_c": 50
+  },
+  "flask_startup_check": {
+    "login_status": 200,
+    "voice_health_status": 200,
+    "voice_health_json": {
+      "active_default_provider": "indicf5",
+      "approved_profiles": [
+        "balanced",
+        "high",
+        "max_quality"
+      ],
+      "indicf5_enabled": true,
+      "quality_profile": "balanced",
+      "success": true,
+      "supported_target_languages": [
+        "hi",
+        "kn"
+      ],
+      "worker": {
+        "cached_speakers_count": 0,
+        "counters": {
+          "cancelled": 0,
+          "failed": 0,
+          "rejected": 0,
+          "submitted": 0,
+          "succeeded": 0,
+          "thermal_aborted": 0
+        },
+        "gpu_temp_c": 51,
+        "model_loaded": true,
+        "queue_depth": 0,
+        "state": "READY",
+        "thermal_halted": false,
+        "torch_alloc_mb": 1346.0,
+        "torch_reserved_mb": 1372.0
+      },
+      "worker_status": "READY"
+    },
+    "unauth_dashboard_status": 302
+  },
+  "worker_shutdown_exit_code": 0,
+  "elapsed_total_s": 79.74,
+  "all_passed": true
+}

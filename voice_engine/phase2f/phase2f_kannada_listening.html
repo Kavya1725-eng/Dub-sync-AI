@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DubSync AI — Phase 2F Final Kannada Listening Check (C0 vs C4)</title>
+<style>
+  :root {
+    --bg: #0b1220;
+    --card: #141e33;
+    --panel: #0f172a;
+    --border: #2a3a57;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --c0: #a78bfa;
+    --c4: #34d399;
+    --warn-bg: #3b2306;
+    --warn-bd: #b45309;
+    --warn-tx: #fde68a;
+  }
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 24px 16px 56px; line-height: 1.5; }
+  .wrap { max-width: 1180px; margin: 0 auto; }
+  h1 { margin: 0 0 6px; font-size: 1.55rem; color: #f8fafc; letter-spacing: -0.01em; }
+  .sub { color: var(--muted); font-size: 0.92rem; margin-bottom: 16px; }
+  .warn { background: var(--warn-bg); border: 1px solid var(--warn-bd); color: var(--warn-tx); padding: 10px 14px; border-radius: 10px; font-size: 0.85rem; margin-bottom: 16px; }
+  .toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; justify-content: space-between; background: var(--card); border: 1px solid var(--border); padding: 12px 16px; border-radius: 12px; margin-bottom: 18px; position: sticky; top: 8px; z-index: 20; box-shadow: 0 8px 24px rgba(0,0,0,0.35); }
+  .toolbar-grp { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  input[type="text"] { background: var(--panel); color: #f8fafc; border: 1px solid #475569; border-radius: 6px; padding: 6px 10px; font-size: 0.85rem; }
+  button { background: #2563eb; color: #fff; border: none; border-radius: 7px; padding: 7px 12px; cursor: pointer; font-weight: 600; font-size: 0.82rem; transition: opacity 0.15s; }
+  button:hover { opacity: 0.9; }
+  button.sec { background: #25334d; border: 1px solid #3c4f73; color: #e2e8f0; }
+  button.active { background: #0284c7; border-color: #38bdf8; }
+  button.danger { background: #7f1d1d; border: 1px solid #b91c1c; }
+  .pill { display: inline-flex; align-items: center; gap: 5px; background: var(--panel); border: 1px solid #3c4f73; color: var(--accent); padding: 2px 9px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; }
+  .pill.c0 { color: var(--c0); border-color: rgba(167,139,250,0.45); }
+  .pill.c4 { color: var(--c4); border-color: rgba(52,211,153,0.45); }
+  .pill.rev { color: #fbbf24; border-color: rgba(251,191,36,0.45); }
+  .pill.ok { color: #4ade80; border-color: rgba(74,222,128,0.45); }
+  .pill.blocked { color: #fca5a5; border-color: rgba(252,165,165,0.45); }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; margin-bottom: 20px; }
+  .card-hdr { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+  .card-title { font-size: 1.08rem; font-weight: 700; color: #f8fafc; }
+  .txt-box { background: var(--panel); border: 1px solid #263550; border-left: 3px solid var(--accent); border-radius: 9px; padding: 11px 14px; margin-bottom: 12px; }
+  .kn-txt { font-size: 1.08rem; color: #f8fafc; margin-bottom: 4px; }
+  .en-txt { font-size: 0.85rem; color: var(--muted); }
+  .ref-row { background: #101b30; border: 1px dashed #3d5278; border-radius: 9px; padding: 10px 12px; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+  .ref-meta { max-width: 610px; font-size: 0.81rem; color: var(--muted); }
+  .ref-meta strong { color: var(--accent); }
+  .ab-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 12px; margin-bottom: 12px; }
+  .clip-box { background: var(--panel); border: 1px solid #2a3a57; border-radius: 10px; padding: 12px; }
+  .clip-box.c0-box { border-top: 3px solid var(--c0); }
+  .clip-box.c4-box { border-top: 3px solid var(--c4); }
+  .clip-box.blind-box { border-top: 3px solid #fbbf24; }
+  .clip-hdr { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+  .clip-name { font-weight: 700; font-size: 0.92rem; }
+  audio { width: 100%; height: 36px; margin-bottom: 8px; }
+  .metrics { font-size: 0.75rem; color: var(--muted); background: #0b1220; border: 1px solid #1e293b; border-radius: 6px; padding: 6px 8px; margin-bottom: 8px; line-height: 1.45; }
+  .metrics b { color: #cbd5e1; }
+  .rate-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 7px; }
+  label { display: flex; flex-direction: column; font-size: 0.74rem; color: var(--muted); gap: 3px; }
+  select, textarea { background: #141e33; color: #f8fafc; border: 1px solid #3c4f73; border-radius: 6px; padding: 5px 6px; font-size: 0.81rem; }
+  select:focus, textarea:focus, input:focus { outline: 1px solid var(--accent); border-color: var(--accent); }
+  .pref-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; background: #0f172a; border: 1px solid #263550; border-radius: 8px; padding: 9px 12px; margin-top: 6px; }
+  .pref-row textarea { flex: 1; min-width: 240px; }
+  .path-link { font-size: 0.72rem; color: #64748b; word-break: break-all; margin-top: 5px; }
+  .summary { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; margin-bottom: 18px; font-size: 0.86rem; }
+  .summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-top: 8px; }
+  .stat { background: var(--panel); border: 1px solid #263550; border-radius: 8px; padding: 8px 10px; }
+  .stat .k { font-size: 0.72rem; color: var(--muted); }
+  .stat .v { font-size: 1.05rem; font-weight: 700; color: #f8fafc; }
+  code { background: rgba(15,23,42,0.8); padding: 1px 5px; border-radius: 4px; font-size: 0.82em; color: #cbd5e1; }
+  .note-flag { font-size: 0.76rem; color: #fde68a; background: rgba(180,83,9,0.18); border: 1px solid rgba(180,83,9,0.4); border-radius: 6px; padding: 4px 8px; margin-bottom: 8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>DubSync AI — Phase 2F Final Kannada Listening Check</h1>
+  <div class="sub">
+    Side-by-side human listening comparison of <b><code>C0_baseline_fp32_nfe32</code></b> (FP32, 32 ODE steps, unmodified <code>infer_process</code>)
+    vs <b><code>C4_refcache_bf16_nfe16</code></b> (BF16 autocast, cached ref mel, 16 ODE steps, FP32 Vocos).
+    All 6/6 pairs verified identical for source speaker, derived English reference WAV, target Kannada text, slot duration, and short-utterance floor.
+    <b>Kannada ASR CER:</b> <span class="pill blocked">BLOCKED (not available locally)</span> — zero scores are pre-filled.
+  </div>
+
+  <div class="warn">
+    <b>Playback note:</b> Opening via <code>file:///</code> works in most local desktop browsers; if audio playback is blocked by browser security policy, serve locally with a temporary static server or open the WAV paths listed under each player. Only one audio player runs at a time to make A/B comparison clean. Ratings save automatically in <code>localStorage</code> and are <b>never</b> pre-populated.
+  </div>
+
+  <div class="toolbar">
+    <div class="toolbar-grp">
+      <label style="flex-direction:row;align-items:center;gap:6px;color:#e2e8f0;font-size:0.83rem;">
+        Evaluator:
+        <input type="text" id="evalId" placeholder="e.g. KN_Listener_1" oninput="saveMeta()">
+      </label>
+      <span style="font-size:0.78rem;color:var(--muted);">Audio variant:</span>
+      <button id="var_limited" class="sec active" onclick="setVariant('limited')">Limited (Full)</button>
+      <button id="var_trimmed" class="sec" onclick="setVariant('trimmed')">Trimmed</button>
+      <button id="var_fit" class="sec" onclick="setVariant('fit')">Duration-Fit</button>
+    </div>
+    <div class="toolbar-grp">
+      <button id="blindBtn" class="sec" onclick="toggleBlind()">Mode: Labeled (C0 / C4)</button>
+      <button onclick="exportJSON()">Export JSON</button>
+      <button class="sec" onclick="exportCSV()">Export CSV</button>
+      <button class="sec" onclick="copyMarkdown()">Copy MD Table</button>
+      <button class="danger" onclick="clearAll()">Reset</button>
+    </div>
+  </div>
+
+  <div class="summary">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+      <strong>Live Evaluation Tally <span style="color:var(--muted);font-weight:400;">(updates only from ratings you enter below)</span></strong>
+      <span id="status" style="color:#86efac;font-size:0.82rem;">Ready — 0 / 6 pairs rated</span>
+    </div>
+    <div class="summary-grid" id="summaryGrid"></div>
+  </div>
+
+  <div id="list"></div>
+
+  <div class="sub" style="margin-top:20px;border-top:1px solid var(--border);padding-top:12px;">
+    <b>Verified audio directories (read-only):</b><br>
+    C0: <code>C:\Users\User\dubsync_voice\work\audio\phase2f_perf\C0_baseline_fp32_nfe32\</code><br>
+    C4: <code>C:\Users\User\dubsync_voice\work\audio\phase2f_perf\C4_refcache_bf16_nfe16\</code><br>
+    Derived EN Refs: <code>C:\Users\User\dubsync_voice\work\refs_derived\SPEAKER_00_HOST_clean.wav</code> (7.65 s) &amp; <code>SPEAKER_01_GUEST_clean.wav</code> (4.03 s)<br>
+    Raw un-sliced originals (for audit only; contain intro/turn-switch noise): <code>D:\projects\DubSync AI\speaker_voice_profiles\speaker_00_reference.wav</code> &amp; <code>speaker_01_reference.wav</code>
+  </div>
+</div>
+
+<script>
+const STORAGE_KEY = "dubsync_p2f_kn_listening_v1";
+
+const PAIRS = [
+  {
+    pair_id: "KN-P1",
+    speaker_id: "SPEAKER_00_HOST",
+    speaker_label: "Speaker 00 (Host — female-presenting)",
+    seg_idx: 0,
+    bucket: "short",
+    slot_s: 1.52,
+    text_source: "eval_set.json (original, unchanged)",
+    target_kn: "ಚುನಾವಣಾ ಪ್ರಚಾರ ನಡೆಯುತ್ತಿತ್ತು.",
+    english_source: "The election campaign was going on.",
+    en_ref_derived: "file:///C:/Users/User/dubsync_voice/work/refs_derived/SPEAKER_00_HOST_clean.wav",
+    en_ref_raw: "file:///D:/projects/DubSync%20AI/speaker_voice_profiles/speaker_00_reference.wav",
+    en_ref_slice: "[1.40–9.05 s] · 7.65 s · 24 kHz mono · F0 med 207.73 Hz · SNR 26.41 dB",
+    en_ref_transcript: "Hello, and welcome back to the podcast. If you're new here, my name is Sheena. I'm your host, and today we're joined by the wonderful Dr. Sana Sajan.",
+    listen_note: "C4 peak is 2.52 dB quieter (-4.78 vs -2.26 dBTP); check onset clarity and loudness consistency on short utterance.",
+    c0: {
+      limited: "file:///C:/Users/User/dubsync_voice/work/audio/phase2f_perf/C0_baseline_fp32_nfe32/SPEAKER_00_HOST_kn_s00.wav",
+      trimmed: "file:///C:/Users/User/dubsync_voice/work/audio/phase2f_perf/C0_baseline_fp32_nfe32/SPEAKER_00_HOST_kn_s00_trim.wav",
+      fit: "file:///C:/Users/User/dubsync_voice/work/audio/phase2f_perf/C0_baseline_fp32_nfe32/SPEAKER_00_HOST_kn_s00_fit.wav",
+      dur_s: 1.7387, wall_s: 9.282, rtf: 5.338, tp_dbtp: -2.26, dr_db: 76.44, f0_med: 210.14, f0_std: 2.863, sim_own: 0.7844, margin: 0.2076, strict_ovf: 0.0064, final_ovf: 0.0064, borrowed: false
+    },
+    c4: {
+      limited: "file:///C:/Users/User/dubsync_voice/work/audio/phase2f_perf/C4_refcache_bf16_nfe16/SPEAKER_00_HOST_kn_s00.wav",
+      trimmed: "file:///C:/Users/User/dubsync_voice/work/audio/phase2f_perf/C4_refcache_bf16_nfe16/SPEAKER_00_HOST_kn_s00_trim.wav",
+      fit: "file:///C:/Users/User/dubsync_voice/work/audio/phase2f_perf/C4_refcache_bf16_nfe16/SPEAKER_00_HOST_kn_s00_fit.wav",
+      dur_s: 1.7280, wall_s: 2.113, rtf: 1.223, tp_dbtp: -4.78, dr_db: 76.73, f0_med: 210.14, f0_std: 2.844, sim_own: 0.7695, margin: 0.2341, strict_ovf: 0.0, final_ovf: 0.0, borrowed: false
+    }
+  },
+  {
+    pair_id: "KN-P2",
+    speaker_id: "SPEAKER_00_HOST",
+    speaker_label: "Speaker 00 (Host — female-presenting)",
+    seg_idx: 14,
+    bucket: "medium",
+    slot_s: 2.50,
+    text_source: "Phase 2E revised (concise spoken Kannada)",
+    target_kn: "ಜಗತ್ತು ಬೇರೆ ಇತ್ತು, ಸುಮಾರು ಹತ್ತು ವರ್ಷದ ಹಿಂದೆ ಪದವಿ ಮುಗಿಸಿದೆ.",
+    english_source: "world was different, then I graduated almost 10 years ago.",
+    en_ref_derived: "file:///C:/Users/User/dubsync_voice/work/refs_derived/SPEAKER_00_HOST_clean.wav",
+    en_ref_raw: "file:///D:/projects/DubSync%20AI/speaker_voice_profiles/speaker_00_reference.wav",
+    en_ref_slice: "[1.40–9.05 s] · 7.65 s · 24 kHz mono · F0 med 207.73 Hz · SNR 26.41 dB",
+    en_ref_transcript: "Hello, and welcome back to the podcast. If you're new here, my name is Sheena. I'm your host, and today we're joined by the wonderful Dr. Sana Sajan.",
+    listen_note: "Metrics nearly identical (F0 206.5 vs 205.3 Hz, TP -2.08 vs -2.13 dBTP). Uses conditional +0.50 s pause borrow in Duration-Fit variant.",
+    c0: {
+      limited: "file:///C:/Users/User/dubsync_voice/work/audio/phase2f_perf/C0_baseline_fp32_nfe32/SPEAKER_00_HOST_kn_s14.wav",
+      trimmed: "file:///C:/Users/User/dubsync_voice/work/audio/phase2f_perf/C0_baseline_fp32_nfe32/SPEAKER_00_HOST_kn_s14_trim.wav",
+      fit: "file:///C:/Users/User/dubsync_voice/work/audio/phase2f_perf/C0_baseline_fp32_nfe32/SPEAKER_00_HOST_kn_s14_fit.wav",
+      dur_s: 3.3173, wall_s: 10.900, rtf: 3.286, tp_dbtp: -2.08, dr_db: 32.42, f0_med: 206.53, f0_std: 4.997, sim_own: 0.8003, margin: 0.1852, strict_ovf: 0.1625, final_ovf: 0.0028, borrowed: true
+    },
+    c4: {
+      limited: "file:///C:/Users/User/dubsync_voice/work/audio/phase2f_perf/C4_refcache_bf16_nfe16/SPEAKER_00_HOST_kn_s14.wav",
+      trimmed: "file:///C:/Users/User/dubsync_voice/work/audio/phase2f_perf/C4_refcache_bf16_nfe16/SPEAKER_00_HOST_kn_s14_trim.wav",
+      fit: "file:///C:/Users/User/dubsync_voice/work/audio/phase2f_perf/C4_refcache_bf16_nfe16/SPEAKER_00_HOST_kn_s14_fit.wav",
+      dur_s: 3.3067, wall_s: 2.358, rtf: 0.713, tp_dbtp: -2.13, dr_db: 33.18, f0_med: 205.34, f0_std: 5.014, sim_own: 0.7949, margin: 0.1731, strict_ovf: 0.1694, final_ovf: 0.0077, borrowed: true
+    }
+  },
+  {
+    pair_id: "KN-P3",
+    speaker_id: "SPEAKER_00_HOST",
+    speaker_label: "Speaker 00 (Host — female-presenting)",
+    seg_idx: 22,
+    bucket: "long",
+    slot_s: 5.22,
+    text_source: "Phase 2E revised (concise spoken Kannada)",
+    target_kn: "ತರಗತಿಯಲ್ಲಿ ಅವಳನ್ನ ಪ್ರಶ್ನೆ ಕೇಳ್ಬೇಕು, ಆದ್ರೆ ತುಂಬಾ ನಾಚಿಕೆ, ಸಂಕೋಚ. ಹೇಗೆ ಕೇಳಲಿ?",
+    english_source: "say I have a question in a class, and I wanted to ask her if I'm feeling super shy and uncomfortable. How do I do it? When you go",
+    en_ref_derived: "file:///C:/Users/User/dubsync_voice/work/refs_derived/SPEAKER_00_HOST_clean.wav",
+    en_ref_raw: "file:///D:/projects/DubSync%20AI/speaker_voice_profiles/speaker_00_reference.wav",
+    en_ref_slice: "[1.40–9.05 s] · 7.65 s · 24 kHz mono · F0 med 207.73 Hz · SNR 26.41 dB",
+    en_ref_transcript: "Hello, and welcome back to the podcast. If you're new here, my name is Sheena. I'm your host, and today we're joined by the wonderful Dr. Sana Sajan.",
+    listen_note: "Long multi-clause question — listen for sentence-final question intonation on 'ಹೇಗೆ ಕೇಳಲಿ?' and natural pause after 'ಸಂಕೋಚ.'",
+    c0: {
+      limited: "file:///C:/Users/User/dubsync_voice/work/audio/phase2f_perf/C0_baseline_fp32_nfe32/SPEAKER_00_HOST_kn_s22.wav",
+      trimmed: "file:///C:/Users/User/dubsync_voice/work/audio/phase2f_perf/C0_baseline_fp32_nfe32/SPEAKER_00_HOST_kn_s22_trim.wav",
+      fit: "file:///C:/Users/User/dubsync_voice/work/audio/phase2f_perf/C0_baseline_fp32_nfe32/SPEAKER_00_HOST_kn_s22_fit.wav",
+      dur_s: 4.2240, wall_s: 12.376, rtf: 2.930, tp_dbtp: -1.47, dr_db: 57.36, f0_med: 205.34, f0_std: 2.672, sim_own: 0.8254, margin: 0.1577, strict_ovf: 0.0, final_ovf: 0.0, borrowed: false
+    },
+    c4: {
+      limited: "file:///C:/Users/User/dubsync_voice/work/audio/phase2f_perf/C4_refcache_bf16_nfe16/SPEAKER_00_HOST_kn_s22.wav",
+      trimmed: "file:///C:/Users/User/dubsync_voice/work/audio/phase2f_perf/C4_refcache_bf16_nfe16/SPEAKER_00_HOST_kn_s22_trim.wav",
+      fit: "file:///C:/Users/User/dubsync_voice/work/audio/phase2f_perf/C4_refcache_bf16_nfe16/SPEAKER_00_HOST_kn_s22_fit.wav",
+      dur_s: 4.2133, wall_s: 2.768, rtf: 0.657, tp_dbtp: -1.38, dr_db: 59.29, f0_med: 198.92, f0_std: 2.722, sim_own: 0.8341, margin: 0.1738, strict_ovf: 0.0, final_ovf: 0.0, borrowed: false
+    }
+  },
+  {
+    pair_id: "KN-P4",
+    speaker_id: "SPEAKER_01_GUEST",
+    speaker_label: "Speaker 01 (Guest — female-presenting)",
+    seg_idx: 0,
+    bucket: "short",
+    slot_s: 1.52,
+    text_source: "eval_set.json (original, unchanged)",
+    target_kn: "ಚುನಾವಣಾ ಪ್ರಚಾರ ನಡೆಯುತ್ತಿತ್ತು.",
+    english_source: "The election campaign was going on.",
+    en_ref_derived: "file:///C:/Users/User/dubsync_voice/work/refs_derived/SPEAKER_01_GUEST_clean.wav",
+    en_ref_raw: "file:///D:/projects/DubSync%20AI/speaker_voice_profiles/speaker_01_reference.wav",
+    en_ref_slice: "[4.25–8.28 s] · 4.03 s · 24 kHz mono · F0 med 199.50 Hz · SNR 28.24 dB",
+    en_ref_transcript: "I'm so excited to be here because, you know, it's just every day.",
+    listen_note: "Short clip with higher lead silence (0.35–0.36 s in Limited). Compare consonant crispness on 'ಪ್ರಚಾರ' and 'ನಡೆಯುತ್ತಿತ್ತು'.",
+    c0: {
+      limited: "file:///C:/Users/User/dubsync_voice/work/audio/phase2f_perf/C0_baseline_fp32_nfe32/SPEAKER_01_GUEST_kn_s00.wav",
+      trimmed: "file:///C:/Users/User/dubsync_voice/work/audio/phase2f_perf/C0_baseline_fp32_nfe32/SPEAKER_01_GUEST_kn_s00_trim.wav",
+      fit: "file:///C:/Users/User/dubsync_voice/work/audio/phase2f_perf/C0_baseline_fp32_nfe32/SPEAKER_01_GUEST_kn_s00_fit.wav",
+      dur_s: 2.0373, wall_s: 6.211, rtf: 3.049, tp_dbtp: -3.70, dr_db: 77.78, f0_med: 216.30, f0_std: 5.171, sim_own: 0.7713, margin: 0.0994, strict_ovf: 0.0084, final_ovf: 0.0084, borrowed: false
+    },
+    c4: {
+      limited: "file:///C:/Users/User/dubsync_voice/work/audio/phase2f_perf/C4_refcache_bf16_nfe16/SPEAKER_01_GUEST_kn_s00.wav",
+      trimmed: "file:///C:/Users/User/dubsync_voice/work/audio/phase2f_perf/C4_refcache_bf16_nfe16/SPEAKER_01_GUEST_kn_s00_trim.wav",
+      fit: "file:///C:/Users/User/dubsync_voice/work/audio/phase2f_perf/C4_refcache_bf16_nfe16/SPEAKER_01_GUEST_kn_s00_fit.wav",
+      dur_s: 2.0267, wall_s: 1.652, rtf: 0.815, tp_dbtp: -2.94, dr_db: 77.47, f0_med: 217.55, f0_std: 5.015, sim_own: 0.7640, margin: 0.1044, strict_ovf: 0.0106, final_ovf: 0.0106, borrowed: false
+    }
+  },
+  {
+    pair_id: "KN-P5",
+    speaker_id: "SPEAKER_01_GUEST",
+    speaker_label: "Speaker 01 (Guest — female-presenting)",
+    seg_idx: 14,
+    bucket: "medium",
+    slot_s: 2.50,
+    text_source: "Phase 2E revised (concise spoken Kannada)",
+    target_kn: "ಜಗತ್ತು ಬೇರೆ ಇತ್ತು, ಸುಮಾರು ಹತ್ತು ವರ್ಷದ ಹಿಂದೆ ಪದವಿ ಮುಗಿಸಿದೆ.",
+    english_source: "world was different, then I graduated almost 10 years ago.",
+    en_ref_derived: "file:///C:/Users/User/dubsync_voice/work/refs_derived/SPEAKER_01_GUEST_clean.wav",
+    en_ref_raw: "file:///D:/projects/DubSync%20AI/speaker_voice_profiles/speaker_01_reference.wav",
+    en_ref_slice: "[4.25–8.28 s] · 4.03 s · 24 kHz mono · F0 med 199.50 Hz · SNR 28.24 dB",
+    en_ref_transcript: "I'm so excited to be here because, you know, it's just every day.",
+    listen_note: "Prior Phase 2C runaway slot (now fixed by Phase 2E text). Tightest speaker margin (+0.0595) & 0.13 s final overflow even with +0.50 s borrow — check Duration-Fit speed!",
+    c0: {
+      limited: "file:///C:/Users/User/dubsync_voice/work/audio/phase2f_perf/C0_baseline_fp32_nfe32/SPEAKER_01_GUEST_kn_s14.wav",
+      trimmed: "file:///C:/Users/User/dubsync_voice/work/audio/phase2f_perf/C0_baseline_fp32_nfe32/SPEAKER_01_GUEST_kn_s14_trim.wav",
+      fit: "file:///C:/Users/User/dubsync_voice/work/audio/phase2f_perf/C0_baseline_fp32_nfe32/SPEAKER_01_GUEST_kn_s14_fit.wav",
+      dur_s: 3.8933, wall_s: 7.745, rtf: 1.989, tp_dbtp: -2.38, dr_db: 42.99, f0_med: 196.07, f0_std: 3.758, sim_own: 0.7878, margin: 0.0595, strict_ovf: 0.6303, final_ovf: 0.1303, borrowed: true
+    },
+    c4: {
+      limited: "file:///C:/Users/User/dubsync_voice/work/audio/phase2f_perf/C4_refcache_bf16_nfe16/SPEAKER_01_GUEST_kn_s14.wav",
+      trimmed: "file:///C:/Users/User/dubsync_voice/work/audio/phase2f_perf/C4_refcache_bf16_nfe16/SPEAKER_01_GUEST_kn_s14_trim.wav",
+      fit: "file:///C:/Users/User/dubsync_voice/work/audio/phase2f_perf/C4_refcache_bf16_nfe16/SPEAKER_01_GUEST_kn_s14_fit.wav",
+      dur_s: 3.8827, wall_s: 2.029, rtf: 0.523, tp_dbtp: -3.32, dr_db: 43.64, f0_med: 197.21, f0_std: 3.491, sim_own: 0.7897, margin: 0.0596, strict_ovf: 0.6296, final_ovf: 0.1296, borrowed: true
+    }
+  },
+  {
+    pair_id: "KN-P6",
+    speaker_id: "SPEAKER_01_GUEST",
+    speaker_label: "Speaker 01 (Guest — female-presenting)",
+    seg_idx: 22,
+    bucket: "long",
+    slot_s: 5.22,
+    text_source: "Phase 2E revised (concise spoken Kannada)",
+    target_kn: "ತರಗತಿಯಲ್ಲಿ ಅವಳನ್ನ ಪ್ರಶ್ನೆ ಕೇಳ್ಬೇಕು, ಆದ್ರೆ ತುಂಬಾ ನಾಚಿಕೆ, ಸಂಕೋಚ. ಹೇಗೆ ಕೇಳಲಿ?",
+    english_source: "say I have a question in a class, and I wanted to ask her if I'm feeling super shy and uncomfortable. How do I do it? When you go",
+    en_ref_derived: "file:///C:/Users/User/dubsync_voice/work/refs_derived/SPEAKER_01_GUEST_clean.wav",
+    en_ref_raw: "file:///D:/projects/DubSync%20AI/speaker_voice_profiles/speaker_01_reference.wav",
+    en_ref_slice: "[4.25–8.28 s] · 4.03 s · 24 kHz mono · F0 med 199.50 Hz · SNR 28.24 dB",
+    en_ref_transcript: "I'm so excited to be here because, you know, it's just every day.",
+    listen_note: "Notable measured shift: F0 med 188.30 Hz (C0) vs 201.82 Hz (C4, closer to ref 199.50 Hz) and DR 47.85 vs 43.34 dB. Check emotional tone & question ending!",
+    c0: {
+      limited: "file:///C:/Users/User/dubsync_voice/work/audio/phase2f_perf/C0_baseline_fp32_nfe32/SPEAKER_01_GUEST_kn_s22.wav",
+      trimmed: "file:///C:/Users/User/dubsync_voice/work/audio/phase2f_perf/C0_baseline_fp32_nfe32/SPEAKER_01_GUEST_kn_s22_trim.wav",
+      fit: "file:///C:/Users/User/dubsync_voice/work/audio/phase2f_perf/C0_baseline_fp32_nfe32/SPEAKER_01_GUEST_kn_s22_fit.wav",
+      dur_s: 4.9600, wall_s: 9.132, rtf: 1.841, tp_dbtp: -2.50, dr_db: 47.85, f0_med: 188.30, f0_std: 3.591, sim_own: 0.8067, margin: 0.0937, strict_ovf: 0.0, final_ovf: 0.0, borrowed: false
+    },
+    c4: {
+      limited: "file:///C:/Users/User/dubsync_voice/work/audio/phase2f_perf/C4_refcache_bf16_nfe16/SPEAKER_01_GUEST_kn_s22.wav",
+      trimmed: "file:///C:/Users/User/dubsync_voice/work/audio/phase2f_perf/C4_refcache_bf16_nfe16/SPEAKER_01_GUEST_kn_s22_trim.wav",
+      fit: "file:///C:/Users/User/dubsync_voice/work/audio/phase2f_perf/C4_refcache_bf16_nfe16/SPEAKER_01_GUEST_kn_s22_fit.wav",
+      dur_s: 4.9493, wall_s: 2.211, rtf: 0.447, tp_dbtp: -2.83, dr_db: 43.34, f0_med: 201.82, f0_std: 3.791, sim_own: 0.8075, margin: 0.0951, strict_ovf: 0.0, final_ovf: 0.0, borrowed: false
+    }
+  }
+];
+
+const SCORE_FIELDS = [
+  ["pronunciation", "Kannada Pronunciation (1-5)"],
+  ["naturalness", "Naturalness (1-5)"],
+  ["identity", "Voice Identity (1-5)"],
+  ["emotion", "Emotional Delivery (1-5)"],
+  ["pauses", "Pause Quality (1-5)"]
+];
+
+const WORD_OPTS = ["", "NONE", "MISSING_WORD", "REPEAT_WORD", "MISSING_AND_REPEAT", "SLURRED"];
+const ARTEFACT_OPTS = ["", "NONE", "SLIGHT", "METALLIC_ROBOTIC", "MUFFLED_BUZZY", "CLIPPING", "CLICK_POP", "DEAD_AIR"];
+
+let saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+saved.meta = saved.meta || { evaluator_id: "", variant: "limited", blind: false, blind_map: null };
+saved.pairs = saved.pairs || {};
+
+if (!saved.meta.blind_map) {
+  saved.meta.blind_map = {};
+  PAIRS.forEach((p, idx) => {
+    const flip = Math.random() < 0.5;
+    saved.meta.blind_map[p.pair_id] = flip ? ["c4", "c0"] : ["c0", "c4"];
+  });
+  persist();
+}
+
+function persist() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+}
+
+function saveMeta() {
+  saved.meta.evaluator_id = document.getElementById("evalId").value;
+  persist();
+  updateStatus();
+}
+
+function setVariant(v) {
+  saved.meta.variant = v;
+  ["limited", "trimmed", "fit"].forEach(k => {
+    document.getElementById("var_" + k).classList.toggle("active", k === v);
+  });
+  persist();
+  render();
+}
+
+function toggleBlind() {
+  saved.meta.blind = !saved.meta.blind;
+  persist();
+  render();
+}
+
+function setVal(pairId, cfg, field, val) {
+  saved.pairs[pairId] = saved.pairs[pairId] || { c0: {}, c4: {}, pref: "", notes: "" };
+  if (cfg === "pair") {
+    saved.pairs[pairId][field] = val;
+  } else {
+    saved.pairs[pairId][cfg] = saved.pairs[pairId][cfg] || {};
+    saved.pairs[pairId][cfg][field] = val;
+  }
+  persist();
+  updateStatus();
+}
+
+function attachExclusiveAudio() {
+  const audios = Array.from(document.querySelectorAll("audio"));
+  audios.forEach(a => {
+    a.addEventListener("play", () => {
+      audios.forEach(other => { if (other !== a && !other.paused) other.pause(); });
+    });
+  });
+}
+
+function meanOf(vals) {
+  const nums = vals.map(v => Number(v)).filter(n => !isNaN(n) && n >= 1 && n <= 5);
+  if (!nums.length) return "—";
+  return (nums.reduce((a, b) => a + b, 0) / nums.length).toFixed(2) + " (n=" + nums.length + ")";
+}
+
+function updateStatus() {
+  let ratedPairs = 0;
+  const prefs = { c0: 0, c4: 0, tie: 0, bad: 0 };
+  const c0All = [], c4All = [];
+  PAIRS.forEach(p => {
+    const sp = saved.pairs[p.pair_id] || {};
+    const c0d = sp.c0 || {}, c4d = sp.c4 || {};
+    const hasAny = sp.pref || SCORE_FIELDS.some(([f]) => c0d[f] || c4d[f]) || c0d.word_errors || c4d.word_errors || c0d.artefacts || c4d.artefacts;
+    if (hasAny) ratedPairs++;
+    if (sp.pref && prefs[sp.pref] !== undefined) prefs[sp.pref]++;
+    SCORE_FIELDS.forEach(([f]) => {
+      if (c0d[f]) c0All.push(c0d[f]);
+      if (c4d[f]) c4All.push(c4d[f]);
+    });
+  });
+  document.getElementById("status").textContent = `${ratedPairs} / ${PAIRS.length} pairs rated · saved locally (${new Date().toLocaleTimeString()})`;
+  document.getElementById("summaryGrid").innerHTML = `
+    <div class="stat"><div class="k">Pairs Rated</div><div class="v">${ratedPairs} / ${PAIRS.length}</div></div>
+    <div class="stat"><div class="k">Preferred C0 (FP32 NFE32)</div><div class="v" style="color:var(--c0)">${prefs.c0}</div></div>
+    <div class="stat"><div class="k">Preferred C4 (BF16 NFE16)</div><div class="v" style="color:var(--c4)">${prefs.c4}</div></div>
+    <div class="stat"><div class="k">Tie / Both Need Work</div><div class="v">${prefs.tie} / ${prefs.bad}</div></div>
+    <div class="stat"><div class="k">C0 Mean Score (all entered)</div><div class="v" style="color:var(--c0);font-size:0.95rem">${meanOf(c0All)}</div></div>
+    <div class="stat"><div class="k">C4 Mean Score (all entered)</div><div class="v" style="color:var(--c4);font-size:0.95rem">${meanOf(c4All)}</div></div>
+  `;
+}
+
+function esc(s) {
+  return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+function renderClipBlock(p, cfgKey, displayTitle, isBlind, variant) {
+  const m = p[cfgKey];
+  const sp = (saved.pairs[p.pair_id] && saved.pairs[p.pair_id][cfgKey]) || {};
+  const boxCls = isBlind ? "blind-box" : (cfgKey === "c0" ? "c0-box" : "c4-box");
+  const titleColor = isBlind ? "#fbbf24" : (cfgKey === "c0" ? "var(--c0)" : "var(--c4)");
+  const url = m[variant];
+  const pillHtml = isBlind ? `<span class="pill">hidden</span>` : (cfgKey === "c0"
+    ? `<span class="pill c0">FP32 · NFE32 · ${m.rtf.toFixed(3)}× RTF</span>`
+    : `<span class="pill c4">BF16 · NFE16 · ${m.rtf.toFixed(3)}× RTF</span>`);
+  const metricsHtml = isBlind
+    ? `<div class="metrics">Blind mode active — metrics hidden to avoid bias. Switch back to Labeled mode to inspect timing/F0/VRAM.</div>`
+    : `<div class="metrics">
+         <b>dur:</b> ${m.dur_s.toFixed(4)} s &nbsp; <b>wall:</b> ${m.wall_s.toFixed(3)} s &nbsp; <b>TP:</b> ${m.tp_dbtp.toFixed(2)} dBTP &nbsp; <b>DR:</b> ${m.dr_db.toFixed(2)} dB<br>
+         <b>F0 med / std:</b> ${m.f0_med.toFixed(2)} Hz / ${m.f0_std.toFixed(3)} st &nbsp; <b>Sim own / margin:</b> ${m.sim_own.toFixed(4)} / +${m.margin.toFixed(4)} &nbsp; <b>KN CER:</b> BLOCKED
+       </div>`;
+
+  let fieldsHtml = `<div class="rate-grid">`;
+  SCORE_FIELDS.forEach(([fk, fl]) => {
+    const cur = sp[fk] || "";
+    fieldsHtml += `<label>${fl}<select onchange="setVal('${p.pair_id}','${cfgKey}','${fk}',this.value)">
+      <option value="">—</option>
+      ${[1,2,3,4,5].map(n => `<option value="${n}" ${cur === String(n) ? "selected" : ""}>${n}</option>`).join("")}
+    </select></label>`;
+  });
+  const we = sp.word_errors || "";
+  fieldsHtml += `<label>Missing / Repeated<select onchange="setVal('${p.pair_id}','${cfgKey}','word_errors',this.value)">
+    ${WORD_OPTS.map(o => `<option value="${o}" ${we === o ? "selected" : ""}>${o || "—"}</option>`).join("")}
+  </select></label>`;
+  const ar = sp.artefacts || "";
+  fieldsHtml += `<label>Audible Artefacts<select onchange="setVal('${p.pair_id}','${cfgKey}','artefacts',this.value)">
+    ${ARTEFACT_OPTS.map(o => `<option value="${o}" ${ar === o ? "selected" : ""}>${o || "—"}</option>`).join("")}
+  </select></label></div>`;
+
+  return `<div class="clip-box ${boxCls}">
+    <div class="clip-hdr">
+      <span class="clip-name" style="color:${titleColor}">${displayTitle}</span>
+      ${pillHtml}
+    </div>
+    <audio controls preload="none" src="${url}"></audio>
+    ${metricsHtml}
+    ${fieldsHtml}
+    <div class="path-link">${isBlind ? "(Path hidden in blind mode)" : decodeURI(url.replace("file:///", ""))}</div>
+  </div>`;
+}
+
+function render() {
+  document.getElementById("evalId").value = saved.meta.evaluator_id || "";
+  const isBlind = !!saved.meta.blind;
+  const variant = saved.meta.variant || "limited";
+  document.getElementById("blindBtn").textContent = isBlind ? "Mode: Blind (Sample A / B) — Click to Reveal" : "Mode: Labeled (C0 / C4)";
+  document.getElementById("blindBtn").classList.toggle("active", isBlind);
+  ["limited", "trimmed", "fit"].forEach(k => document.getElementById("var_" + k).classList.toggle("active", k === variant));
+
+  const root = document.getElementById("list");
+  root.innerHTML = "";
+  PAIRS.forEach(p => {
+    const sp = saved.pairs[p.pair_id] || {};
+    const order = isBlind ? saved.meta.blind_map[p.pair_id] : ["c0", "c4"];
+    const card = document.createElement("div");
+    card.className = "card";
+
+    let prefOptions = "";
+    if (isBlind) {
+      const aKey = order[0], bKey = order[1];
+      prefOptions = `
+        <option value="">— Select preference —</option>
+        <option value="${aKey}" ${sp.pref === aKey ? "selected" : ""}>Sample A better</option>
+        <option value="${bKey}" ${sp.pref === bKey ? "selected" : ""}>Sample B better</option>
+        <option value="tie" ${sp.pref === "tie" ? "selected" : ""}>Tie (indistinguishable)</option>
+        <option value="bad" ${sp.pref === "bad" ? "selected" : ""}>Both need work</option>
+      `;
+    } else {
+      prefOptions = `
+        <option value="">— Select preference —</option>
+        <option value="c0" ${sp.pref === "c0" ? "selected" : ""}>C0 better (FP32 NFE32)</option>
+        <option value="c4" ${sp.pref === "c4" ? "selected" : ""}>C4 better (BF16 NFE16)</option>
+        <option value="tie" ${sp.pref === "tie" ? "selected" : ""}>Tie (indistinguishable)</option>
+        <option value="bad" ${sp.pref === "bad" ? "selected" : ""}>Both need work</option>
+      `;
+    }
+
+    card.innerHTML = `
+      <div class="card-hdr">
+        <div class="card-title">${p.pair_id} — ${p.speaker_label} · <code>seg${String(p.seg_idx).padStart(2,"0")}</code></div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <span class="pill">${p.bucket}</span>
+          <span class="pill">slot ${p.slot_s.toFixed(2)} s</span>
+          ${p.text_source.includes("2E") ? `<span class="pill rev">Phase 2E revised</span>` : `<span class="pill ok">eval_set original</span>`}
+          ${p.c4.borrowed ? `<span class="pill rev">+0.50 s pause borrow</span>` : ``}
+        </div>
+      </div>
+      <div class="txt-box">
+        <div class="kn-txt">${esc(p.target_kn)}</div>
+        <div class="en-txt"><b>EN source sentence:</b> ${esc(p.english_source)} &nbsp;·&nbsp; <b>Text provenance:</b> ${esc(p.text_source)}</div>
+      </div>
+      <div class="ref-row">
+        <div class="ref-meta">
+          <strong>Original English Reference (Derived Clean Slice)</strong> — ${esc(p.en_ref_slice)}<br>
+          <i>"${esc(p.en_ref_transcript)}"</i>
+        </div>
+        <audio controls preload="none" src="${p.en_ref_derived}" style="width:300px;max-width:100%;margin:0;"></audio>
+      </div>
+      ${p.listen_note && !isBlind ? `<div class="note-flag"><b>Listening focus:</b> ${esc(p.listen_note)}</div>` : ""}
+      <div class="ab-grid">
+        ${renderClipBlock(p, order[0], isBlind ? "Sample A" : "C0 — Baseline FP32 NFE32", isBlind, variant)}
+        ${renderClipBlock(p, order[1], isBlind ? "Sample B" : "C4 — Optimised BF16 NFE16", isBlind, variant)}
+      </div>
+      <div class="pref-row">
+        <label style="min-width:190px;">Overall Preference (${p.pair_id})
+          <select onchange="setVal('${p.pair_id}','pair','pref',this.value)">${prefOptions}</select>
+        </label>
+        <textarea rows="1" placeholder="Notes on pronunciation, naturalness, voice match, emotion, pauses, artefacts..." oninput="setVal('${p.pair_id}','pair','notes',this.value)">${esc(sp.notes || "")}</textarea>
+      </div>
+    `;
+    root.appendChild(card);
+  });
+
+  attachExclusiveAudio();
+  updateStatus();
+}
+
+function exportJSON() {
+  const payload = {
+    phase: "2F_final_kannada_listening_check",
+    evaluator_id: saved.meta.evaluator_id || "ANONYMOUS",
+    variant_last_viewed: saved.meta.variant,
+    blind_mode_at_export: !!saved.meta.blind,
+    exported_at: new Date().toISOString(),
+    kannada_asr_cer: "BLOCKED (not fabricated)",
+    pairs: saved.pairs
+  };
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" }));
+  a.download = "phase2f_kannada_listening_ratings.json";
+  a.click();
+}
+
+function exportCSV() {
+  const evalId = (saved.meta.evaluator_id || "ANONYMOUS").replace(/,/g, " ");
+  const cols = ["evaluator_id","pair_id","speaker_id","seg_idx","bucket","config","pronunciation","naturalness","identity","emotion","pauses","word_errors","artefacts","overall_pref","notes"];
+  const rows = [cols.join(",")];
+  PAIRS.forEach(p => {
+    const sp = saved.pairs[p.pair_id] || {};
+    ["c0", "c4"].forEach(cfg => {
+      const d = sp[cfg] || {};
+      rows.push([
+        evalId, p.pair_id, p.speaker_id, p.seg_idx, p.bucket,
+        cfg === "c0" ? "C0_baseline_fp32_nfe32" : "C4_refcache_bf16_nfe16",
+        d.pronunciation || "", d.naturalness || "", d.identity || "", d.emotion || "", d.pauses || "",
+        d.word_errors || "", d.artefacts || "", sp.pref || "",
+        '"' + (sp.notes || "").replace(/"/g, '""') + '"'
+      ].join(","));
+    });
+  });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([rows.join("\n")], { type: "text/csv" }));
+  a.download = "phase2f_kannada_listening_ratings.csv";
+  a.click();
+}
+
+function copyMarkdown() {
+  const lines = [
+    "| Pair | Speaker | Seg | Preferred | C0 Pron/Nat/ID/Emo/Pause | C4 Pron/Nat/ID/Emo/Pause | Word Err (C0/C4) | Artefacts (C0/C4) | Notes |",
+    "|---|---|---|---|---|---|---|---|---|"
+  ];
+  PAIRS.forEach(p => {
+    const sp = saved.pairs[p.pair_id] || {};
+    const c0 = sp.c0 || {}, c4 = sp.c4 || {};
+    const fmt = d => SCORE_FIELDS.map(([f]) => d[f] || "—").join("/");
+    lines.push(`| ${p.pair_id} | ${p.speaker_id.slice(-5)} | s${String(p.seg_idx).padStart(2,"0")} | ${sp.pref ? sp.pref.toUpperCase() : "PENDING"} | ${fmt(c0)} | ${fmt(c4)} | ${c0.word_errors || "—"}/${c4.word_errors || "—"} | ${c0.artefacts || "—"}/${c4.artefacts || "—"} | ${(sp.notes || "").replace(/\|/g, "/")} |`);
+  });
+  navigator.clipboard.writeText(lines.join("\n")).then(() => {
+    document.getElementById("status").textContent = "Markdown table copied to clipboard!";
+  }).catch(() => {
+    alert("Clipboard blocked — use Export JSON or Export CSV instead.");
+  });
+}
+
+function clearAll() {
+  if (!confirm("Reset all entered ratings on this page?")) return;
+  saved.pairs = {};
+  persist();
+  render();
+}
+
+render();
+</script>
+</body>
+</html>

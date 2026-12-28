@@ -1,0 +1,163 @@
+{
+  "completed_at": "2026-12-27T11:03:36",
+  "checks": {
+    "flask_health_flag_off": {
+      "status": "PASS",
+      "data": {
+        "active_default_provider": "indic_tts",
+        "approved_profiles": [
+          "balanced",
+          "high",
+          "max_quality"
+        ],
+        "indicf5_enabled": false,
+        "quality_profile": "balanced",
+        "success": true,
+        "supported_target_languages": [
+          "hi",
+          "kn"
+        ],
+        "worker": null,
+        "worker_status": "DISABLED_BY_FLAG"
+      }
+    },
+    "auth_and_ownership_isolation": {
+      "status": "PASS"
+    },
+    "long_video_partitioning": {
+      "status": "PASS",
+      "partitions_s": {
+        "7min": [
+          420.0
+        ],
+        "10min": [
+          600.0
+        ],
+        "22min": [
+          600.0,
+          600.0,
+          120.0
+        ],
+        "25min": [
+          600.0,
+          600.0,
+          300.0
+        ]
+      }
+    },
+    "flask_health_flag_on": {
+      "status": "PASS",
+      "data": {
+        "active_default_provider": "indicf5",
+        "approved_profiles": [
+          "balanced",
+          "high",
+          "max_quality"
+        ],
+        "indicf5_enabled": true,
+        "quality_profile": "balanced",
+        "success": true,
+        "supported_target_languages": [
+          "hi",
+          "kn"
+        ],
+        "worker": {
+          "cached_speakers_count": 0,
+          "counters": {
+            "cancelled": 0,
+            "failed": 0,
+            "rejected": 0,
+            "submitted": 0,
+            "succeeded": 0,
+            "thermal_aborted": 0
+          },
+          "gpu_temp_c": 51,
+          "model_loaded": true,
+          "queue_depth": 0,
+          "state": "READY",
+          "thermal_halted": false,
+          "torch_alloc_mb": 1346.0,
+          "torch_reserved_mb": 1372.0
+        },
+        "worker_status": "READY"
+      }
+    },
+    "provider_language_gate": {
+      "status": "PASS",
+      "rejected": [
+        "pa",
+        "punjabi",
+        "en"
+      ]
+    },
+    "cross_venv_hi_kn_synthesis": {
+      "status": "PASS",
+      "clips": [
+        {
+          "label": "hi_host_s08",
+          "lang": "hi",
+          "speaker": "SPEAKER_00_HOST",
+          "duration": 3.1147,
+          "sample_rate": 16000,
+          "config_selected": "C4_refcache_bf16_nfe16",
+          "precision": "bf16",
+          "nfe_step": 16,
+          "isolated_tts_rtf": 0.8367,
+          "generation_time_seconds": 5.599,
+          "tp_dbtp": -2.82,
+          "overflow_detected": false,
+          "gpu_temp_c": 68
+        },
+        {
+          "label": "kn_guest_s00",
+          "lang": "kn",
+          "speaker": "SPEAKER_01_GUEST",
+          "duration": 2.0267,
+          "sample_rate": 16000,
+          "config_selected": "C4_refcache_bf16_nfe16",
+          "precision": "bf16",
+          "nfe_step": 16,
+          "isolated_tts_rtf": 0.8159,
+          "generation_time_seconds": 1.955,
+          "tp_dbtp": -2.94,
+          "overflow_detected": false,
+          "gpu_temp_c": 67
+        },
+        {
+          "label": "kn_host_s22",
+          "lang": "kn",
+          "speaker": "SPEAKER_00_HOST",
+          "duration": 4.2134,
+          "sample_rate": 16000,
+          "config_selected": "C4_refcache_bf16_nfe16",
+          "precision": "bf16",
+          "nfe_step": 16,
+          "isolated_tts_rtf": 0.5699,
+          "generation_time_seconds": 2.716,
+          "tp_dbtp": -1.38,
+          "overflow_detected": false,
+          "gpu_temp_c": 71
+        }
+      ]
+    },
+    "cross_venv_speaker_isolation": {
+      "status": "PASS"
+    },
+    "worker_graceful_shutdown": {
+      "status": "PASS",
+      "exit_code": 0
+    }
+  },
+  "worker_startup_health": {
+    "state": "READY",
+    "model_loaded": true,
+    "checkpoint_revision": "fb652a96e508091045890dae5bb99fe511facbcf",
+    "supported_languages": [
+      "hi",
+      "kn"
+    ],
+    "temp_c": 51
+  },
+  "elapsed_total_s": 32.47,
+  "all_passed": true
+}

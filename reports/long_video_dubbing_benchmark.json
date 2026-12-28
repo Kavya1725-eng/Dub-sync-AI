@@ -1,0 +1,282 @@
+{
+  "benchmark_name": "DubSync AI Full End-to-End Dubbing Quality Benchmark",
+  "timestamp": "2026-10-02 18:33:26 UTC",
+  "hardware_telemetry": {
+    "device": "cuda",
+    "device_name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+    "cuda_available": true,
+    "precision": "float16",
+    "memory": {
+      "cuda_available": true,
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+      "vram_total_mb": 6143.5,
+      "vram_allocated_mb": 1185.3,
+      "vram_reserved_mb": 1246.0,
+      "vram_free_mb": 4897.5
+    },
+    "utilization_pct": 6,
+    "temperature_c": 57
+  },
+  "overall_summary": {
+    "total_samples": 5,
+    "total_audio_duration_sec": 27.8,
+    "total_processing_time_sec": 34.3,
+    "overall_rtf": 1.234,
+    "realtime_achieved": false,
+    "average_wer": 0.9652,
+    "average_cer": 0.8348,
+    "average_der": 0.2163,
+    "average_bleu_hi": 0.0,
+    "average_chrf_hi": 0.1,
+    "average_bleu_kn": 0.0,
+    "average_chrf_kn": 0.11,
+    "average_tts_duration_accuracy": 1.0,
+    "average_lipsync_score": 0.942,
+    "average_composite_quality_score": 0.527,
+    "engineering_targets_met": {
+      "asr_target_wer_under_5pct_clean": false,
+      "diarization_target_der_under_25pct": true,
+      "tts_duration_tolerance_met": true,
+      "lipsync_av_drift_under_100ms": true,
+      "video_container_integrity_100pct": true
+    }
+  },
+  "sample_breakdown": [
+    {
+      "sample_id": "sample_01_single_male_standard",
+      "category": "general",
+      "audio_duration_sec": 4.5,
+      "processing_time_sec": 15.758,
+      "rtf": 3.502,
+      "step_latencies": {
+        "asr_latency_sec": 1.847,
+        "diarization_latency_sec": 1.183,
+        "translation_hi_latency_sec": 10.732,
+        "translation_kn_latency_sec": 0.516,
+        "tts_latency_sec": 1.458
+      },
+      "asr": {
+        "wer": 0.9091,
+        "cer": 0.7571,
+        "reference": "Artificial intelligence is transforming real time video dubbing across the world.",
+        "hypothesis": "No audible speech detected in video audio track."
+      },
+      "diarization": {
+        "der": 0.0,
+        "speaker_confusion": 0.0,
+        "detected_speakers": 1
+      },
+      "translation_hi": {
+        "bleu": 0.0001,
+        "chrf": 0.17,
+        "reference": "कृत्रिम बुद्धिमत्ता दुनिया भर में रीयल-टाइम वीडियो डबिंग को बदल रही है।",
+        "hypothesis": "वीडियो ऑडियो ट्रैक में कोई श्रव्य भाषण का पता नहीं चला।"
+      },
+      "translation_kn": {
+        "bleu": 0.0001,
+        "chrf": 0.17,
+        "reference": "ಕೃತಕ ಬುದ್ಧಿಮತ್ತೆಯು ಪ್ರಪಂಚದಾದ್ಯಂತ ನೈಜ-ಸಮಯದ ವೀಡಿಯೊ ಡಬ್ಬಿಂಗ್ ಅನ್ನು ಬದಲಾಯಿಸುತ್ತಿದೆ.",
+        "hypothesis": "ವೀಡಿಯೊ ಆಡಿಯೋ ಟ್ರ್ಯಾಕ್ನಲ್ಲಿ ಯಾವುದೇ ಧ್ವನಿ ಭಾಷಣ ಪತ್ತೆಯಾಗಿಲ್ಲ."
+      },
+      "tts": {
+        "duration_accuracy": 1.0,
+        "duration_error_ms": 0.0,
+        "target_matched": true
+      },
+      "lipsync": {
+        "syncnet_proxy_score": 0.942,
+        "av_drift_ms": 0.0
+      },
+      "composite_quality_score": 0.5782
+    },
+    {
+      "sample_id": "sample_02_single_female_indian",
+      "category": "general",
+      "audio_duration_sec": 5.0,
+      "processing_time_sec": 2.966,
+      "rtf": 0.593,
+      "step_latencies": {
+        "asr_latency_sec": 1.087,
+        "diarization_latency_sec": 0.063,
+        "translation_hi_latency_sec": 0.442,
+        "translation_kn_latency_sec": 0.529,
+        "tts_latency_sec": 0.825
+      },
+      "asr": {
+        "wer": 0.9167,
+        "cer": 0.7727,
+        "reference": "Welcome to DubSync AI, the premier video dubbing platform for Indian languages.",
+        "hypothesis": "No audible speech detected in video audio track."
+      },
+      "diarization": {
+        "der": 0.0,
+        "speaker_confusion": 0.0,
+        "detected_speakers": 1
+      },
+      "translation_hi": {
+        "bleu": 0.0001,
+        "chrf": 0.16,
+        "reference": "डबसिंक एआई में आपका स्वागत है, जो भारतीय भाषाओं के लिए प्रमुख वीडियो डबिंग प्लेटफॉर्म है।",
+        "hypothesis": "वीडियो ऑडियो ट्रैक में कोई श्रव्य भाषण का पता नहीं चला।"
+      },
+      "translation_kn": {
+        "bleu": 0.0001,
+        "chrf": 0.16,
+        "reference": "ಭಾರತೀಯ ಭಾಷೆಗಳ ಪ್ರಮುಖ ವೀಡಿಯೊ ಡಬ್ಬಿಂಗ್ ಪ್ಲಾಟ್‌ಫಾರ್ಮ್ ಆದ ಡಬ್‌ಸಿಂಕ್ ಎಐಗೆ ಸುಸ್ವಾಗತ.",
+        "hypothesis": "ವೀಡಿಯೊ ಆಡಿಯೋ ಟ್ರ್ಯಾಕ್ನಲ್ಲಿ ಯಾವುದೇ ಧ್ವನಿ ಭಾಷಣ ಪತ್ತೆಯಾಗಿಲ್ಲ."
+      },
+      "tts": {
+        "duration_accuracy": 1.0,
+        "duration_error_ms": 0.0,
+        "target_matched": true
+      },
+      "lipsync": {
+        "syncnet_proxy_score": 0.942,
+        "av_drift_ms": 0.0
+      },
+      "composite_quality_score": 0.5757
+    },
+    {
+      "sample_id": "sample_03_dual_speaker_dialogue",
+      "category": "general",
+      "audio_duration_sec": 6.5,
+      "processing_time_sec": 2.24,
+      "rtf": 0.345,
+      "step_latencies": {
+        "asr_latency_sec": 0.302,
+        "diarization_latency_sec": 0.069,
+        "translation_hi_latency_sec": 0.386,
+        "translation_kn_latency_sec": 0.451,
+        "tts_latency_sec": 1.006
+      },
+      "asr": {
+        "wer": 1.0,
+        "cer": 0.8163,
+        "reference": "Hello, how are you today? I am doing great, thank you for asking.",
+        "hypothesis": "No audible speech detected in video audio track."
+      },
+      "diarization": {
+        "der": 0.5,
+        "speaker_confusion": 0.4167,
+        "detected_speakers": 1
+      },
+      "translation_hi": {
+        "bleu": 0.0,
+        "chrf": 0.08,
+        "reference": "नमस्ते, आज आप कैसे हैं? मैं बहुत अच्छा कर रहा हूँ, पूछने के लिए धन्यवाद।",
+        "hypothesis": "वीडियो ऑडियो ट्रैक में कोई श्रव्य भाषण का पता नहीं चला।"
+      },
+      "translation_kn": {
+        "bleu": 0.0,
+        "chrf": 0.1,
+        "reference": "ನಮಸ್ಕಾರ, ಇಂದು ನೀವು ಹೇಗಿದ್ದೀರಿ? ನಾನು ಉತ್ತಮವಾಗಿ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತಿದ್ದೇನೆ, ಕೇಳಿದ್ದಕ್ಕಾಗಿ ಧನ್ಯವಾದಗಳು.",
+        "hypothesis": "ವೀಡಿಯೊ ಆಡಿಯೋ ಟ್ರ್ಯಾಕ್ನಲ್ಲಿ ಯಾವುದೇ ಧ್ವನಿ ಭಾಷಣ ಪತ್ತೆಯಾಗಿಲ್ಲ."
+      },
+      "tts": {
+        "duration_accuracy": 1.0,
+        "duration_error_ms": 0.0,
+        "target_matched": true
+      },
+      "lipsync": {
+        "syncnet_proxy_score": 0.942,
+        "av_drift_ms": 0.0
+      },
+      "composite_quality_score": 0.4754
+    },
+    {
+      "sample_id": "sample_04_ambient_noisy_speech",
+      "category": "general",
+      "audio_duration_sec": 4.8,
+      "processing_time_sec": 2.064,
+      "rtf": 0.43,
+      "step_latencies": {
+        "asr_latency_sec": 0.288,
+        "diarization_latency_sec": 0.056,
+        "translation_hi_latency_sec": 0.371,
+        "translation_kn_latency_sec": 0.46,
+        "tts_latency_sec": 0.866
+      },
+      "asr": {
+        "wer": 1.0,
+        "cer": 0.8281,
+        "reference": "Precision timing alignment ensures lip synchronization remains flawless.",
+        "hypothesis": "No audible speech detected in video audio track."
+      },
+      "diarization": {
+        "der": 0.0,
+        "speaker_confusion": 0.0,
+        "detected_speakers": 1
+      },
+      "translation_hi": {
+        "bleu": 0.0,
+        "chrf": 0.11,
+        "reference": "सटीक समय संरेखण यह सुनिश्चित करता है कि लिप सिंक्रोनाइज़ेशन निर्दोष रहे।",
+        "hypothesis": "वीडियो ऑडियो ट्रैक में कोई श्रव्य भाषण का पता नहीं चला।"
+      },
+      "translation_kn": {
+        "bleu": 0.0,
+        "chrf": 0.13,
+        "reference": "ನಿಖರವಾದ ಸಮಯ ಹೊಂದಾಣಿಕೆಯು ಲಿಪ್ ಸಿಂಕ್ರೊನೈಸೇಶನ್ ದೋಷರಹಿತವಾಗಿ ಉಳಿಯುವುದನ್ನು ಖಚಿತಪಡಿಸುತ್ತದೆ.",
+        "hypothesis": "ವೀಡಿಯೊ ಆಡಿಯೋ ಟ್ರ್ಯಾಕ್ನಲ್ಲಿ ಯಾವುದೇ ಧ್ವನಿ ಭಾಷಣ ಪತ್ತೆಯಾಗಿಲ್ಲ."
+      },
+      "tts": {
+        "duration_accuracy": 1.0,
+        "duration_error_ms": 0.0,
+        "target_matched": true
+      },
+      "lipsync": {
+        "syncnet_proxy_score": 0.942,
+        "av_drift_ms": 0.0
+      },
+      "composite_quality_score": 0.5539
+    },
+    {
+      "sample_id": "sample_05_kannada_multiturn_dialogue",
+      "category": "general",
+      "audio_duration_sec": 7.0,
+      "processing_time_sec": 11.269,
+      "rtf": 1.61,
+      "step_latencies": {
+        "asr_latency_sec": 0.577,
+        "diarization_latency_sec": 0.077,
+        "translation_hi_latency_sec": 5.225,
+        "translation_kn_latency_sec": 5.337,
+        "tts_latency_sec": 0.025
+      },
+      "asr": {
+        "wer": 1.0,
+        "cer": 1.0,
+        "reference": "Can you explain how neural voice synthesis works? Yes, it uses deep learning acoustic models.",
+        "hypothesis": ". . . . . . . . . . . . . . . . . . . ."
+      },
+      "diarization": {
+        "der": 0.5814,
+        "speaker_confusion": 0.4961,
+        "detected_speakers": 1
+      },
+      "translation_hi": {
+        "bleu": 0.0,
+        "chrf": 0.0,
+        "reference": "क्या आप समझा सकते हैं कि न्यूरल वॉयस सिंथेसिस कैसे काम करता है? हाँ, यह डीप लर्निंग ध्वनिक मॉडल का उपयोग करता है।",
+        "hypothesis": ". . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ."
+      },
+      "translation_kn": {
+        "bleu": 0.0,
+        "chrf": 0.0,
+        "reference": "ನ್ಯೂರಲ್ ಧ್ವನಿ ಸಂಶ್ಲೇಷಣೆ ಹೇಗೆ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತದೆ ಎಂಬುದನ್ನು ನೀವು ವಿವರಿಸಬಹುದೇ? ಹೌದು, ಇದು ಆಳವಾದ ಕಲಿಕೆಯ ಅಕೌಸ್ಟಿಕ್ ಮಾದರಿಗಳನ್ನು ಬಳಸುತ್ತದೆ.",
+        "hypothesis": ". . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ."
+      },
+      "tts": {
+        "duration_accuracy": 1.0,
+        "duration_error_ms": 0.0,
+        "target_matched": true
+      },
+      "lipsync": {
+        "syncnet_proxy_score": 0.942,
+        "av_drift_ms": 0.0
+      },
+      "composite_quality_score": 0.4519
+    }
+  ]
+}

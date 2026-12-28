@@ -1,0 +1,35 @@
+# Web Monolith & Database Core
+Flask>=3.0.0
+Flask-SQLAlchemy>=3.1.0
+Flask-Login>=0.6.3
+Flask-Bcrypt>=1.0.1
+Flask-Cors>=4.0.0
+SQLAlchemy>=2.0.0
+Werkzeug>=3.0.0
+Jinja2>=3.1.0
+python-dotenv>=1.0.0
+psycopg2-binary>=2.9.9
+
+# AI Pipeline & Audio/Video Processing Libraries
+torch>=2.0.0
+torchvision>=0.15.0
+torchaudio>=2.0.0
+transformers>=4.35.0
+sentencepiece>=0.1.99
+faster-whisper>=1.0.0
+gTTS>=2.4.0
+webrtcvad>=2.0.10; platform_system != "Windows"
+webrtcvad-wheels>=2.0.14; platform_system == "Windows"
+librosa>=0.10.1
+soundfile>=0.12.1
+pydub>=0.25.1
+moviepy>=1.0.3
+opencv-python-headless>=4.8.0
+numpy>=1.24.0
+scipy>=1.11.0
+
+# Testing & Utilities
+pytest>=7.4.0
+requests>=2.31.0
+tqdm>=4.66.0
+yt-dlp>=2024.3.10

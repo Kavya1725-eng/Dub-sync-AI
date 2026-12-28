@@ -1,0 +1,566 @@
+{% extends "base.html" %}
+
+{% block title %}Processing Status — {{ job.original_filename }} — DubSync AI{% endblock %}
+
+{% block content %}
+{% set st_lower = (job.status or '')|lower %}
+{% set has_file = has_output_video if has_output_video is defined else (job.output_video_path is not none) %}
+{% if st_lower == 'completed' %}
+  {% set initial_status_label = 'Your dubbed video is ready.' %}
+  {% set display_progress = 100 %}
+{% elif st_lower == 'failed' %}
+  {% set initial_status_label = 'Processing Failed' %}
+  {% set display_progress = (job.progress if job.progress is not none else 0) %}
+{% elif st_lower in ('pending', 'queued', 'uploading', 'downloading_url', 'checking_length') %}
+  {% set initial_status_label = 'Video upload & validation' %}
+  {% set raw_p = job.progress if job.progress is not none else 0 %}
+  {% set display_progress = 99 if raw_p >= 100 else raw_p %}
+{% else %}
+  {% set initial_status_label = 'Dubbing your video' %}
+  {% set raw_p = job.progress if job.progress is not none else 0 %}
+  {% set display_progress = 99 if raw_p >= 100 else raw_p %}
+{% endif %}
+
+<div class="container py-4 py-md-5">
+  <!-- Header -->
+  <div class="d-flex align-items-center justify-content-between mb-4 flex-wrap gap-3">
+    <div>
+      <div class="d-flex align-items-center gap-3 mb-1 small">
+        <a
+          href="{{ url_for('auth.dashboard') if current_user.is_authenticated else url_for('main.index') }}"
+          class="text-muted-custom"
+        >
+          <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>{{ 'Back to Dashboard' if current_user.is_authenticated else 'Back to Home' }}
+        </a>
+        {% if current_user.is_authenticated %}
+        <a href="{{ url_for('dubbing.history_page') }}" class="text-muted-custom">
+          <i class="bi bi-clock-history me-1" aria-hidden="true"></i>History
+        </a>
+        {% endif %}
+      </div>
+      <h1 class="h3 fw-bold mb-0 text-truncate" style="max-width: 560px;">
+        {{ job.original_filename }}
+      </h1>
+    </div>
+
+    <div class="d-flex gap-2 align-items-center flex-wrap">
+      <span class="badge ds-badge-primary px-3 py-2">
+        Target: {{ 'Hindi (हिंदी)' if job.target_language == 'hi' else 'Kannada (ಕನ್ನಡ)' }}
+      </span>
+      <span id="elapsedTimeBadge" class="badge-status-pending py-2 px-3">
+        <i class="bi bi-clock brand-accent-text" aria-hidden="true"></i>
+        <span id="elapsedTimer">00:00</span>
+      </span>
+      {% if st_lower not in ('completed', 'failed') %}
+      <button type="button" id="refreshStatusBtn" class="btn btn-secondary-custom btn-sm">
+        <i class="bi bi-arrow-clockwise" aria-hidden="true"></i>
+        <span>Refresh Status</span>
+      </button>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="row g-4">
+    <!-- Left Column: Backend-Backed Status & 9 Pipeline Stages -->
+    <div class="col-lg-8">
+      <div class="glass-card p-3 p-sm-4 p-md-5 mb-4">
+        <div class="d-flex align-items-center justify-content-between mb-3 flex-wrap gap-2">
+          <h2 class="h5 fw-bold mb-0 d-flex align-items-center gap-2">
+            <span
+              id="stageSpinner"
+              class="spinner-border spinner-border-sm brand-accent-text {{ 'd-none' if st_lower in ('completed', 'failed') else '' }}"
+              role="status"
+              aria-hidden="true"
+            ></span>
+            <i
+              id="stageIconSuccess"
+              class="bi bi-check-circle-fill text-success fs-5 {{ 'd-none' if st_lower != 'completed' else '' }}"
+              aria-hidden="true"
+            ></i>
+            <i
+              id="stageIconFailed"
+              class="bi bi-exclamation-triangle-fill text-danger fs-5 {{ 'd-none' if st_lower != 'failed' else '' }}"
+              aria-hidden="true"
+            ></i>
+            <span id="currentStageText">{{ initial_status_label }}</span>
+          </h2>
+
+          <span
+            id="progressBadge"
+            class="{{ 'badge-status-ready' if st_lower == 'completed' else ('badge-status-failed' if st_lower == 'failed' else 'badge-status-processing') }}"
+          >
+            {% if job.progress is not none or st_lower == 'completed' %}
+              {{ display_progress }}%
+            {% else %}
+              In Progress
+            {% endif %}
+          </span>
+        </div>
+
+        <div class="progress mb-4" style="height: 10px;">
+          <div
+            id="progressBarFill"
+            class="progress-bar {{ 'bg-success' if st_lower == 'completed' else ('bg-danger' if st_lower == 'failed' else 'progress-bar-striped progress-bar-animated') }}"
+            role="progressbar"
+            style="width: {{ display_progress }}%;"
+            aria-valuenow="{{ display_progress }}"
+            aria-valuemin="0"
+            aria-valuemax="100"
+          ></div>
+        </div>
+
+        <!-- 9 Clear Customer-Facing Processing Stages -->
+        <div class="row g-2 g-sm-3 mb-3" id="pipelineStagesGrid">
+          <div class="col-12 col-sm-6">
+            <div class="ds-stage-row" id="stage-row-1">
+              <span class="ds-stage-icon"><i class="bi bi-cloud-arrow-up" aria-hidden="true"></i></span>
+              <div class="flex-grow-1">
+                <div class="fw-semibold small">1. Video upload</div>
+                <div class="text-muted-custom x-small" id="stage-1-substatus">{{ (stage_snapshot.stage1_substatus if stage_snapshot else 'File validation & queuing') }}</div>
+              </div>
+              <span class="badge-status-pending stage-pill">Pending</span>
+            </div>
+          </div>
+
+          <div class="col-12 col-sm-6">
+            <div class="ds-stage-row" id="stage-row-2">
+              <span class="ds-stage-icon"><i class="bi bi-file-music" aria-hidden="true"></i></span>
+              <div class="flex-grow-1">
+                <div class="fw-semibold small">2. Audio extraction</div>
+                <div class="text-muted-custom x-small">Preparing clean speech track</div>
+              </div>
+              <span class="badge-status-pending stage-pill">Pending</span>
+            </div>
+          </div>
+
+          <div class="col-12 col-sm-6">
+            <div class="ds-stage-row" id="stage-row-3">
+              <span class="ds-stage-icon"><i class="bi bi-mic" aria-hidden="true"></i></span>
+              <div class="flex-grow-1">
+                <div class="fw-semibold small">3. Speech recognition</div>
+                <div class="text-muted-custom x-small">Transcribing spoken English</div>
+              </div>
+              <span class="badge-status-pending stage-pill">Pending</span>
+            </div>
+          </div>
+
+          <div class="col-12 col-sm-6">
+            <div class="ds-stage-row" id="stage-row-4">
+              <span class="ds-stage-icon"><i class="bi bi-translate" aria-hidden="true"></i></span>
+              <div class="flex-grow-1">
+                <div class="fw-semibold small">4. Translation</div>
+                <div class="text-muted-custom x-small">Adapting to {{ 'Hindi' if job.target_language == 'hi' else 'Kannada' }}</div>
+              </div>
+              <span class="badge-status-pending stage-pill">Pending</span>
+            </div>
+          </div>
+
+          <div class="col-12 col-sm-6">
+            <div class="ds-stage-row" id="stage-row-5">
+              <span class="ds-stage-icon"><i class="bi bi-volume-up" aria-hidden="true"></i></span>
+              <div class="flex-grow-1">
+                <div class="fw-semibold small">5. Speech generation</div>
+                <div class="text-muted-custom x-small">Synthesizing dubbed dialogue</div>
+              </div>
+              <span class="badge-status-pending stage-pill">Pending</span>
+            </div>
+          </div>
+
+          <div class="col-12 col-sm-6">
+            <div class="ds-stage-row" id="stage-row-6">
+              <span class="ds-stage-icon"><i class="bi bi-people" aria-hidden="true"></i></span>
+              <div class="flex-grow-1">
+                <div class="fw-semibold small">6. Speaker identification</div>
+                <div class="text-muted-custom x-small">Voice routing when enabled</div>
+              </div>
+              <span class="badge-status-pending stage-pill">Pending</span>
+            </div>
+          </div>
+
+          <div class="col-12 col-sm-6">
+            <div class="ds-stage-row" id="stage-row-7">
+              <span class="ds-stage-icon"><i class="bi bi-stopwatch" aria-hidden="true"></i></span>
+              <div class="flex-grow-1">
+                <div class="fw-semibold small">7. Pause alignment</div>
+                <div class="text-muted-custom x-small">Matching natural timing</div>
+              </div>
+              <span class="badge-status-pending stage-pill">Pending</span>
+            </div>
+          </div>
+
+          <div class="col-12 col-sm-6">
+            <div class="ds-stage-row" id="stage-row-8">
+              <span class="ds-stage-icon"><i class="bi bi-person-video2" aria-hidden="true"></i></span>
+              <div class="flex-grow-1">
+                <div class="fw-semibold small">8. Lip synchronization</div>
+                <div class="text-muted-custom x-small">Aligning speech with visuals</div>
+              </div>
+              <span class="badge-status-pending stage-pill">Pending</span>
+            </div>
+          </div>
+
+          <div class="col-12">
+            <div class="ds-stage-row" id="stage-row-9">
+              <span class="ds-stage-icon"><i class="bi bi-film" aria-hidden="true"></i></span>
+              <div class="flex-grow-1">
+                <div class="fw-semibold small">9. Final video generation</div>
+                <div class="text-muted-custom x-small">Assembling &amp; verifying finished MP4</div>
+              </div>
+              <span class="badge-status-pending stage-pill">Pending</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Long-Video Segmentation Progress (Real Backend Counts Only) -->
+        <div
+          id="segmentProgressContainer"
+          class="p-3 surface-inset mb-3 {% if not job.is_segmented and (job.segment_count or 1) <= 1 %}d-none{% endif %}"
+        >
+          <div class="d-flex align-items-center justify-content-between">
+            <span class="small fw-bold">Video Parts Progress</span>
+            <span class="badge ds-badge-primary small" id="segmentCountBadge">
+              {{ job.completed_segments or 0 }} of {{ job.segment_count or 1 }} parts completed
+            </span>
+          </div>
+        </div>
+
+        <!-- Safe Failure Alert -->
+        <div id="errorAlertBox" class="alert alert-danger mt-3 mb-0 py-3 {{ 'd-none' if st_lower != 'failed' else '' }}">
+          <div class="d-flex align-items-start gap-2">
+            <i class="bi bi-exclamation-octagon-fill fs-5 mt-1" aria-hidden="true"></i>
+            <div>
+              <strong>Processing Failed:</strong>
+              <p class="mb-2 small" id="errorMessageText">{{ job.error_message | safe_user_error }}</p>
+              <div class="d-flex flex-wrap gap-2">
+                <a href="{{ url_for('dubbing.upload_page') }}" class="btn btn-secondary-custom btn-sm">
+                  <i class="bi bi-arrow-repeat" aria-hidden="true"></i>Try Another Video
+                </a>
+                {% if current_user.is_authenticated %}
+                <a href="{{ url_for('auth.dashboard') }}" class="btn btn-secondary-custom btn-sm">
+                  Dashboard
+                </a>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Completion Alert -->
+        <div id="successAlertBox" class="alert alert-success mt-3 mb-0 py-3 {{ 'd-none' if st_lower != 'completed' else '' }}">
+          <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
+            <div class="d-flex align-items-center gap-2">
+              <i class="bi bi-check2-circle fs-3 text-success" aria-hidden="true"></i>
+              <div>
+                <strong class="d-block">Your dubbed video is ready.</strong>
+                <span class="small text-muted-custom">Preview the output or download the MP4 file.</span>
+              </div>
+            </div>
+            <div class="d-flex flex-wrap gap-2">
+              <a
+                id="resultPreviewBtn"
+                href="{{ url_for('dubbing.result_page', job_id=job.id) }}"
+                class="btn btn-secondary-custom btn-sm"
+              >
+                <i class="bi bi-play-circle" aria-hidden="true"></i>Preview Result
+              </a>
+              <a
+                id="resultDownloadBtn"
+                href="{{ url_for('dubbing.download_output', job_id=job.id) }}"
+                class="btn btn-primary-custom btn-sm {{ 'd-none' if not has_file else '' }}"
+              >
+                <i class="bi bi-download" aria-hidden="true"></i>Download MP4
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Column: Job Summary -->
+    <div class="col-lg-4">
+      <div class="glass-card p-4 mb-4">
+        <h2 class="h6 fw-bold mb-3">
+          <i class="bi bi-film brand-accent-text me-2" aria-hidden="true"></i>Video Details
+        </h2>
+        <ul class="list-unstyled small mb-0">
+          <li class="d-flex justify-content-between py-2 border-bottom" style="border-color: var(--border-color) !important;">
+            <span class="text-muted-custom">Original File</span>
+            <span class="fw-semibold text-truncate ms-2" style="max-width: 170px;">{{ job.original_filename }}</span>
+          </li>
+          <li class="d-flex justify-content-between py-2 border-bottom" style="border-color: var(--border-color) !important;">
+            <span class="text-muted-custom">Source Language</span>
+            <span class="fw-semibold">English</span>
+          </li>
+          <li class="d-flex justify-content-between py-2 border-bottom" style="border-color: var(--border-color) !important;">
+            <span class="text-muted-custom">Target Language</span>
+            <span class="brand-accent-text fw-semibold">
+              {{ 'Hindi (हिंदी)' if job.target_language == 'hi' else 'Kannada (ಕನ್ನಡ)' }}
+            </span>
+          </li>
+          <li class="d-flex justify-content-between py-2 border-bottom" style="border-color: var(--border-color) !important;">
+            <span class="text-muted-custom">Video Quality</span>
+            <span class="fw-semibold text-capitalize">{{ job.quality_profile or 'Standard' }}</span>
+          </li>
+          <li class="d-flex justify-content-between py-2 border-bottom" style="border-color: var(--border-color) !important;">
+            <span class="text-muted-custom">Video Duration</span>
+            <span class="fw-semibold">{{ duration_mmss if duration_mmss is defined else '—' }}</span>
+          </li>
+          <li class="d-flex justify-content-between py-2 border-bottom" style="border-color: var(--border-color) !important;">
+            <span class="text-muted-custom">File Size</span>
+            <span class="fw-semibold">
+              {{ (job.file_size_bytes / (1024*1024))|round(2) if job.file_size_bytes else '0.0' }} MB
+            </span>
+          </li>
+          <li class="d-flex justify-content-between py-2">
+            <span class="text-muted-custom">Submitted (IST)</span>
+            <span class="fw-semibold">{{ job.created_at | format_ist }}</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="glass-card p-3">
+        <a href="{{ url_for('dubbing.upload_page') }}" class="btn btn-secondary-custom btn-sm w-100 mb-2">
+          <i class="bi bi-plus-lg" aria-hidden="true"></i>Start Another Dubbing Job
+        </a>
+        {% if current_user.is_authenticated %}
+        <a href="{{ url_for('auth.dashboard') }}" class="btn btn-secondary-custom btn-sm w-100 mb-2">
+          <i class="bi bi-grid-1x2" aria-hidden="true"></i>Return to Dashboard
+        </a>
+        <a href="{{ url_for('dubbing.history_page') }}" class="btn btn-secondary-custom btn-sm w-100">
+          <i class="bi bi-clock-history" aria-hidden="true"></i>View Processing History
+        </a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var jobId = {{ job.id|tojson }};
+  var isFinished = {{ 'true' if st_lower in ('completed', 'failed') else 'false' }};
+  var timerElement = document.getElementById("elapsedTimer");
+  var refreshBtn = document.getElementById("refreshStatusBtn");
+  var startTime = Date.now();
+  var timerInterval = null;
+  var pollInterval = null;
+
+  if (!isFinished) {
+    timerInterval = setInterval(function () {
+      var elapsed = Math.floor((Date.now() - startTime) / 1000);
+      var mins = String(Math.floor(elapsed / 60)).padStart(2, "0");
+      var secs = String(elapsed % 60).padStart(2, "0");
+      if (timerElement) timerElement.textContent = mins + ":" + secs;
+    }, 1000);
+  }
+
+  // Map backend pipeline enum states cleanly to the 9 customer-facing stages
+  function mapStatusToStageIndex(rawStatus) {
+    var s = (rawStatus || "PENDING").toUpperCase().replace(/^STAGE_/, "");
+    if (s === "COMPLETED") return { idx: 10, label: "Your dubbed video is ready." };
+    if (s === "FAILED") return { idx: 0, label: "Processing Failed" };
+    if (["PENDING", "QUEUED", "UPLOADING", "DOWNLOADING_URL", "CHECKING_LENGTH"].indexOf(s) !== -1) {
+      return { idx: 1, label: "1. Video upload" };
+    }
+    if (s === "EXTRACTING_AUDIO") return { idx: 2, label: "2. Audio extraction" };
+    if (s === "TRANSCRIBING") return { idx: 3, label: "3. Speech recognition" };
+    if (s === "TRANSLATING") return { idx: 4, label: "4. Translation" };
+    if (["GENERATING_SPEECH", "SYNTHESIZING_SPEECH"].indexOf(s) !== -1) {
+      return { idx: 5, label: "5. Speech generation" };
+    }
+    if (["DETECTING_SPEAKERS", "CLASSIFYING_SPEAKERS"].indexOf(s) !== -1) {
+      return { idx: 6, label: "6. Speaker identification" };
+    }
+    if (["DETECTING_PAUSES", "ALIGNING_PAUSES", "ALIGNING_AUDIO", "TIMING_ADJUSTMENT"].indexOf(s) !== -1) {
+      return { idx: 7, label: "7. Pause alignment" };
+    }
+    if (["LIP_SYNC", "MERGING_LIPSYNC"].indexOf(s) !== -1) {
+      return { idx: 8, label: "8. Lip synchronization" };
+    }
+    if (s === "FINALIZING") return { idx: 9, label: "9. Final video generation" };
+    return { idx: 1, label: "Processing your video" };
+  }
+
+  var initialSnapshot = {{ (stage_snapshot if stage_snapshot is defined else None)|tojson }};
+
+  function applyStagePill(row, pill, state) {
+    row.classList.remove("is-done", "is-active", "is-failed");
+    if (state === "completed") {
+      row.classList.add("is-done");
+      if (pill) {
+        pill.className = "badge-status-ready stage-pill";
+        pill.textContent = "Completed";
+      }
+    } else if (state === "active") {
+      row.classList.add("is-active");
+      if (pill) {
+        pill.className = "badge-status-processing stage-pill";
+        pill.textContent = "Active";
+      }
+    } else if (state === "failed") {
+      row.classList.add("is-failed");
+      if (pill) {
+        pill.className = "badge-status-failed stage-pill";
+        pill.textContent = "Failed";
+      }
+    } else if (state === "stopped") {
+      if (pill) {
+        pill.className = "badge-status-pending stage-pill";
+        pill.textContent = "Stopped";
+      }
+    } else {
+      if (pill) {
+        pill.className = "badge-status-pending stage-pill";
+        pill.textContent = "Pending";
+      }
+    }
+  }
+
+  function updateStageRows(rawStatus, snapshot) {
+    var stage1Sub = document.getElementById("stage-1-substatus");
+    if (snapshot && snapshot.stages) {
+      if (stage1Sub && snapshot.stage1_substatus) {
+        stage1Sub.textContent = snapshot.stage1_substatus;
+      }
+      for (var k = 1; k <= 9; k++) {
+        var sRow = document.getElementById("stage-row-" + k);
+        if (!sRow) continue;
+        var sPill = sRow.querySelector(".stage-pill");
+        applyStagePill(sRow, sPill, snapshot.stages[String(k)] || "pending");
+      }
+      if ((rawStatus || "").toUpperCase() === "FAILED" && snapshot.failed_stage_label) {
+        var heading = document.getElementById("currentStageText");
+        if (heading) heading.textContent = "Failed at " + snapshot.failed_stage_label;
+      }
+      return;
+    }
+
+    var sUpper = (rawStatus || "").toUpperCase();
+    var info = mapStatusToStageIndex(rawStatus);
+    var isCompleted = sUpper === "COMPLETED";
+    var isFailed = sUpper === "FAILED";
+
+    for (var i = 1; i <= 9; i++) {
+      var row = document.getElementById("stage-row-" + i);
+      if (!row) continue;
+      var pill = row.querySelector(".stage-pill");
+      if (isCompleted || (!isFailed && i < info.idx)) {
+        applyStagePill(row, pill, "completed");
+      } else if (isFailed) {
+        applyStagePill(row, pill, i === 1 ? "failed" : "stopped");
+      } else if (i === info.idx) {
+        applyStagePill(row, pill, "active");
+      } else {
+        applyStagePill(row, pill, "pending");
+      }
+    }
+  }
+
+  function applyJobSnapshot(jobData) {
+    var sUpper = (jobData.status || "").toUpperCase();
+    var info = mapStatusToStageIndex(jobData.status);
+    var stageText = document.getElementById("currentStageText");
+    if (stageText) stageText.textContent = info.label;
+
+    if (typeof jobData.progress === "number") {
+      var prog = Math.max(0, Math.min(100, jobData.progress));
+      if (sUpper !== "COMPLETED" && prog >= 100) prog = 99;
+      var badge = document.getElementById("progressBadge");
+      var bar = document.getElementById("progressBarFill");
+      if (badge) badge.textContent = prog + "%";
+      if (bar) {
+        bar.style.width = prog + "%";
+        bar.setAttribute("aria-valuenow", String(prog));
+      }
+    }
+
+    if (jobData.is_segmented || (jobData.segment_count && jobData.segment_count > 1)) {
+      var segBox = document.getElementById("segmentProgressContainer");
+      var segBadge = document.getElementById("segmentCountBadge");
+      if (segBox) segBox.classList.remove("d-none");
+      if (segBadge) {
+        segBadge.textContent = (jobData.completed_segments || 0) + " of " + (jobData.segment_count || 1) + " parts completed";
+      }
+    }
+
+    updateStageRows(jobData.status, jobData.stage_snapshot || null);
+  }
+
+  function finalizeUI(statusUpper, jobData) {
+    if (isFinished) return;
+    isFinished = true;
+    if (timerInterval) clearInterval(timerInterval);
+    if (pollInterval) clearInterval(pollInterval);
+    if (refreshBtn) refreshBtn.classList.add("d-none");
+
+    document.getElementById("stageSpinner")?.classList.add("d-none");
+
+    if (statusUpper === "COMPLETED") {
+      document.getElementById("stageIconSuccess")?.classList.remove("d-none");
+      var badge = document.getElementById("progressBadge");
+      if (badge) {
+        badge.className = "badge-status-ready";
+        badge.textContent = "100%";
+      }
+      var bar = document.getElementById("progressBarFill");
+      if (bar) {
+        bar.className = "progress-bar bg-success";
+        bar.style.width = "100%";
+        bar.setAttribute("aria-valuenow", "100");
+      }
+      document.getElementById("currentStageText").textContent = "Your dubbed video is ready.";
+      document.getElementById("successAlertBox")?.classList.remove("d-none");
+      var dlBtn = document.getElementById("resultDownloadBtn");
+      if (dlBtn) {
+        if (jobData && jobData.output_video_url) {
+          dlBtn.classList.remove("d-none");
+        } else {
+          dlBtn.classList.add("d-none");
+        }
+      }
+      updateStageRows("COMPLETED", (jobData && jobData.stage_snapshot) || null);
+    } else {
+      document.getElementById("stageIconFailed")?.classList.remove("d-none");
+      var fBadge = document.getElementById("progressBadge");
+      if (fBadge) fBadge.className = "badge-status-failed";
+      var fBar = document.getElementById("progressBarFill");
+      if (fBar) fBar.className = "progress-bar bg-danger";
+      var failedLabel = (jobData && jobData.stage_snapshot && jobData.stage_snapshot.failed_stage_label) || "";
+      document.getElementById("currentStageText").textContent = failedLabel ? ("Failed at " + failedLabel) : "Processing Failed";
+      document.getElementById("errorAlertBox")?.classList.remove("d-none");
+      var errText = document.getElementById("errorMessageText");
+      if (errText) {
+        var raw = (jobData && jobData.error_message) || "";
+        errText.textContent = window.DubSyncUI ? window.DubSyncUI.sanitizeUserError(raw) : raw;
+      }
+      updateStageRows("FAILED", (jobData && jobData.stage_snapshot) || null);
+    }
+  }
+
+  function pollJobStatus() {
+    if (isFinished) return;
+    fetch("/api/jobs/" + encodeURIComponent(jobId) + "/status")
+      .then(function (res) { return res.json(); })
+      .then(function (data) {
+        if (!data || !data.success || !data.job) return;
+        var j = data.job;
+        applyJobSnapshot(j);
+        var sUpper = (j.status || "").toUpperCase();
+        if (sUpper === "COMPLETED" || sUpper === "FAILED") {
+          finalizeUI(sUpper, j);
+        }
+      })
+      .catch(function () {});
+  }
+
+  if (refreshBtn) {
+    refreshBtn.addEventListener("click", pollJobStatus);
+  }
+
+  updateStageRows({{ job.status|tojson }}, initialSnapshot);
+  if (!isFinished) {
+    pollInterval = setInterval(pollJobStatus, 2500);
+  }
+});
+</script>
+{% endblock %}

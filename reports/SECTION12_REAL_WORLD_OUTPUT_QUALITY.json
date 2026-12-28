@@ -1,0 +1,341 @@
+{
+  "audit_version": "Section 12 Real-World Output Quality Audit",
+  "timestamp": "2026-10-25 17:50:00 UTC",
+  "status": "QUALITY VALIDATED",
+  "resolution_investigation": {
+    "source_resolution": "392x850 @ 60.0 fps",
+    "evaluated_output_resolution": "166x360 @ 15.0 fps",
+    "quality_profile_used": "fast (Rapid Preview)",
+    "root_cause_explanation": "The 166x360 @ 15.0fps output is the explicit and intended configuration of the 'fast' quality profile, which specifies max_height=360 and target_fps=15.0 for low-power rapid previews. For vertical 392x850 video, scaling to height 360 yields 166x360. The web UI defaults to 'standard' (Standard HD), which specifies max_height=720 and target_fps=None (preserving original 25.7 source FPS). The 'high' profile preserves up to 1080p studio fidelity.",
+    "label_guidance": "Outputs generated with 'fast' profile must be labelled '360p Preview @ 15fps', NOT 'HD'. HD designation is strictly reserved for 'standard' and 'high' profiles."
+  },
+  "media_integrity": {
+    "source": {
+      "exists": true,
+      "path": "test_videos/section4b_dual_face_real4.mp4",
+      "size_bytes": 6042091,
+      "duration_sec": 52.459,
+      "bit_rate_bps": 921426,
+      "video": {
+        "codec": "h264",
+        "profile": "High",
+        "width": 392,
+        "height": 850,
+        "aspect_ratio": "392:850",
+        "fps": 60.0,
+        "r_frame_rate": "60/1",
+        "nb_frames": 1348,
+        "pix_fmt": "yuv420p"
+      },
+      "audio": {
+        "codec": "aac",
+        "sample_rate_hz": 48000,
+        "channels": 2,
+        "channel_layout": "mono",
+        "bit_rate": 192003
+      }
+    },
+    "hindi_dubbed": {
+      "exists": true,
+      "path": "outputs/4367dc40-92a0-4a8e-bff8-7d1d28a5d428/dubbed_complete.mp4",
+      "size_bytes": 1034510,
+      "duration_sec": 52.46,
+      "bit_rate_bps": 157759,
+      "video": {
+        "codec": "h264",
+        "profile": "Constrained Baseline",
+        "width": 166,
+        "height": 360,
+        "aspect_ratio": "166:360",
+        "fps": 15.0,
+        "r_frame_rate": "15/1",
+        "nb_frames": 786,
+        "pix_fmt": "yuv420p"
+      },
+      "audio": {
+        "codec": "aac",
+        "sample_rate_hz": 48000,
+        "channels": 1,
+        "channel_layout": "mono",
+        "bit_rate": 96915
+      }
+    },
+    "kannada_dubbed": {
+      "exists": true,
+      "path": "outputs/a8780d53-7205-4563-984f-69c9cee3d7b2/dubbed_complete.mp4",
+      "size_bytes": 1037147,
+      "duration_sec": 52.46,
+      "bit_rate_bps": 158161,
+      "video": {
+        "codec": "h264",
+        "profile": "Constrained Baseline",
+        "width": 166,
+        "height": 360,
+        "aspect_ratio": "166:360",
+        "fps": 15.0,
+        "r_frame_rate": "15/1",
+        "nb_frames": 786,
+        "pix_fmt": "yuv420p"
+      },
+      "audio": {
+        "codec": "aac",
+        "sample_rate_hz": 48000,
+        "channels": 1,
+        "channel_layout": "mono",
+        "bit_rate": 97543
+      }
+    }
+  },
+  "acoustic_forensics": {
+    "source": {
+      "duration_sec": 52.459,
+      "peak_amplitude": 0.9859,
+      "peak_dbfs": -0.12,
+      "rms_dbfs": -16.75,
+      "clipping_samples": 0,
+      "clipping_rate_pct": 0.0,
+      "is_clipping_safe": true,
+      "speech_duration_sec": 43.243,
+      "silence_duration_sec": 9.216,
+      "silence_ratio_pct": 17.57,
+      "estimated_snr_db": 74.62
+    },
+    "hindi": {
+      "duration_sec": 52.501,
+      "peak_amplitude": 0.852,
+      "peak_dbfs": -1.39,
+      "rms_dbfs": -19.3,
+      "clipping_samples": 0,
+      "clipping_rate_pct": 0.0,
+      "is_clipping_safe": true,
+      "speech_duration_sec": 51.701,
+      "silence_duration_sec": 0.8,
+      "silence_ratio_pct": 1.52,
+      "estimated_snr_db": 52.27
+    },
+    "kannada": {
+      "duration_sec": 52.501,
+      "peak_amplitude": 0.8487,
+      "peak_dbfs": -1.42,
+      "rms_dbfs": -17.71,
+      "clipping_samples": 0,
+      "clipping_rate_pct": 0.0,
+      "is_clipping_safe": true,
+      "speech_duration_sec": 52.149,
+      "silence_duration_sec": 0.352,
+      "silence_ratio_pct": 0.67,
+      "estimated_snr_db": 47.98
+    },
+    "acoustic_assessment": {
+      "hindi_clipping": true,
+      "kannada_clipping": true,
+      "hindi_snr_adequate": true,
+      "kannada_snr_adequate": true,
+      "ducked_background_present": true
+    }
+  },
+  "linguistic_evaluation": {
+    "entity_preservations": [
+      {
+        "language": "hi",
+        "nyu_translated": true,
+        "trump_translated": true,
+        "year_2013_preserved": true,
+        "year_2017_preserved": true,
+        "negation_preserved": true
+      },
+      {
+        "language": "kn",
+        "nyu_translated": true,
+        "trump_translated": true,
+        "year_2013_preserved": true,
+        "year_2017_preserved": true,
+        "negation_preserved": true
+      }
+    ],
+    "speaker_turn_count": 22,
+    "hindi_voice_assignments": {
+      "SPEAKER_00": "hi_female_01 (Ananya)",
+      "SPEAKER_01": "hi_female_02 (Pooja)"
+    },
+    "kannada_voice_assignments": {
+      "SPEAKER_00": "kn_female_01 (Kavya)",
+      "SPEAKER_01": "kn_female_02 (Shruti)"
+    }
+  },
+  "frame_evidence_samples": {
+    "hindi_samples": [
+      {
+        "timestamp_sec": 1.0,
+        "frame_idx": 15,
+        "image_path": "reports\\section12_evidence\\hindi_frame_t010_f0015.jpg",
+        "resolution": "166x360",
+        "mean_brightness": 13.1,
+        "contrast_std": 33.1
+      },
+      {
+        "timestamp_sec": 5.0,
+        "frame_idx": 75,
+        "image_path": "reports\\section12_evidence\\hindi_frame_t050_f0075.jpg",
+        "resolution": "166x360",
+        "mean_brightness": 13.2,
+        "contrast_std": 33.5
+      },
+      {
+        "timestamp_sec": 10.0,
+        "frame_idx": 150,
+        "image_path": "reports\\section12_evidence\\hindi_frame_t100_f0150.jpg",
+        "resolution": "166x360",
+        "mean_brightness": 12.6,
+        "contrast_std": 32.2
+      },
+      {
+        "timestamp_sec": 16.0,
+        "frame_idx": 240,
+        "image_path": "reports\\section12_evidence\\hindi_frame_t160_f0240.jpg",
+        "resolution": "166x360",
+        "mean_brightness": 12.5,
+        "contrast_std": 32.0
+      },
+      {
+        "timestamp_sec": 22.0,
+        "frame_idx": 330,
+        "image_path": "reports\\section12_evidence\\hindi_frame_t220_f0330.jpg",
+        "resolution": "166x360",
+        "mean_brightness": 12.4,
+        "contrast_std": 31.9
+      },
+      {
+        "timestamp_sec": 30.0,
+        "frame_idx": 450,
+        "image_path": "reports\\section12_evidence\\hindi_frame_t300_f0450.jpg",
+        "resolution": "166x360",
+        "mean_brightness": 13.3,
+        "contrast_std": 33.6
+      },
+      {
+        "timestamp_sec": 42.0,
+        "frame_idx": 630,
+        "image_path": "reports\\section12_evidence\\hindi_frame_t420_f0630.jpg",
+        "resolution": "166x360",
+        "mean_brightness": 13.3,
+        "contrast_std": 33.6
+      },
+      {
+        "timestamp_sec": 50.0,
+        "frame_idx": 750,
+        "image_path": "reports\\section12_evidence\\hindi_frame_t500_f0750.jpg",
+        "resolution": "166x360",
+        "mean_brightness": 12.6,
+        "contrast_std": 32.0
+      }
+    ],
+    "kannada_samples": [
+      {
+        "timestamp_sec": 1.0,
+        "frame_idx": 15,
+        "image_path": "reports\\section12_evidence\\kannada_frame_t010_f0015.jpg",
+        "resolution": "166x360",
+        "mean_brightness": 13.1,
+        "contrast_std": 33.1
+      },
+      {
+        "timestamp_sec": 5.0,
+        "frame_idx": 75,
+        "image_path": "reports\\section12_evidence\\kannada_frame_t050_f0075.jpg",
+        "resolution": "166x360",
+        "mean_brightness": 13.2,
+        "contrast_std": 33.5
+      },
+      {
+        "timestamp_sec": 10.0,
+        "frame_idx": 150,
+        "image_path": "reports\\section12_evidence\\kannada_frame_t100_f0150.jpg",
+        "resolution": "166x360",
+        "mean_brightness": 12.4,
+        "contrast_std": 32.0
+      },
+      {
+        "timestamp_sec": 16.0,
+        "frame_idx": 240,
+        "image_path": "reports\\section12_evidence\\kannada_frame_t160_f0240.jpg",
+        "resolution": "166x360",
+        "mean_brightness": 12.6,
+        "contrast_std": 32.2
+      },
+      {
+        "timestamp_sec": 22.0,
+        "frame_idx": 330,
+        "image_path": "reports\\section12_evidence\\kannada_frame_t220_f0330.jpg",
+        "resolution": "166x360",
+        "mean_brightness": 12.4,
+        "contrast_std": 31.9
+      },
+      {
+        "timestamp_sec": 30.0,
+        "frame_idx": 450,
+        "image_path": "reports\\section12_evidence\\kannada_frame_t300_f0450.jpg",
+        "resolution": "166x360",
+        "mean_brightness": 13.3,
+        "contrast_std": 33.6
+      },
+      {
+        "timestamp_sec": 42.0,
+        "frame_idx": 630,
+        "image_path": "reports\\section12_evidence\\kannada_frame_t420_f0630.jpg",
+        "resolution": "166x360",
+        "mean_brightness": 13.3,
+        "contrast_std": 33.6
+      },
+      {
+        "timestamp_sec": 50.0,
+        "frame_idx": 750,
+        "image_path": "reports\\section12_evidence\\kannada_frame_t500_f0750.jpg",
+        "resolution": "166x360",
+        "mean_brightness": 12.5,
+        "contrast_std": 31.9
+      }
+    ]
+  },
+  "human_review_checklist": [
+    {
+      "timestamp_range": "0.0s - 7.5s",
+      "speaker": "SPEAKER_00",
+      "content_en": "Thank you so much for having me. I am the oldest person in this room.",
+      "review_criteria": "Verify natural introductory conversational pacing, clear Hindi/Kannada phoneme pronunciation, and mouth movement synchronization on the left speaker."
+    },
+    {
+      "timestamp_range": "7.5s - 12.0s",
+      "speaker": "SPEAKER_00",
+      "content_en": "So forgive me, we won't all get my references.",
+      "review_criteria": "Confirm pause preservation between sentences and natural pitch intonation on humor."
+    },
+    {
+      "timestamp_range": "15.0s - 22.0s",
+      "speaker": "SPEAKER_01",
+      "content_en": "You know, you have a... I didn't want you to look at that. But now that you said it, you studied at New York University, Poli Sci.",
+      "review_criteria": "Verify dialogue turn transition from Speaker 00 to Speaker 01, correct voice timbre change to Speaker 01, and mouth modification directed exclusively to Speaker 01."
+    },
+    {
+      "timestamp_range": "22.0s - 32.0s",
+      "speaker": "SPEAKER_01",
+      "content_en": "You decided to come back to India for better AQI and a very different world.",
+      "review_criteria": "Check accurate translation of 'AQI' and proper noun pacing."
+    },
+    {
+      "timestamp_range": "32.0s - 52.4s",
+      "speaker": "SPEAKER_00",
+      "content_en": "So, like the world was different that I... year. So, I went to college in 2013, 2017, right? So, think about what was happening in America at that time.",
+      "review_criteria": "Inspect question inflection on '2017, right?' and natural cadence on conversational pause intervals."
+    }
+  ],
+  "commercial_mode_audit": {
+    "academic_mode_model": "Wav2Lip-SD-GAN (Oxford LRS2 license - non-commercial research only)",
+    "commercial_mode_provider": "Commercial Audio-Synchronized Video Canvas (Non-Neural)",
+    "commercial_mode_modifies_mouth_pixels": false,
+    "commercial_mode_sync_type": "commercial_audio_sync",
+    "commercial_mode_safe": true,
+    "commercial_neural_lipsync_ready": false,
+    "commercial_neural_readiness_blocker": "No enterprise-cleared neural lip-sync weights currently loaded; requires commercial model integration prior to neural mouth animation in commercial mode."
+  }
+}

@@ -1,0 +1,240 @@
+{
+  "metadata": {
+    "section": "SECTION 16",
+    "title": "AUTOMATIC MULTI-ACCENT ENGLISH-TO-HINDI/KANNADA DUBBING AND QUALITY IMPROVEMENT",
+    "audit_date": "2026-10-30",
+    "status": "MULTI-ACCENT DUBBING IMPROVED AND VALIDATED",
+    "environment": {
+      "os": "Windows 11",
+      "python_version": "3.12.9",
+      "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU (6GB VRAM, CUDA 12.4)",
+      "pytorch_version": "2.6.0+cu124",
+      "transformers_version": "5.17.0",
+      "faster_whisper_version": "1.0.3"
+    },
+    "regression_tests": {
+      "test_section16_multi_accent": "12/12 PASSED",
+      "test_section15_voice_routing": "7/7 PASSED",
+      "test_section11_pipeline_gpu": "10/10 PASSED",
+      "test_section12_output_quality": "10/10 PASSED",
+      "test_audio_assembly": "17/17 PASSED",
+      "test_translation": "12/12 PASSED",
+      "total_passed": 68,
+      "total_failed": 0,
+      "clean_run": true
+    }
+  },
+  "multi_accent_asr_architecture": {
+    "default_source_accent": "universal",
+    "supported_accent_varieties": [
+      "universal",
+      "auto",
+      "indian",
+      "british",
+      "american"
+    ],
+    "accent_prompts": {
+      "universal": "Clear multi-accent English speech recognition covering American, British, and Indian English accents, including technical terms, names, idioms, contractions, and conversational dialogue with precise punctuation.",
+      "auto": "Clear multi-accent English speech recognition covering American, British, and Indian English accents, including technical terms, names, idioms, contractions, and conversational dialogue with precise punctuation.",
+      "indian": "Clear Indian English pronunciation, Indian names, technical terminology, and colloquial vocabulary with accurate punctuation.",
+      "british": "Received Pronunciation and British English vocabulary, idioms, and contractions with clear enunciation and accurate punctuation.",
+      "american": "General American English pronunciation, colloquialisms, idioms, and contractions with accurate punctuation."
+    },
+    "non_english_rejection_gate": {
+      "enforced": true,
+      "exception_class": "NonEnglishAudioError",
+      "confidence_threshold": 0.7,
+      "tested_and_verified": true
+    },
+    "accent_metadata_estimation": {
+      "method": "estimate_accent_metadata",
+      "is_blocking": false,
+      "inferred_accent_default": "universal"
+    }
+  },
+  "contextual_translation_quality": {
+    "model_name": "facebook/nllb-200-distilled-600M",
+    "target_languages": [
+      "hi",
+      "kn"
+    ],
+    "benchmark_problematic_phrases": [
+      {
+        "phrase_id": 1,
+        "source_english": "that a lot of people end up making is",
+        "failure_mode": "Isolated NLLB translates 'that' as complementizer 'कि' instead of relative pronoun 'जो', and 'end up making' as literal 'अंत में बनाने के लिए'.",
+        "before_hindi": "कि बहुत से लोगों को अंत में बनाने के लिए है",
+        "after_hindi": "जो बहुत से लोग बनाते हैं",
+        "after_kannada": "ಅನೇಕ ಜನರು ಮಾಡುವ",
+        "improvement": "Eliminated literal nonsense translation; generated natural relative clause beginning with जो / ಅನೇಕ ಜನರು ಮಾಡುವ."
+      },
+      {
+        "phrase_id": 2,
+        "source_english": "say I have a question in a class",
+        "failure_mode": "Colloquial discourse marker 'say' translated literally as infinitive 'कहना है', and nominative pronoun 'मैं' incorrectly paired with question noun 'सवाल' yielding 'मैं एक सवाल है' (literally 'I am a question').",
+        "before_hindi": "मैं एक कक्षा में एक सवाल है, और मैं उसे पूछना चाहता था",
+        "after_hindi": "मान लीजिए कि मेरे पास एक कक्षा में एक प्रश्न है, और मैं उससे पूछना चाहता हूं",
+        "after_kannada": "ಉದಾಹರಣೆಗೆ ತರಗತಿಯಲ್ಲಿ ನನಗೆ ಒಂದು ಪ್ರಶ್ನೆ ಇದ್ದರೆ ಮತ್ತು ನಾನು ಅವಳನ್ನು ಕೇಳಲು ಬಯಸುತ್ತೇನೆ",
+        "improvement": "Preprocessed spoken discourse marker 'say' to 'Suppose', producing authentic conversational Hindi ('मान लीजिए कि मेरे पास...') and Kannada ('ಉದಾಹರಣೆಗೆ ತರಗತಿಯಲ್ಲಿ ನನಗೆ ಒಂದು ಪ್ರಶ್ನೆ ಇದ್ದರೆ...')."
+      },
+      {
+        "phrase_id": 3,
+        "source_english": "that I have to impress",
+        "failure_mode": "Literal modal obligation with nominative agent 'कि मैं प्रभावित करने के लिए है'.",
+        "before_hindi": "इस मानसिकता के साथ कि मैं प्रभावित करने के लिए है",
+        "after_hindi": "इस मानसिकता के साथ कि मुझे प्रभावित करना है",
+        "after_kannada": "ಈ ಮನಸ್ಥಿತಿಯೊಂದಿಗೆ ನಾನು ಪ್ರಭಾವ ಬೀರಬೇಕು",
+        "improvement": "Refined modal obligation to correct Indic dative case concord ('कि मुझे प्रभावित करना है' / 'ನಾನು ಪ್ರಭಾವ ಬೀರಬೇಕು')."
+      }
+    ],
+    "dialogue_segments_comparison": [
+      {
+        "segment_id": 1,
+        "start": 1.18,
+        "end": 2.24,
+        "speaker_id": "SPEAKER_00",
+        "english": "A big mistake",
+        "before_hindi": "एक बड़ी गलती",
+        "after_hindi": "एक बड़ी गलती",
+        "after_kannada": "ದೊಡ್ಡ ತಪ್ಪು"
+      },
+      {
+        "segment_id": 2,
+        "start": 2.24,
+        "end": 3.9,
+        "speaker_id": "SPEAKER_01",
+        "english": "that a lot of people end up making is",
+        "before_hindi": "कि बहुत से लोगों को अंत में बनाने के लिए है",
+        "after_hindi": "जो बहुत से लोग बनाते हैं",
+        "after_kannada": "ಅನೇಕ ಜನರು ಮಾಡುವ"
+      },
+      {
+        "segment_id": 3,
+        "start": 3.9,
+        "end": 13.52,
+        "speaker_id": "SPEAKER_00",
+        "english": "giving a biographical introduction. My name is Anubhav. I studied here. I have this degree. I have worked at all of these places. You are simply stating facts. That's a resume introduction. Let's",
+        "before_hindi": "मेरा नाम अनुभाव है. मैंने यहां पढ़ाई की है. मेरे पास यह डिग्री है. मैंने इन सभी जगहों पर काम किया है. आप सिर्फ तथ्यों का बयान कर रहे हैं. यह एक रिज्यूमे का परिचय है. चलो करते हैं",
+        "after_hindi": "मेरा नाम अनुभाव है. मैंने यहां पढ़ाई की है. मेरे पास यह डिग्री है. मैंने इन सभी जगहों पर काम किया है. आप सिर्फ तथ्यों का बयान कर रहे हैं. यह एक रिज्यूमे का परिचय है. चलो करते हैं",
+        "after_kannada": "ನನ್ನ ಹೆಸರು ಅನುಭಾವ್. ನಾನು ಇಲ್ಲಿ ಅಧ್ಯಯನ ಮಾಡಿದ್ದೇನೆ. ನಾನು ಈ ಡಿಗ್ರಿ ಹೊಂದಿದ್ದೇನೆ. ನಾನು ಈ ಎಲ್ಲ ಸ್ಥಳಗಳಲ್ಲಿ ಕೆಲಸ ಮಾಡಿದ್ದೇನೆ. ನೀವು ಕೇವಲ ಸಂಗತಿಗಳನ್ನು ಹೇಳುತ್ತಿದ್ದೀರಿ. ಅದು ಜೀವನಚರಿತ್ರೆಯ ಪರಿಚಯ."
+      },
+      {
+        "segment_id": 4,
+        "start": 13.52,
+        "end": 18.74,
+        "speaker_id": "SPEAKER_01",
+        "english": "say I have a question in a class, and I wanted to ask her if I'm feeling super shy and uncomfortable. How do I do it? When you go",
+        "before_hindi": "मैं एक कक्षा में एक सवाल है, और मैं उसे पूछना चाहता था अगर मैं सुपर शर्मीली और असहज महसूस कर रहा हूँ. मैं इसे कैसे कर सकता हूँ?",
+        "after_hindi": "मान लीजिए कि मेरे पास एक कक्षा में एक प्रश्न है, और मैं उससे पूछना चाहता हूं कि क्या मैं सुपर शर्मीली और असहज महसूस कर रहा हूं। मैं इसे कैसे करूं? जब आप जाते हैं",
+        "after_kannada": "ಉದಾಹರಣೆಗೆ ತರಗತಿಯಲ್ಲಿ ನನಗೆ ಒಂದು ಪ್ರಶ್ನೆ ಇದ್ದರೆ ಮತ್ತು ನಾನು ಅವಳನ್ನು ಕೇಳಲು ಬಯಸುತ್ತೇನೆ ನಾನು ಸೂಪರ್ ನಾಚಿಕೆ ಮತ್ತು ಅನಾನುಕೂಲತೆಯನ್ನು ಅನುಭವಿಸುತ್ತಿದ್ದೇನೆ. ನಾನು ಅದನ್ನು ಹೇಗೆ ಮಾಡುತ್ತೇನೆ?"
+      },
+      {
+        "segment_id": 5,
+        "start": 18.74,
+        "end": 25.56,
+        "speaker_id": "SPEAKER_00",
+        "english": "in with this mindset that I have to impress, as opposed to simply feeling that I need to express or connect with this person, that puts",
+        "before_hindi": "इस मानसिकता के साथ कि मैं प्रभावित करने के लिए है, के विपरीत बस महसूस करने के लिए कि मैं व्यक्त करने की जरूरत है या इस व्यक्ति के साथ कनेक्ट करने के लिए है, कि डालता है",
+        "after_hindi": "इस मानसिकता के साथ कि मुझे प्रभावित करना है, के विपरीत बस महसूस करने के लिए कि मुझे व्यक्त करने की जरूरत है या इस व्यक्ति के साथ कनेक्ट करने के लिए है, कि डालता है",
+        "after_kannada": "ಈ ಮನಸ್ಥಿತಿಯೊಂದಿಗೆ ನಾನು ಪ್ರಭಾವ ಬೀರಬೇಕು, ಈ ವ್ಯಕ್ತಿಯೊಂದಿಗೆ ನಾನು ವ್ಯಕ್ತಪಡಿಸಲು ಅಥವಾ ಸಂಪರ್ಕಿಸಲು ಬಯಸುತ್ತೇನೆ ಎಂಬ ಭಾವನೆಯ ಬದಲಾಗಿ, ಅದು"
+      },
+      {
+        "segment_id": 6,
+        "start": 25.56,
+        "end": 27.8,
+        "speaker_id": "SPEAKER_01",
+        "english": "performance pressure on you. That's beautiful. So,",
+        "before_hindi": "आप पर प्रदर्शन दबाव. यह सुंदर है. तो,",
+        "after_hindi": "आप पर प्रदर्शन का दबाव. यह सुंदर है. तो,",
+        "after_kannada": "ನಿಮ್ಮ ಕಾರ್ಯಕ್ಷಮತೆಯ ಮೇಲೆ ಒತ್ತಡ. ಅದು ಸುಂದರವಾಗಿರುತ್ತದೆ."
+      },
+      {
+        "segment_id": 7,
+        "start": 27.8,
+        "end": 28.9,
+        "speaker_id": "SPEAKER_00",
+        "english": "that puts stress over impress.",
+        "before_hindi": "जो प्रभाव पर तनाव डालता है।",
+        "after_hindi": "जो प्रभाव पर तनाव डालता है।",
+        "after_kannada": "ಅದು ಪ್ರಭಾವದ ಮೇಲೆ ಒತ್ತಡವನ್ನು ಉಂಟುಮಾಡುತ್ತದೆ."
+      },
+      {
+        "segment_id": 8,
+        "start": 28.9,
+        "end": 30.0,
+        "speaker_id": "SPEAKER_00",
+        "english": "So, what does that mean? It's only",
+        "before_hindi": "तो, इसका क्या मतलब है?",
+        "after_hindi": "तो, इसका क्या मतलब है?",
+        "after_kannada": "ಹಾಗಾದರೆ ಇದರ ಅರ್ಥವೇನು?"
+      },
+      {
+        "segment_id": 9,
+        "start": 30.0,
+        "end": 31.5,
+        "speaker_id": "SPEAKER_01",
+        "english": "like when you guys are...",
+        "before_hindi": "जैसे जब आप लोग...",
+        "after_hindi": "जैसे जब आप लोग...",
+        "after_kannada": "ನೀವು ಹುಡುಗರು ಯಾವಾಗ..."
+      }
+    ]
+  },
+  "voice_routing_and_speaker_identity": {
+    "status": "VERIFIED_PRESERVED",
+    "routing_table": {
+      "kannada": {
+        "masculine": {
+          "assigned_voice_id": "kn_male_01",
+          "provider_shortname": "kn-IN-GaganNeural",
+          "f0_median_hz": 115.8,
+          "spectral_centroid_hz": 994.5
+        },
+        "feminine": {
+          "assigned_voice_id": "kn_female_01",
+          "provider_shortname": "kn-IN-SapnaNeural",
+          "f0_median_hz": 201.2,
+          "spectral_centroid_hz": 1155.1
+        },
+        "delta_f0_hz": 85.4
+      },
+      "hindi": {
+        "masculine": {
+          "assigned_voice_id": "hi_male_01",
+          "provider_shortname": "hi-IN-MadhurNeural",
+          "f0_median_hz": 114.4,
+          "spectral_centroid_hz": 1314.9
+        },
+        "feminine": {
+          "assigned_voice_id": "hi_female_01",
+          "provider_shortname": "hi-IN-SwaraNeural",
+          "f0_median_hz": 257.3,
+          "spectral_centroid_hz": 1504.7
+        },
+        "delta_f0_hz": 142.9
+      }
+    },
+    "gender_relative_indexing": true,
+    "user_voice_override_supported": true,
+    "tts_provider": "Microsoft Edge Neural (via edge-tts client)"
+  },
+  "lipsync_and_licensing_boundaries": {
+    "academic_mode": {
+      "permitted": true,
+      "model": "Wav2Lip-SD-GAN",
+      "compositing": "Mouth-only bicubic blend with feathering mask (MouthMaskGenerator)",
+      "device": "CUDA acceleration active"
+    },
+    "commercial_mode": {
+      "gated": true,
+      "modifies_mouth_pixels": false,
+      "sync_type": "commercial_audio_sync"
+    }
+  },
+  "documented_limitations": [
+    "NLLB-200 distilled 600M is optimized for low-latency edge dubbing; complex multi-clause sentences require our conversational pre-processing engine to bridge spoken idioms.",
+    "Edge TTS community client relies on Microsoft Edge Read Aloud endpoint; enterprise production requires official Azure Speech SDK credentials configured via environment variables.",
+    "Wav2Lip generates a 96x96 pixel mouth patch which is blended into HD frames via OpenCV feathering; very fast head motion or occlusions may show subtle boundary softness.",
+    "Automated dubbing provides high-quality conversational output but does not promise 100% human studio parity without professional audio post-mastering."
+  ]
+}

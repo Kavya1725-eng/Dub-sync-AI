@@ -1,0 +1,1027 @@
+{% extends "base.html" %}
+
+{% block title %}New Dubbing — DubSync AI{% endblock %}
+
+{% block content %}
+<div class="container py-4 py-md-5">
+  <div class="row mb-4">
+    <div class="col-lg-8 mx-auto text-center">
+      <div class="ds-eyebrow mb-2">
+        <i class="bi bi-soundwave" aria-hidden="true"></i>
+        <span>SyncStudio Upload</span>
+      </div>
+      <h1 class="h2 fw-bold mb-2">
+        Start a <span class="brand-accent-text">New Dubbing</span> Project
+      </h1>
+      <p class="text-muted-custom small mb-0">
+        Upload an English video or import a supported link to generate a synchronized Hindi or Kannada dubbed video.
+      </p>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-lg-8 mx-auto">
+      <div class="glass-card p-3 p-sm-4 p-md-5">
+        <div id="uploadErrorAlert" class="alert alert-danger d-none mb-4 py-2 small" role="alert">
+          <i class="bi bi-exclamation-triangle-fill me-2" aria-hidden="true"></i>
+          <span id="uploadErrorText"></span>
+        </div>
+
+        <form id="dubbingForm" method="POST" action="{{ url_for('dubbing.upload_page') }}" enctype="multipart/form-data">
+          <input type="hidden" id="inputMode" name="input_mode" value="file" />
+          <input type="hidden" id="importedVideoId" name="import_id" value="" />
+          <input type="hidden" id="sourceLanguageInput" name="source_language" value="en" />
+          <input type="hidden" id="csrfTokenInput" name="csrf_token" value="{{ csrf_token() }}" />
+
+          <!-- Step 1: Video Input -->
+          <div class="mb-4">
+            <label class="form-label x-small text-uppercase fw-bold mb-2">
+              1. Select Video Source
+            </label>
+            <ul class="nav nav-pills nav-fill flex-nowrap mb-3 p-1 rounded-3" role="tablist">
+              <li class="nav-item" role="presentation">
+                <button
+                  class="nav-link active rounded-2 small py-2 px-2 text-nowrap"
+                  id="upload-tab-btn"
+                  data-bs-toggle="pill"
+                  data-bs-target="#upload-tab-pane"
+                  type="button"
+                  role="tab"
+                  aria-controls="upload-tab-pane"
+                  aria-selected="true"
+                >
+                  <i class="bi bi-cloud-arrow-up me-1" aria-hidden="true"></i>Upload File
+                </button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button
+                  class="nav-link rounded-2 small py-2 px-2 text-nowrap"
+                  id="url-tab-btn"
+                  data-bs-toggle="pill"
+                  data-bs-target="#url-tab-pane"
+                  type="button"
+                  role="tab"
+                  aria-controls="url-tab-pane"
+                  aria-selected="false"
+                >
+                  <i class="bi bi-link-45deg me-1" aria-hidden="true"></i>Import URL
+                </button>
+              </li>
+            </ul>
+
+            <div class="tab-content" id="inputTabContent">
+              <!-- Tab A: File Upload -->
+              <div class="tab-pane fade show active" id="upload-tab-pane" role="tabpanel" aria-labelledby="upload-tab-btn">
+                <div
+                  id="dropZone"
+                  class="upload-zone"
+                  onclick="document.getElementById('videoFileInput').click()"
+                  role="button"
+                  tabindex="0"
+                  aria-label="Upload English video file"
+                >
+                  <input
+                    type="file"
+                    id="videoFileInput"
+                    name="video"
+                    accept=".mp4,.mov,.webm,.mkv,.avi,video/mp4,video/quicktime,video/webm,video/x-matroska,video/x-msvideo"
+                    class="d-none"
+                  />
+
+                  <div id="dropZoneDefault">
+                    <div class="feature-icon-wrapper mx-auto mb-3">
+                      <i class="bi bi-cloud-arrow-up-fill" aria-hidden="true"></i>
+                    </div>
+                    <h2 class="h5 fw-bold mb-1">Drag and drop your English video here</h2>
+                    <p class="text-muted-custom small mb-2">
+                      Supported formats: <strong>MP4, MOV, WebM, MKV</strong> (AVI also supported)
+                    </p>
+                    <p class="text-muted-custom x-small mb-3">
+                      Maximum file size: <strong>{{ max_upload_label|default('8 GB') }}</strong> &bull;
+                      Maximum video duration: <strong>{{ max_duration_minutes|default(25) }} minutes</strong>
+                    </p>
+                    <button
+                      type="button"
+                      id="browseFilesBtn"
+                      class="btn btn-secondary-custom btn-sm px-4"
+                      onclick="event.stopPropagation(); document.getElementById('videoFileInput').click()"
+                    >
+                      <i class="bi bi-folder2-open" aria-hidden="true"></i>
+                      <span>Browse Files</span>
+                    </button>
+                  </div>
+
+                  <!-- Selected File Summary -->
+                  <div id="dropZoneSelected" class="d-none">
+                    <div class="feature-icon-wrapper mx-auto mb-2">
+                      <i class="bi bi-file-earmark-play-fill" aria-hidden="true"></i>
+                    </div>
+                    <h3 class="h6 fw-bold mb-2 text-break" id="selectedFileName">video.mp4</h3>
+                    <div class="d-flex justify-content-center flex-wrap gap-2 mb-3">
+                      <span class="badge ds-badge-primary px-3 py-1" id="selectedFileSize">0.0 MB</span>
+                      <span class="badge-status-pending" id="selectedFileDuration">Duration: Checking...</span>
+                    </div>
+                    <button
+                      type="button"
+                      id="resetFileBtn"
+                      class="btn btn-sm btn-secondary-custom px-3"
+                      onclick="clearSelectedFile(event)"
+                    >
+                      <i class="bi bi-x-circle" aria-hidden="true"></i>
+                      <span>Remove File</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Tab B: URL Import -->
+              <div class="tab-pane fade" id="url-tab-pane" role="tabpanel" aria-labelledby="url-tab-btn">
+                <div class="surface-inset p-3 p-sm-4">
+                  <label for="videoUrlInput" class="form-label small mb-2">Paste Video Link</label>
+                  <div class="d-flex flex-column flex-sm-row gap-2 mb-2">
+                    <div class="input-group flex-grow-1">
+                      <span class="input-group-text">
+                        <i class="bi bi-link" aria-hidden="true"></i>
+                      </span>
+                      <input
+                        type="url"
+                        id="videoUrlInput"
+                        name="video_url"
+                        class="form-control"
+                        placeholder="https://www.youtube.com/watch?v=... or direct MP4 URL"
+                      />
+                    </div>
+                    <button type="button" id="checkUrlBtn" class="btn btn-secondary-custom px-3">
+                      <i class="bi bi-search" aria-hidden="true"></i>
+                      <span>Check URL</span>
+                    </button>
+                  </div>
+
+                  <p class="text-muted-custom x-small mb-0">
+                    <i class="bi bi-info-circle brand-accent-text me-1" aria-hidden="true"></i>
+                    Supports YouTube, Instagram, Facebook, and direct video links (.mp4, .mov, .webm, .mkv).
+                  </p>
+
+                  <div id="urlPreviewCard" class="d-none mt-3 p-3 surface-card">
+                    <div class="d-flex align-items-start gap-3">
+                      <i id="urlStateIcon" class="bi bi-info-circle-fill brand-accent-text fs-4" aria-hidden="true"></i>
+                      <div class="flex-grow-1">
+                        <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-1">
+                          <h4 class="h6 mb-0 fw-bold" id="urlVideoTitle">Video Title</h4>
+                          <span class="badge-status-pending" id="urlStateBadge">URL_VALIDATED</span>
+                        </div>
+                        <div class="d-flex flex-wrap gap-3 text-muted-custom small mb-2">
+                          <span>Provider: <strong id="urlProviderBadge">--</strong></span>
+                          <span>Duration: <strong id="urlDurationDisplay">--s</strong></span>
+                          <span>Resolution: <strong id="urlResolutionDisplay">--</strong></span>
+                          <span id="urlSizeWrap" class="d-none">Size: <strong id="urlSizeDisplay">--</strong></span>
+                          <span id="urlStreamsWrap" class="d-none">Streams: <strong id="urlStreamsDisplay">--</strong></span>
+                        </div>
+                        <div id="urlStateMessage" class="small text-muted-custom mb-2">
+                          URL metadata checked. Video has <strong>not</strong> been downloaded yet.
+                        </div>
+                        <div class="d-flex flex-wrap gap-2">
+                          <button type="button" id="importUrlBtn" class="btn btn-primary-custom btn-sm px-3">
+                            <i class="bi bi-cloud-download me-1" aria-hidden="true"></i>
+                            <span>Import Video</span>
+                          </button>
+                          <button type="button" id="clearUrlBtn" class="btn btn-secondary-custom btn-sm px-3">
+                            Clear
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div id="urlImportErrorCard" class="d-none mt-3 alert alert-danger py-2 px-3 small mb-0" role="alert">
+                    <div class="d-flex align-items-start gap-2">
+                      <i class="bi bi-exclamation-octagon-fill mt-1" aria-hidden="true"></i>
+                      <div class="flex-grow-1">
+                        <div class="fw-bold mb-1">Import Failed</div>
+                        <div id="urlImportErrorText"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Source Language & Server Validation Notice -->
+          <div class="mb-4 p-3 surface-inset">
+            <div class="d-flex align-items-start gap-2">
+              <i class="bi bi-shield-check brand-accent-text fs-5" aria-hidden="true"></i>
+              <div>
+                <div class="fw-bold small">Supported Source Language: English Only</div>
+                <p class="text-muted-custom x-small mb-0">
+                  Final format, size ({{ max_upload_label|default('8 GB') }} max), and duration ({{ max_duration_minutes|default(25) }} minutes max) validation is enforced by our server upon upload.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 2: Output Language & English Accent -->
+          <div class="row g-3 mb-4">
+            <div class="col-12 col-md-6">
+              <label for="targetLanguage" class="form-label x-small text-uppercase fw-bold mb-2">
+                2. Output Language
+              </label>
+              <select id="targetLanguage" name="target_language" class="form-select" required>
+                <option value="hi" selected>Hindi (हिंदी)</option>
+                <option value="kn">Kannada (ಕನ್ನಡ)</option>
+              </select>
+              <span class="text-muted-custom x-small d-block mt-1">
+                Select the language for your dubbed voice track.
+              </span>
+            </div>
+
+            <div class="col-12 col-md-6">
+              <label for="sourceAccent" class="form-label x-small text-uppercase fw-bold mb-2">
+                English Accent
+              </label>
+              <select id="sourceAccent" name="source_accent" class="form-select">
+                <option value="universal" selected>Auto-Detect (Recommended)</option>
+                <option value="american">American English</option>
+                <option value="british">British English</option>
+                <option value="indian">Indian English</option>
+              </select>
+              <span class="text-muted-custom x-small d-block mt-1">
+                Optional guidance matching the original speaker's English accent.
+              </span>
+            </div>
+          </div>
+
+          <!-- Step 3: Output Quality -->
+          <div class="mb-4 p-3 surface-inset">
+            <label class="form-label x-small text-uppercase fw-bold mb-2">
+              3. Output Video Quality
+            </label>
+            <div class="row g-2">
+              <div class="col-12 col-sm-4">
+                <input class="btn-check" type="radio" name="quality_profile" id="profileStandard" value="standard" checked />
+                <label class="ds-option-card d-block" for="profileStandard">
+                  <div class="d-flex align-items-center justify-content-between mb-1">
+                    <strong class="small">Standard HD</strong>
+                    <span class="badge ds-badge-primary x-small">Recommended</span>
+                  </div>
+                  <div class="text-muted-custom x-small">720p output &bull; Balanced turnaround</div>
+                </label>
+              </div>
+
+              <div class="col-12 col-sm-4">
+                <input class="btn-check" type="radio" name="quality_profile" id="profileFast" value="fast" />
+                <label class="ds-option-card d-block" for="profileFast">
+                  <div class="d-flex align-items-center justify-content-between mb-1">
+                    <strong class="small">Fast Preview</strong>
+                    <span class="badge-status-pending x-small">Quick</span>
+                  </div>
+                  <div class="text-muted-custom x-small">360p output &bull; Fastest processing</div>
+                </label>
+              </div>
+
+              <div class="col-12 col-sm-4">
+                <input class="btn-check" type="radio" name="quality_profile" id="profileHigh" value="high" />
+                <label class="ds-option-card d-block" for="profileHigh">
+                  <div class="d-flex align-items-center justify-content-between mb-1">
+                    <strong class="small">High Quality</strong>
+                    <span class="badge-status-pending x-small">1080p</span>
+                  </div>
+                  <div class="text-muted-custom x-small">Full HD output &bull; Maximum detail</div>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Real Upload Progress Indicator -->
+          <div id="uploadProgressContainer" class="d-none mb-4 p-3 surface-inset" aria-live="polite">
+            <div class="d-flex align-items-center justify-content-between small mb-2">
+              <span class="fw-semibold" id="uploadProgressStatus">Uploading video...</span>
+              <span class="fw-bold brand-accent-text" id="uploadProgressPercent">0%</span>
+            </div>
+            <div class="progress mb-2" style="height: 8px;">
+              <div
+                id="uploadProgressBar"
+                class="progress-bar progress-bar-striped progress-bar-animated"
+                role="progressbar"
+                style="width: 0%"
+                aria-valuenow="0"
+                aria-valuemin="0"
+                aria-valuemax="100"
+              ></div>
+            </div>
+            <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+              <span class="text-muted-custom x-small" id="uploadProgressBytes">0 B / 0 B</span>
+              <button type="button" id="cancelUploadBtn" class="btn btn-outline-danger btn-sm py-0 px-2 d-none">
+                Cancel Upload
+              </button>
+            </div>
+          </div>
+
+          <!-- Submit & Reset Actions -->
+          <div class="d-flex flex-column flex-sm-row gap-2">
+            <button
+              type="submit"
+              id="startDubbingBtn"
+              class="btn btn-primary-custom btn-lg flex-grow-1 touch-target-btn"
+            >
+              <i class="bi bi-play-circle-fill" aria-hidden="true"></i>
+              <span>START DUBBING</span>
+            </button>
+            <button
+              type="button"
+              id="resetFormBtn"
+              class="btn btn-secondary-custom btn-lg touch-target-btn"
+            >
+              Reset
+            </button>
+          </div>
+          <p class="text-muted-custom x-small text-center mt-2 mb-0">
+            Your uploaded video stays private to your session or account while dubbing completes.
+          </p>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var fileInput = document.getElementById("videoFileInput");
+  var videoUrlInput = document.getElementById("videoUrlInput");
+  var inputMode = document.getElementById("inputMode");
+  var dropZone = document.getElementById("dropZone");
+  var dropZoneDefault = document.getElementById("dropZoneDefault");
+  var dropZoneSelected = document.getElementById("dropZoneSelected");
+  var selectedFileName = document.getElementById("selectedFileName");
+  var selectedFileSize = document.getElementById("selectedFileSize");
+  var selectedFileDuration = document.getElementById("selectedFileDuration");
+  var errorAlert = document.getElementById("uploadErrorAlert");
+  var errorText = document.getElementById("uploadErrorText");
+  var dubbingForm = document.getElementById("dubbingForm");
+  var startBtn = document.getElementById("startDubbingBtn");
+  var resetFormBtn = document.getElementById("resetFormBtn");
+  var checkUrlBtn = document.getElementById("checkUrlBtn");
+  var importUrlBtn = document.getElementById("importUrlBtn");
+  var clearUrlBtn = document.getElementById("clearUrlBtn");
+  var importedVideoId = document.getElementById("importedVideoId");
+  var urlPreviewCard = document.getElementById("urlPreviewCard");
+  var urlStateIcon = document.getElementById("urlStateIcon");
+  var urlStateBadge = document.getElementById("urlStateBadge");
+  var urlStateMessage = document.getElementById("urlStateMessage");
+  var urlVideoTitle = document.getElementById("urlVideoTitle");
+  var urlProviderBadge = document.getElementById("urlProviderBadge");
+  var urlDurationDisplay = document.getElementById("urlDurationDisplay");
+  var urlResolutionDisplay = document.getElementById("urlResolutionDisplay");
+  var urlSizeWrap = document.getElementById("urlSizeWrap");
+  var urlSizeDisplay = document.getElementById("urlSizeDisplay");
+  var urlStreamsWrap = document.getElementById("urlStreamsWrap");
+  var urlStreamsDisplay = document.getElementById("urlStreamsDisplay");
+  var urlImportErrorCard = document.getElementById("urlImportErrorCard");
+  var urlImportErrorText = document.getElementById("urlImportErrorText");
+  var urlImportState = "IDLE"; // IDLE | URL_VALIDATED | IMPORTING | IMPORT_COMPLETED | IMPORT_FAILED | READY_TO_DUB
+
+  var uploadTabBtn = document.getElementById("upload-tab-btn");
+  var urlTabBtn = document.getElementById("url-tab-btn");
+  var csrfTokenInput = document.getElementById("csrfTokenInput");
+  var progressContainer = document.getElementById("uploadProgressContainer");
+  var progressStatus = document.getElementById("uploadProgressStatus");
+  var progressPercent = document.getElementById("uploadProgressPercent");
+  var progressBar = document.getElementById("uploadProgressBar");
+  var progressBytes = document.getElementById("uploadProgressBytes");
+  var cancelUploadBtn = document.getElementById("cancelUploadBtn");
+
+  var MAX_SIZE_BYTES = {{ max_upload_bytes|default(8589934592) }};
+  var MAX_SIZE_LABEL = {{ (max_upload_label|default('8 GB'))|tojson }};
+  var MAX_DURATION_MINUTES = {{ max_duration_minutes|default(25) }};
+  var MAX_DURATION_SECONDS = MAX_DURATION_MINUTES * 60;
+  var ALLOWED_EXTS = ["mp4", "mov", "webm", "mkv", "avi"];
+  var CHUNKED_THRESHOLD_BYTES = 64 * 1024 * 1024;
+  var activeXhr = null;
+  var activeChunkUpload = null;
+
+  function formatBytes(bytes) {
+    var gb = 1024 * 1024 * 1024;
+    var mb = 1024 * 1024;
+    if (bytes >= gb) return (bytes / gb).toFixed(2) + " GB";
+    if (bytes >= mb) return (bytes / mb).toFixed(2) + " MB";
+    if (bytes >= 1024) return (bytes / 1024).toFixed(1) + " KB";
+    return bytes + " B";
+  }
+
+  function formatDuration(secs) {
+    var total = Math.round(secs);
+    var mins = Math.floor(total / 60);
+    var rem = total % 60;
+    if (mins > 0) return mins + "m " + String(rem).padStart(2, "0") + "s";
+    return total + "s";
+  }
+
+  function showError(msg) {
+    errorText.textContent = msg;
+    errorAlert.classList.remove("d-none");
+  }
+
+  function hideError() {
+    errorAlert.classList.add("d-none");
+    errorText.textContent = "";
+  }
+
+  window.clearSelectedFile = function (e) {
+    if (e) e.stopPropagation();
+    fileInput.value = "";
+    dropZoneSelected.classList.add("d-none");
+    dropZoneDefault.classList.remove("d-none");
+    if (selectedFileDuration) selectedFileDuration.textContent = "Duration: Checking...";
+    hideError();
+  };
+
+  function setUrlState(state, message) {
+    urlImportState = state;
+    if (urlImportErrorCard) urlImportErrorCard.classList.add("d-none");
+
+    if (state === "IDLE") {
+      importedVideoId.value = "";
+      urlPreviewCard.classList.add("d-none");
+      urlSizeWrap.classList.add("d-none");
+      urlStreamsWrap.classList.add("d-none");
+      importUrlBtn.disabled = false;
+      importUrlBtn.innerHTML = '<i class="bi bi-cloud-download me-1" aria-hidden="true"></i><span>Import Video</span>';
+      importUrlBtn.classList.remove("d-none");
+      if (inputMode.value === "url") startBtn.disabled = true;
+      return;
+    }
+
+    urlPreviewCard.classList.remove("d-none");
+    if (state === "URL_VALIDATED") {
+      importedVideoId.value = "";
+      urlStateIcon.className = "bi bi-info-circle-fill brand-accent-text fs-4";
+      urlStateBadge.className = "badge-status-pending";
+      urlStateBadge.textContent = "URL Validated";
+      urlStateMessage.textContent = message || "URL metadata verified. Click 'Import Video' to download and verify the file before dubbing.";
+      urlSizeWrap.classList.add("d-none");
+      urlStreamsWrap.classList.add("d-none");
+      importUrlBtn.disabled = false;
+      importUrlBtn.innerHTML = '<i class="bi bi-cloud-download me-1" aria-hidden="true"></i><span>Import Video</span>';
+      importUrlBtn.classList.remove("d-none");
+      startBtn.disabled = true;
+    } else if (state === "IMPORTING") {
+      importedVideoId.value = "";
+      urlStateIcon.className = "bi bi-arrow-repeat brand-accent-text fs-4";
+      urlStateBadge.className = "badge-status-pending";
+      urlStateBadge.textContent = "Importing...";
+      urlStateMessage.textContent = message || "Downloading video and verifying audio & video streams...";
+      importUrlBtn.disabled = true;
+      importUrlBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span><span>Importing...</span>';
+      startBtn.disabled = true;
+    } else if (state === "IMPORT_COMPLETED" || state === "READY_TO_DUB") {
+      urlStateIcon.className = "bi bi-check-circle-fill text-success fs-4";
+      urlStateBadge.className = "badge-status-ready";
+      urlStateBadge.textContent = "Ready to Dub";
+      urlStateMessage.textContent = message || "Video downloaded and verified (video + audio streams confirmed). Click START DUBBING to begin.";
+      importUrlBtn.classList.add("d-none");
+      startBtn.disabled = false;
+    } else if (state === "IMPORT_FAILED") {
+      importedVideoId.value = "";
+      urlStateIcon.className = "bi bi-exclamation-triangle-fill text-danger fs-4";
+      urlStateBadge.className = "badge bg-danger";
+      urlStateBadge.textContent = "Import Failed";
+      urlStateMessage.textContent = "Video could not be downloaded or verified. Fix the issue below and retry.";
+      urlImportErrorText.textContent = message || "Unable to import this video from the provided URL.";
+      urlImportErrorCard.classList.remove("d-none");
+      importUrlBtn.disabled = false;
+      importUrlBtn.innerHTML = '<i class="bi bi-arrow-clockwise me-1" aria-hidden="true"></i><span>Retry Import</span>';
+      importUrlBtn.classList.remove("d-none");
+      startBtn.disabled = true;
+    }
+  }
+
+  function resetAllFormState() {
+    if (activeChunkUpload) {
+      activeChunkUpload.aborted = true;
+      var uid = activeChunkUpload.uploadId;
+      activeChunkUpload = null;
+      if (uid) {
+        var delHeaders = {};
+        if (csrfTokenInput && csrfTokenInput.value) delHeaders["X-CSRFToken"] = csrfTokenInput.value;
+        fetch("/api/upload/" + encodeURIComponent(uid), { method: "DELETE", headers: delHeaders }).catch(function () {});
+      }
+    }
+    if (activeXhr) {
+      activeXhr.abort();
+      activeXhr = null;
+    }
+    window.clearSelectedFile();
+    videoUrlInput.value = "";
+    setUrlState("IDLE");
+    document.getElementById("targetLanguage").value = "hi";
+    document.getElementById("sourceAccent").value = "universal";
+    document.getElementById("profileStandard").checked = true;
+    resetSubmissionUI();
+    hideError();
+  }
+
+  if (resetFormBtn) {
+    resetFormBtn.addEventListener("click", resetAllFormState);
+  }
+
+  if (clearUrlBtn) {
+    clearUrlBtn.addEventListener("click", function () {
+      videoUrlInput.value = "";
+      setUrlState("IDLE");
+      hideError();
+      progressContainer.classList.add("d-none");
+    });
+  }
+
+  videoUrlInput.addEventListener("input", function () {
+    if (urlImportState !== "IDLE" && urlImportState !== "IMPORTING") {
+      setUrlState("IDLE");
+      hideError();
+    }
+  });
+
+  uploadTabBtn.addEventListener("click", function () {
+    inputMode.value = "file";
+    videoUrlInput.value = "";
+    setUrlState("IDLE");
+    startBtn.disabled = false;
+    hideError();
+  });
+
+  urlTabBtn.addEventListener("click", function () {
+    inputMode.value = "url";
+    fileInput.value = "";
+    dropZoneSelected.classList.add("d-none");
+    dropZoneDefault.classList.remove("d-none");
+    if (!importedVideoId.value) {
+      startBtn.disabled = true;
+    }
+    hideError();
+  });
+
+  function handleFile(file) {
+    hideError();
+    if (!file) return;
+
+    var ext = file.name.split(".").pop().toLowerCase();
+    if (ALLOWED_EXTS.indexOf(ext) === -1) {
+      showError("The uploaded file format is not supported. Please use MP4, MOV, WebM, MKV, or AVI.");
+      fileInput.value = "";
+      return;
+    }
+
+    if (file.size <= 0) {
+      showError("The selected video file is empty (0 bytes).");
+      fileInput.value = "";
+      return;
+    }
+
+    if (file.size > MAX_SIZE_BYTES) {
+      showError("File size (" + formatBytes(file.size) + ") exceeds the " + MAX_SIZE_LABEL + " maximum limit.");
+      fileInput.value = "";
+      return;
+    }
+
+    selectedFileName.textContent = file.name;
+    selectedFileSize.textContent = "Size: " + formatBytes(file.size);
+    selectedFileDuration.textContent = "Duration: Verified on upload";
+    dropZoneDefault.classList.add("d-none");
+    dropZoneSelected.classList.remove("d-none");
+
+    try {
+      var probeVideo = document.createElement("video");
+      probeVideo.preload = "metadata";
+      var objectUrl = URL.createObjectURL(file);
+      probeVideo.onloadedmetadata = function () {
+        URL.revokeObjectURL(objectUrl);
+        if (Number.isFinite(probeVideo.duration) && probeVideo.duration > 0) {
+          selectedFileDuration.textContent = "Duration: " + formatDuration(probeVideo.duration);
+          if (probeVideo.duration > MAX_DURATION_SECONDS) {
+            showError("The video exceeds the allowed duration of " + MAX_DURATION_MINUTES + " minutes.");
+            window.clearSelectedFile();
+          }
+        }
+      };
+      probeVideo.onerror = function () {
+        URL.revokeObjectURL(objectUrl);
+      };
+      probeVideo.src = objectUrl;
+    } catch (metaErr) {}
+  }
+
+  fileInput.addEventListener("change", function () {
+    if (this.files && this.files[0]) handleFile(this.files[0]);
+  });
+
+  dropZone.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      fileInput.click();
+    }
+  });
+
+  ["dragenter", "dragover"].forEach(function (evName) {
+    dropZone.addEventListener(evName, function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      dropZone.classList.add("is-dragover");
+    });
+  });
+
+  ["dragleave", "drop"].forEach(function (evName) {
+    dropZone.addEventListener(evName, function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      dropZone.classList.remove("is-dragover");
+    });
+  });
+
+  dropZone.addEventListener("drop", function (e) {
+    var files = e.dataTransfer && e.dataTransfer.files;
+    if (files && files.length > 0) {
+      fileInput.files = files;
+      handleFile(files[0]);
+    }
+  });
+
+  checkUrlBtn.addEventListener("click", async function () {
+    var url = videoUrlInput.value.trim();
+    if (!url) {
+      showError("Please enter a video URL to check.");
+      return;
+    }
+    hideError();
+    progressContainer.classList.add("d-none");
+    checkUrlBtn.disabled = true;
+    checkUrlBtn.innerHTML = '<span class="spinner-border spinner-border-sm"></span><span>Checking...</span>';
+
+    try {
+      var res = await fetch("/api/video/check-url", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ url: url })
+      });
+      var data = await res.json();
+      if (!res.ok || !data.success) {
+        throw new Error(data.error || "Unable to inspect video from the provided URL.");
+      }
+      var meta = data.metadata || {};
+      urlVideoTitle.textContent = meta.title || meta.original_filename || "Online Video";
+      urlProviderBadge.textContent = (meta.provider || "Direct").toUpperCase();
+      urlDurationDisplay.textContent = meta.duration_seconds > 0 ? meta.duration_seconds.toFixed(1) + "s" : "Variable";
+      urlResolutionDisplay.textContent =
+        meta.resolution && meta.resolution[0] > 0 ? meta.resolution[0] + "×" + meta.resolution[1] : "Pending download";
+      setUrlState("URL_VALIDATED");
+    } catch (err) {
+      var safeMsg = window.DubSyncUI ? window.DubSyncUI.sanitizeUserError(err.message) : err.message;
+      setUrlState("IMPORT_FAILED", safeMsg);
+      showError(safeMsg);
+    } finally {
+      checkUrlBtn.disabled = false;
+      checkUrlBtn.innerHTML = '<i class="bi bi-search" aria-hidden="true"></i><span>Check URL</span>';
+    }
+  });
+
+  async function runUrlImport() {
+    var url = videoUrlInput.value.trim();
+    if (!url) {
+      showError("Please enter a video URL to import.");
+      return;
+    }
+    hideError();
+    setUrlState("IMPORTING");
+    progressContainer.classList.remove("d-none");
+    progressStatus.textContent = "Importing video from URL...";
+    progressPercent.textContent = "";
+    progressBar.style.width = "100%";
+    progressBar.className = "progress-bar progress-bar-striped progress-bar-animated";
+    progressBytes.textContent = "Downloading and verifying video + audio streams...";
+    cancelUploadBtn.classList.add("d-none");
+    checkUrlBtn.disabled = true;
+
+    try {
+      var headers = { "Content-Type": "application/json" };
+      if (csrfTokenInput && csrfTokenInput.value) {
+        headers["X-CSRFToken"] = csrfTokenInput.value;
+      }
+      var res = await fetch("/api/video/import-url", {
+        method: "POST",
+        headers: headers,
+        body: JSON.stringify({ url: url })
+      });
+      var data = {};
+      try {
+        data = await res.json();
+      } catch (e) {
+        data = {};
+      }
+      if (!res.ok || !data.success || !data.import_id) {
+        throw new Error(data.error || "Unable to download and verify video from this URL.");
+      }
+      var meta = data.metadata || {};
+      importedVideoId.value = data.import_id;
+      urlVideoTitle.textContent = meta.title || meta.original_filename || "Imported Video";
+      urlProviderBadge.textContent = (meta.provider || "Direct").toUpperCase();
+      urlDurationDisplay.textContent = meta.duration_seconds > 0 ? meta.duration_seconds.toFixed(1) + "s" : "Verified";
+      urlResolutionDisplay.textContent =
+        meta.resolution && meta.resolution[0] > 0 ? meta.resolution[0] + "×" + meta.resolution[1] : "Verified";
+      urlSizeDisplay.textContent = formatBytes(meta.file_size_bytes || 0);
+      urlSizeWrap.classList.remove("d-none");
+      urlStreamsDisplay.textContent = (meta.video_codec || "video") + " + " + (meta.audio_codec || "audio");
+      urlStreamsWrap.classList.remove("d-none");
+
+      progressBar.className = "progress-bar bg-success";
+      progressBar.style.width = "100%";
+      progressPercent.textContent = "100%";
+      progressStatus.textContent = "Video imported and verified — Ready to Dub.";
+      progressBytes.textContent = formatBytes(meta.file_size_bytes || 0) + " verified (" + (meta.duration_seconds || 0).toFixed(1) + "s)";
+      setUrlState("READY_TO_DUB");
+    } catch (err) {
+      var safeMsg = window.DubSyncUI ? window.DubSyncUI.sanitizeUserError(err.message) : err.message;
+      progressBar.className = "progress-bar bg-danger";
+      progressBar.style.width = "100%";
+      progressPercent.textContent = "Failed";
+      progressStatus.textContent = "Import failed — video was not downloaded.";
+      progressBytes.textContent = safeMsg;
+      setUrlState("IMPORT_FAILED", safeMsg);
+      showError(safeMsg);
+    } finally {
+      checkUrlBtn.disabled = false;
+    }
+  }
+
+  if (importUrlBtn) {
+    importUrlBtn.addEventListener("click", runUrlImport);
+  }
+
+  function resetSubmissionUI() {
+    startBtn.disabled = false;
+    startBtn.innerHTML = '<i class="bi bi-play-circle-fill" aria-hidden="true"></i><span>START DUBBING</span>';
+    if (resetFormBtn) resetFormBtn.disabled = false;
+    progressContainer.classList.add("d-none");
+    cancelUploadBtn.classList.add("d-none");
+    progressBar.style.width = "0%";
+    progressBar.setAttribute("aria-valuenow", "0");
+    progressPercent.textContent = "0%";
+    progressBytes.textContent = "";
+  }
+
+  cancelUploadBtn.addEventListener("click", function () {
+    if (activeChunkUpload) {
+      activeChunkUpload.aborted = true;
+      var uid = activeChunkUpload.uploadId;
+      activeChunkUpload = null;
+      if (uid) {
+        var delHeaders = {};
+        if (csrfTokenInput && csrfTokenInput.value) delHeaders["X-CSRFToken"] = csrfTokenInput.value;
+        fetch("/api/upload/" + encodeURIComponent(uid), { method: "DELETE", headers: delHeaders }).catch(function () {});
+      }
+      resetSubmissionUI();
+      showError("Upload cancelled before completion.");
+      return;
+    }
+    if (activeXhr) {
+      activeXhr.abort();
+      activeXhr = null;
+    }
+  });
+
+  async function runChunkedFileUpload(file) {
+    var ctrl = { uploadId: null, aborted: false };
+    activeChunkUpload = ctrl;
+    var headers = { "Content-Type": "application/json" };
+    if (csrfTokenInput && csrfTokenInput.value) headers["X-CSRFToken"] = csrfTokenInput.value;
+
+    try {
+      var initRes = await fetch("/api/upload/init", {
+        method: "POST",
+        headers: headers,
+        body: JSON.stringify({
+          filename: file.name,
+          total_size: file.size,
+          content_type: file.type || "video/mp4",
+          source_language: "en",
+          source_accent: document.getElementById("sourceAccent").value,
+          target_language: document.getElementById("targetLanguage").value,
+          quality_profile: (document.querySelector('input[name="quality_profile"]:checked') || {}).value || "standard"
+        })
+      });
+      var initData = await initRes.json().catch(function () { return {}; });
+      if (!initRes.ok || !initData.success || !initData.upload_id) {
+        throw new Error(initData.error || "Unable to initialize chunked upload session.");
+      }
+      ctrl.uploadId = initData.upload_id;
+      var chunkSize = initData.chunk_size;
+      var totalChunks = initData.total_chunks;
+      var receivedSet = new Set(initData.received_chunks || []);
+      var uploadedBytes = 0;
+
+      for (var i = 0; i < totalChunks; i++) {
+        if (ctrl.aborted) return;
+        var start = i * chunkSize;
+        var end = Math.min(file.size, start + chunkSize);
+        if (receivedSet.has(i)) {
+          uploadedBytes += (end - start);
+          continue;
+        }
+        var blob = file.slice(start, end);
+        var chunkOk = false;
+        var lastChunkErr = null;
+        for (var attempt = 0; attempt < 2 && !chunkOk; attempt++) {
+          if (ctrl.aborted) return;
+          try {
+            var chHeaders = { "X-Chunk-Index": String(i), "Content-Type": "application/octet-stream" };
+            if (csrfTokenInput && csrfTokenInput.value) chHeaders["X-CSRFToken"] = csrfTokenInput.value;
+            var chRes = await fetch("/api/upload/" + encodeURIComponent(ctrl.uploadId) + "/chunk?index=" + i, {
+              method: "PUT",
+              headers: chHeaders,
+              body: blob
+            });
+            var chData = await chRes.json().catch(function () { return {}; });
+            if (!chRes.ok || !chData.success) {
+              var nonRetry = chRes.status >= 400 && chRes.status < 500 && chRes.status !== 408 && chRes.status !== 429;
+              lastChunkErr = new Error(chData.error || "Chunk upload failed.");
+              if (nonRetry) break;
+              continue;
+            }
+            chunkOk = true;
+          } catch (netErr) {
+            lastChunkErr = netErr;
+          }
+        }
+        if (!chunkOk) {
+          throw lastChunkErr || new Error("Chunk upload interrupted. Please try again.");
+        }
+        uploadedBytes += (end - start);
+        var pct = Math.min(100, Math.round((uploadedBytes / file.size) * 100));
+        progressBar.style.width = pct + "%";
+        progressBar.setAttribute("aria-valuenow", String(pct));
+        progressPercent.textContent = pct + "%";
+        progressBytes.textContent = formatBytes(uploadedBytes) + " / " + formatBytes(file.size);
+      }
+
+      if (ctrl.aborted) return;
+      cancelUploadBtn.classList.add("d-none");
+      progressStatus.textContent = "Verifying file integrity & starting dubbing...";
+      var cHeaders = { "Content-Type": "application/json" };
+      if (csrfTokenInput && csrfTokenInput.value) cHeaders["X-CSRFToken"] = csrfTokenInput.value;
+      var compRes = await fetch("/api/upload/" + encodeURIComponent(ctrl.uploadId) + "/complete", {
+        method: "POST",
+        headers: cHeaders
+      });
+      var compData = await compRes.json().catch(function () { return {}; });
+      if (!compRes.ok || !compData.success) {
+        throw new Error(compData.error || "Server failed to finalize uploaded video.");
+      }
+      activeChunkUpload = null;
+      progressBar.style.width = "100%";
+      progressPercent.textContent = "100%";
+      progressStatus.textContent = "Upload validated. Opening progress view...";
+      window.location.href = compData.redirect_url || ("/processing/" + compData.job_id);
+    } catch (err) {
+      if (ctrl.aborted) return;
+      activeChunkUpload = null;
+      resetSubmissionUI();
+      var safeErr = window.DubSyncUI ? window.DubSyncUI.sanitizeUserError(err.message) : err.message;
+      showError(safeErr);
+    }
+  }
+
+  dubbingForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+    hideError();
+
+    var mode = inputMode.value;
+    var formData = new FormData(dubbingForm);
+    formData.set("input_mode", mode);
+    var uploadFile = null;
+
+    if (mode === "file") {
+      if (!fileInput.files || fileInput.files.length === 0) {
+        showError("Please select a video file to dub.");
+        return;
+      }
+      uploadFile = fileInput.files[0];
+      if (uploadFile.size <= 0) {
+        showError("The selected video file is empty (0 bytes).");
+        return;
+      }
+      if (uploadFile.size > MAX_SIZE_BYTES) {
+        showError("File size (" + formatBytes(uploadFile.size) + ") exceeds the " + MAX_SIZE_LABEL + " maximum limit.");
+        return;
+      }
+      formData.delete("video_url");
+    } else {
+      var url = videoUrlInput.value.trim();
+      if (!url) {
+        showError("Please enter a video URL to import.");
+        return;
+      }
+      if (!importedVideoId.value) {
+        // Guide user through explicit Import & Verify first (never silently claim Ready to Dub)
+        runUrlImport();
+        return;
+      }
+      formData.set("import_id", importedVideoId.value);
+      formData.delete("video");
+    }
+
+    startBtn.disabled = true;
+    startBtn.innerHTML = '<span class="spinner-border spinner-border-sm"></span><span>Starting dubbing...</span>';
+    if (resetFormBtn) resetFormBtn.disabled = true;
+
+    progressContainer.classList.remove("d-none");
+    progressBar.className = "progress-bar progress-bar-striped progress-bar-animated";
+    if (mode === "file" && uploadFile) {
+      progressStatus.textContent = "Uploading video to server...";
+      progressPercent.textContent = "0%";
+      progressBar.style.width = "0%";
+      progressBar.setAttribute("aria-valuenow", "0");
+      progressBytes.textContent = "0 B / " + formatBytes(uploadFile.size);
+      cancelUploadBtn.classList.remove("d-none");
+      if (uploadFile.size > CHUNKED_THRESHOLD_BYTES) {
+        progressStatus.textContent = "Uploading large video in resumable chunks...";
+        runChunkedFileUpload(uploadFile);
+        return;
+      }
+    } else {
+      progressStatus.textContent = "Creating dubbing job for imported video...";
+      progressPercent.textContent = "100%";
+      progressBar.style.width = "100%";
+      progressBytes.textContent = "Submitting verified video to pipeline...";
+      cancelUploadBtn.classList.add("d-none");
+    }
+
+    var xhr = new XMLHttpRequest();
+    activeXhr = xhr;
+    xhr.open("POST", "{{ url_for('dubbing.upload_page') }}", true);
+    xhr.setRequestHeader("X-Requested-With", "XMLHttpRequest");
+    if (csrfTokenInput && csrfTokenInput.value) {
+      xhr.setRequestHeader("X-CSRFToken", csrfTokenInput.value);
+    }
+    if (uploadFile) {
+      xhr.setRequestHeader("X-Upload-File-Size", String(uploadFile.size));
+    }
+
+    xhr.upload.addEventListener("progress", function (ev) {
+      if (mode !== "file" || !ev.lengthComputable || ev.total <= 0) return;
+      var pct = Math.min(100, Math.round((ev.loaded / ev.total) * 100));
+      progressBar.style.width = pct + "%";
+      progressBar.setAttribute("aria-valuenow", String(pct));
+      progressPercent.textContent = pct + "%";
+      progressBytes.textContent = formatBytes(ev.loaded) + " / " + formatBytes(ev.total);
+      if (ev.loaded >= ev.total) {
+        cancelUploadBtn.classList.add("d-none");
+        progressStatus.textContent = "Server validating file & starting dubbing...";
+        startBtn.innerHTML = '<span class="spinner-border spinner-border-sm"></span><span>Validating on server...</span>';
+      }
+    });
+
+    xhr.addEventListener("load", function () {
+      activeXhr = null;
+      var data = null;
+      try {
+        data = JSON.parse(xhr.responseText || "{}");
+      } catch (parseErr) {
+        data = null;
+      }
+
+      if (xhr.status >= 200 && xhr.status < 300 && data && data.success) {
+        progressBar.style.width = "100%";
+        progressPercent.textContent = "100%";
+        progressStatus.textContent = "Upload validated. Opening progress view...";
+        if (data.redirect_url) {
+          window.location.href = data.redirect_url;
+        } else if (data.job_id) {
+          window.location.href = "/processing/" + data.job_id;
+        }
+        return;
+      }
+
+      var rawErr =
+        data && data.error
+          ? data.error
+          : xhr.status === 413
+            ? "File size exceeds the " + MAX_SIZE_LABEL + " maximum limit."
+            : "Your video could not be processed. Please try again.";
+      var safeErr = window.DubSyncUI ? window.DubSyncUI.sanitizeUserError(rawErr) : rawErr;
+      resetSubmissionUI();
+      showError(safeErr);
+    });
+
+    xhr.addEventListener("error", function () {
+      activeXhr = null;
+      resetSubmissionUI();
+      showError("Network connection was interrupted during upload. Any incomplete upload has been discarded.");
+    });
+
+    xhr.addEventListener("abort", function () {
+      activeXhr = null;
+      resetSubmissionUI();
+      showError("Upload cancelled before completion.");
+    });
+
+    xhr.send(formData);
+  });
+});
+</script>
+{% endblock %}

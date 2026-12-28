@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+
+{% block title %}Features - DubbingAI{% endblock %}
+
+{% block content %}
+<div class="container py-5" style="min-height: 85vh;">
+    <!-- Headline -->
+    <div class="text-center max-w-2xl mx-auto mb-5">
+        <div class="badge bg-primary bg-opacity-10 border border-primary border-opacity-25 text-gradient-primary px-3 py-2 rounded-pill mb-3">
+            <i class="bi bi-stars me-1"></i> Technical Deep Dive
+        </div>
+        <h1 class="display-5 text-white fw-bold mb-3">Enterprise AI <span class="text-gradient-primary">Capabilities</span></h1>
+        <p class="text-muted-custom lead fs-6">Engineered for commercial video dubbing, live translation, and synchronous neural audiovisual alignment.</p>
+    </div>
+
+    <!-- Feature Grid (8 Core Pillars) -->
+    <div class="row g-4 mb-5">
+        <!-- 1. Multilingual Dubbing -->
+        <div class="col-md-6 col-lg-3">
+            <div class="glass-card p-4 h-100">
+                <div class="feature-icon-box mb-3 text-gradient-primary fs-2">
+                    <i class="bi bi-translate"></i>
+                </div>
+                <h5 class="text-white fw-bold fs-6 mb-2">Multilingual Dubbing</h5>
+                <p class="text-muted-custom small mb-0">High-fidelity translation from English into Hindi and Kannada using Meta NLLB-200 distilled neural architecture.</p>
+            </div>
+        </div>
+
+        <!-- 2. Pause Alignment -->
+        <div class="col-md-6 col-lg-3">
+            <div class="glass-card p-4 h-100">
+                <div class="feature-icon-box mb-3 text-gradient-secondary fs-2">
+                    <i class="bi bi-soundwave"></i>
+                </div>
+                <h5 class="text-white fw-bold fs-6 mb-2">Pause Preservation</h5>
+                <p class="text-muted-custom small mb-0">WebRTC VAD and Librosa detect exact speaker breathing pauses and silence boundaries to eliminate audio drift.</p>
+            </div>
+        </div>
+
+        <!-- 3. Lip Synchronization -->
+        <div class="col-md-6 col-lg-3">
+            <div class="glass-card p-4 h-100">
+                <div class="feature-icon-box mb-3 text-success fs-2">
+                    <i class="bi bi-person-video"></i>
+                </div>
+                <h5 class="text-white fw-bold fs-6 mb-2">Lip Synchronization</h5>
+                <p class="text-muted-custom small mb-0">PyTorch Wav2Lip GAN model synchronizes the speaker's mouth movements with the newly synthesized Indian language audio.</p>
+            </div>
+        </div>
+
+        <!-- 4. Live Translation -->
+        <div class="col-md-6 col-lg-3">
+            <div class="glass-card p-4 h-100">
+                <div class="feature-icon-box mb-3 text-danger fs-2">
+                    <i class="bi bi-broadcast"></i>
+                </div>
+                <h5 class="text-white fw-bold fs-6 mb-2">Live Translation</h5>
+                <p class="text-muted-custom small mb-0">Real-time WebSocket audio streaming delivering low-latency speech recognition and translated audio playback.</p>
+            </div>
+        </div>
+
+        <!-- 5. Voice Cloning -->
+        <div class="col-md-6 col-lg-3">
+            <div class="glass-card p-4 h-100">
+                <div class="feature-icon-box mb-3 text-warning fs-2">
+                    <i class="bi bi-mic-fill"></i>
+                </div>
+                <h5 class="text-white fw-bold fs-6 mb-2">Authorized Voice Cloning</h5>
+                <p class="text-muted-custom small mb-0">Optional voice timbre replication with cryptographic digital ownership consent safeguards.</p>
+            </div>
+        </div>
+
+        <!-- 6. Long-Form Video Chunking -->
+        <div class="col-md-6 col-lg-3">
+            <div class="glass-card p-4 h-100">
+                <div class="feature-icon-box mb-3 text-info fs-2">
+                    <i class="bi bi-film"></i>
+                </div>
+                <h5 class="text-white fw-bold fs-6 mb-2">Long-Form Processing</h5>
+                <p class="text-muted-custom small mb-0">Asynchronous worker queue splits full-length lectures and films &gt;10 minutes into seamless parallel chunks.</p>
+            </div>
+        </div>
+
+        <!-- 7. Google ADK Agent -->
+        <div class="col-md-6 col-lg-3">
+            <div class="glass-card p-4 h-100">
+                <div class="feature-icon-box mb-3 text-gradient-primary fs-2">
+                    <i class="bi bi-robot"></i>
+                </div>
+                <h5 class="text-white fw-bold fs-6 mb-2">Google ADK Agent</h5>
+                <p class="text-muted-custom small mb-0">Intelligent Dubbing Orchestrator Agent communicating via MCP Toolbox for Databases with parameterized execution.</p>
+            </div>
+        </div>
+
+        <!-- 8. Secure Tenant Isolation -->
+        <div class="col-md-6 col-lg-3">
+            <div class="glass-card p-4 h-100">
+                <div class="feature-icon-box mb-3 text-white fs-2">
+                    <i class="bi bi-shield-lock"></i>
+                </div>
+                <h5 class="text-white fw-bold fs-6 mb-2">Secure Projects</h5>
+                <p class="text-muted-custom small mb-0">Enterprise isolation, Bcrypt hashing, secure cookies, expiring signed URLs, and zero arbitrary SQL exposure.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

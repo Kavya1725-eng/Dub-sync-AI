@@ -1,0 +1,314 @@
+{
+  "seed": 20260412,
+  "source_files_scanned": 1027,
+  "languages": {
+    "hi": {
+      "pool_size": 245,
+      "bucket_pool": {
+        "short": 144,
+        "medium": 70,
+        "long": 31
+      },
+      "selected": [
+        {
+          "text": "एक बड़ी गलती",
+          "english": "A big mistake",
+          "target_duration": 1.06,
+          "bucket": "short"
+        },
+        {
+          "text": "मैं एक वाक्य कहने जा रहा हूँ, और",
+          "english": "I'm going to be saying a sentence, and",
+          "target_duration": 1.92,
+          "bucket": "short"
+        },
+        {
+          "text": "ठंडी कॉफी पर अच्छा निर्णय।",
+          "english": "Good call on the cold coffee.",
+          "target_duration": 1.28,
+          "bucket": "short"
+        },
+        {
+          "text": "नए नुस्खे बाहर.",
+          "english": "out new recipes.",
+          "target_duration": 1.14,
+          "bucket": "short"
+        },
+        {
+          "text": "मैं लाइव जाने की कोशिश की",
+          "english": "I tried to go live",
+          "target_duration": 1.04,
+          "bucket": "short"
+        },
+        {
+          "text": "किसी भी बड़े सपनों",
+          "english": "any big dreams",
+          "target_duration": 0.8,
+          "bucket": "short"
+        },
+        {
+          "text": "आपको इस तरह बोलना होगा।",
+          "english": "You have to talk like that.",
+          "target_duration": 1.02,
+          "bucket": "short"
+        },
+        {
+          "text": "एक बड़ी गलती है कि बहुत से लोग",
+          "english": "A big mistake that a lot of people",
+          "target_duration": 1.76,
+          "bucket": "short"
+        },
+        {
+          "text": "यह दो दोस्तों के बीच है जो कुछ महीनों के बाद पकड़ रहे थे.",
+          "english": "It's between two friends who were catching up after a few months.",
+          "target_duration": 3.68,
+          "bucket": "medium"
+        },
+        {
+          "text": "तो यह एक उचित संवाद होगा आप और मैं",
+          "english": "So it's going to be a proper dialogue you and me",
+          "target_duration": 3.3,
+          "bucket": "medium"
+        },
+        {
+          "text": "लेकिन अब जब आप यह कहा है, आप अध्ययन किया",
+          "english": "but now that you said it, you studied at",
+          "target_duration": 2.97,
+          "bucket": "medium"
+        },
+        {
+          "text": "आप बिल्कुल चाहिए. मैं अपने गाइड हो जाएगा.",
+          "english": "You totally should. I'll be your guide.",
+          "target_duration": 2.48,
+          "bucket": "medium"
+        },
+        {
+          "text": "एक दिन, मैं बस लाइव चला गया और यहाँ हम हैं.",
+          "english": "One day, I just hit go live and here we are.",
+          "target_duration": 4.07,
+          "bucket": "medium"
+        },
+        {
+          "text": "मेरा नाम अनुभाव है, मैंने यहां पढ़ाई की है, मेरी डिग्री है, मैंने काम किया है।",
+          "english": "My name is Anubhav, I studied here, I have this degree, I have worked at all",
+          "target_duration": 3.6,
+          "bucket": "medium"
+        },
+        {
+          "text": "जब आप इस मानसिकता के साथ जाते हैं कि मुझे प्रभावित करना है के रूप में",
+          "english": "Yeah. How do I do it? When you go in with this mindset that I have to impress as",
+          "target_duration": 3.72,
+          "bucket": "medium"
+        },
+        {
+          "text": "यह सिर्फ काला या सफेद नहीं है, यह है ...",
+          "english": "That's what I'm saying. It's not only black or white, it's...",
+          "target_duration": 4.6,
+          "bucket": "medium"
+        },
+        {
+          "text": "तो, जैसे दुनिया अलग थी कि मैं लगभग 10 साल पहले स्नातक हुआ था. मैं अगले 10 साल के लिए एक पूर्व छात्र होने जा रहा हूँ",
+          "english": "So, like the world was different than I graduated almost 10 years ago. I'm going to be an alumni for 10 years next",
+          "target_duration": 6.54,
+          "bucket": "long"
+        },
+        {
+          "text": "इन सभी संवादों को स्क्रीन पर प्रदर्शित किया जाएगा और जब आप बात कर रहे हैं,",
+          "english": "All these dialogues are going to be displayed on the screen and when you are talking, when your",
+          "target_duration": 5.54,
+          "bucket": "long"
+        },
+        {
+          "text": "मेरी बारी है. आपका आराम भोजन क्या है?",
+          "english": "my turn. What's your comfort food?",
+          "target_duration": 5.43,
+          "bucket": "long"
+        },
+        {
+          "text": "मैं आपको बता दूँ कि अगर अफवाहों पर विश्वास किया जाए तो विराट कोहली ने छह साल में कार्बोहाइड्रेट को नहीं छुआ है। अगर अफवाहों पर विश्वास किया जाए तो।",
+          "english": "I tell you what, if rumours are to be believed, Virat Kohli has not touched carbs in six years. If rumours are to be believed.",
+          "target_duration": 8.85,
+          "bucket": "long"
+        },
+        {
+          "text": "तो, मैं 2013 से 2017 तक कॉलेज गया था, ठीक है? तो, सोचिए उस समय अमेरिका में क्या हो रहा था।",
+          "english": "So, I went to college in 2013 to 2017, right? So, think about what was happening in America at that time.",
+          "target_duration": 7.56,
+          "bucket": "long"
+        },
+        {
+          "text": "आप भारत वापस आने का फैसला किया. क्यों? आप वहाँ एक जीवन चुन सकते थे",
+          "english": "You decided to come back to India. Why so? You could have chosen a life out there with",
+          "target_duration": 5.64,
+          "bucket": "long"
+        },
+        {
+          "text": "हाँ, मैंने किया है और यह एक अद्भुत अनुभव है कोई भी आपको नहीं जानता और सिर्फ सड़कों पर चलना, अनदेखा होना एक महान भावना है।",
+          "english": "Have you been? Yeah, I have. I have been and it's a wonderful experience. No one knows you at all and just to be able to walk on the streets, going unnoticed is a great feeling.",
+          "target_duration": 9.08,
+          "bucket": "long"
+        },
+        {
+          "text": "पसंदीदा छुट्टी का गंतव्य यूरोप में कहीं होगा।",
+          "english": "Favorite holiday destination would be somewhere in Europe.",
+          "target_duration": 6.14,
+          "bucket": "long"
+        }
+      ]
+    },
+    "kn": {
+      "pool_size": 57,
+      "bucket_pool": {
+        "short": 23,
+        "medium": 18,
+        "long": 16
+      },
+      "selected": [
+        {
+          "text": "ಚುನಾವಣಾ ಪ್ರಚಾರ ನಡೆಯುತ್ತಿತ್ತು.",
+          "english": "The election campaign was going on.",
+          "target_duration": 1.52,
+          "bucket": "short"
+        },
+        {
+          "text": "ನೀವು ಹುಡುಗರು ಯಾವಾಗ...",
+          "english": "like when you guys are...",
+          "target_duration": 1.5,
+          "bucket": "short"
+        },
+        {
+          "text": "ಅನೇಕ ಜನರು ಮಾಡುವ ದೊಡ್ಡ ತಪ್ಪು",
+          "english": "A big mistake that a lot of people",
+          "target_duration": 1.76,
+          "bucket": "short"
+        },
+        {
+          "text": "ಮನಸ್ಥಿತಿ ನಾನು ಪ್ರಭಾವ ಬೀರಲು ಎಂದು",
+          "english": "mindset that I have to impress as",
+          "target_duration": 1.7,
+          "bucket": "short"
+        },
+        {
+          "text": "ನಿಮಗೆ ತಿಳಿದಿರುವಂತೆ, ನಿಮಗಿಂತ ಸ್ವಲ್ಪ ಹಿರಿಯ ವ್ಯಕ್ತಿಯೊಬ್ಬರು ಇದ್ದಾರೆ.",
+          "english": "You know, you have one person who's slightly older than you.",
+          "target_duration": 1.74,
+          "bucket": "short"
+        },
+        {
+          "text": "ಆದ್ದರಿಂದ, ನಾನು ಕಾಲೇಜಿಗೆ ಹೋದರು",
+          "english": "So, I went to college in",
+          "target_duration": 1.62,
+          "bucket": "short"
+        },
+        {
+          "text": "ಅನೇಕ ಜನರು ಕೊನೆಯಲ್ಲಿ ಮಾಡುವ",
+          "english": "that a lot of people end up making is",
+          "target_duration": 1.66,
+          "bucket": "short"
+        },
+        {
+          "text": "ಹಾಗಾದರೆ ಇದರ ಅರ್ಥವೇನು?",
+          "english": "So, what does that mean? It's only",
+          "target_duration": 1.1,
+          "bucket": "short"
+        },
+        {
+          "text": "ನಿಮ್ಮ ಕಾರ್ಯಕ್ಷಮತೆಯ ಮೇಲೆ ಒತ್ತಡ. ಅದು ಸುಂದರವಾಗಿರುತ್ತದೆ.",
+          "english": "performance pressure on you. That's beautiful. So,",
+          "target_duration": 2.24,
+          "bucket": "medium"
+        },
+        {
+          "text": "ಆದ್ದರಿಂದ, ನಾನು 2013 ರಲ್ಲಿ ಕಾಲೇಜಿಗೆ ಹೋದರು",
+          "english": "So, I went to college in 2013 to",
+          "target_duration": 3.57,
+          "bucket": "medium"
+        },
+        {
+          "text": "ಮುಂದಿನ ವರ್ಷ ನಾನು ಹತ್ತು ವರ್ಷ ಹಳೆಯ ವಿದ್ಯಾರ್ಥಿಯಾಗಲಿದ್ದೇನೆ.",
+          "english": "I'm going to be an alumni for 10 years next year.",
+          "target_duration": 2.73,
+          "bucket": "medium"
+        },
+        {
+          "text": "ಕ್ಷಮಿಸಿ, ನಮ್ಮೆಲ್ಲರಿಗೂ ನನ್ನ ಉಲ್ಲೇಖಗಳು ಅರ್ಥವಾಗುತ್ತಿಲ್ಲ.",
+          "english": "So excuse me, we all don't get my references. You know, you have one person who's lightly older than you.",
+          "target_duration": 4.52,
+          "bucket": "medium"
+        },
+        {
+          "text": "ಎಕ್ಯೂಐ ಮತ್ತು ಒಂದು ವಿಭಿನ್ನ ಪ್ರಪಂಚ.",
+          "english": "AQI and a very different world. So, like the",
+          "target_duration": 3.63,
+          "bucket": "medium"
+        },
+        {
+          "text": "ಅದನ್ನೇ ನಾನು ಹೇಳುತ್ತಿದ್ದೇನೆ. ಅದು ಕೇವಲ ಕಪ್ಪು ಅಥವಾ ಬಿಳಿ ಮಾತ್ರವಲ್ಲ, ಅದು.",
+          "english": "That's what I'm saying. It's not only black or white, it's...",
+          "target_duration": 4.62,
+          "bucket": "medium"
+        },
+        {
+          "text": "ಪ್ರಪಂಚವು ವಿಭಿನ್ನವಾಗಿತ್ತು, ನಂತರ ನಾನು ಸುಮಾರು 10 ವರ್ಷಗಳ ಹಿಂದೆ ಪದವಿ ಪಡೆದಿದ್ದೇನೆ.",
+          "english": "world was different, then I graduated almost 10 years ago.",
+          "target_duration": 2.5,
+          "bucket": "medium"
+        },
+        {
+          "text": "ಹಾಗಾಗಿ ಟ್ರಂಪ್ ಅವರು ಅಧ್ಯಕ್ಷರಾಗಲು ಪ್ರಾರಂಭಿಸಿದರು. ಚುನಾವಣಾ ಪ್ರಚಾರ ನಡೆಯುತ್ತಿತ್ತು.",
+          "english": "So, Trump was just becoming president. The election campaign was going on.",
+          "target_duration": 3.14,
+          "bucket": "medium"
+        },
+        {
+          "text": "ನೀವು ಅದನ್ನು ನೋಡಬೇಕೆಂದು ನಾನು ಬಯಸಲಿಲ್ಲ, ಆದರೆ ಈಗ ನೀವು ಅದನ್ನು ಹೇಳಿದ್ದೀರಿ, ನೀವು NYU ಯಲ್ಲಿ ಅಧ್ಯಯನ ಮಾಡಿದ್ದೀರಿ, ಪಾಲ್ ಸೈನ್ಸ್ ಅನ್ನು ಅಧ್ಯಯನ ಮಾಡಿದ್ದೀರಿ.",
+          "english": "I didn't want you to see that, but now that you said it, you studied at NYU, studied Paul Science.",
+          "target_duration": 5.37,
+          "bucket": "long"
+        },
+        {
+          "text": "ಆದ್ದರಿಂದ, ಪ್ರಪಂಚವು ನಾನು 10 ವರ್ಷಗಳ ಹಿಂದೆ ಪದವಿ ಪಡೆದಿದ್ದಕ್ಕಿಂತ ಭಿನ್ನವಾಗಿತ್ತು. ಮುಂದಿನ ವರ್ಷ ನಾನು 10 ವರ್ಷಗಳ ಕಾಲ ಹಳೆಯ ವಿದ್ಯಾರ್ಥಿಯಾಗಲಿದ್ದೇನೆ.",
+          "english": "So, like the world was different than I graduated almost 10 years ago. I'm going to be an alumni for 10 years next year.",
+          "target_duration": 6.82,
+          "bucket": "long"
+        },
+        {
+          "text": "ನೀವು ಭಾರತಕ್ಕೆ ಮರಳಲು ನಿರ್ಧರಿಸಿದ್ದೀರಿ. ಯಾಕೆ? ನೀವು ಉತ್ತಮ AQI ಮತ್ತು ವಿಭಿನ್ನ ಜಗತ್ತಿನೊಂದಿಗೆ ಅಲ್ಲಿನ ಜೀವನವನ್ನು ಆರಿಸಬಹುದಿತ್ತು.",
+          "english": "You decided to come back to India. Why so? You could have chosen a life out there with better AQI and a very different world.",
+          "target_duration": 8.1,
+          "bucket": "long"
+        },
+        {
+          "text": "ನೀವು ಭಾರತಕ್ಕೆ ಮರಳಲು ನಿರ್ಧರಿಸಿದ್ದೀರಿ. ಏಕೆ? ನೀವು ಅಲ್ಲಿಗೆ ಹೋಗಲು ಆಯ್ಕೆ ಮಾಡಬಹುದಿತ್ತು.",
+          "english": "You decided to come back to India. Why so? You could have chosen a life out there",
+          "target_duration": 5.28,
+          "bucket": "long"
+        },
+        {
+          "text": "ಒಂದು ತರಗತಿಯಲ್ಲಿ ನಾನು ಪ್ರಶ್ನೆಯನ್ನು ಕೇಳುತ್ತಿದ್ದೇನೆ, ಮತ್ತು ನಾನು ಅದನ್ನು ಕೇಳಲು ಬಯಸುತ್ತೇನೆ, ಆದರೆ ನಾನು ಸೂಪರ್ ನಾಚಿಕೆ ಮತ್ತು ನನಗೆ ಆತ್ಮವಿಶ್ವಾಸವಿಲ್ಲ.",
+          "english": "that's a resume introduction. Let's say I have a question in a class, and I want to ask it, but I'm feeling super shy and I'm not confident.",
+          "target_duration": 5.02,
+          "bucket": "long"
+        },
+        {
+          "text": "ನೀವು ಭಾರತಕ್ಕೆ ಮರಳಲು ನಿರ್ಧರಿಸಿದ್ದೀರಿ. ಏಕೆ? ನೀವು ಅಲ್ಲಿಗೆ ಹೋಗಲು ಆಯ್ಕೆ ಮಾಡಬಹುದಿತ್ತು",
+          "english": "You decided to come back to India. Why so? You could have chosen a life out there with",
+          "target_duration": 5.64,
+          "bucket": "long"
+        },
+        {
+          "text": "ಒಂದು ತರಗತಿಯಲ್ಲಿ ನಾನು ಒಂದು ಪ್ರಶ್ನೆ ಹೊಂದಿದ್ದೇನೆ, ಮತ್ತು ನಾನು ಅವಳನ್ನು ಕೇಳಲು ಬಯಸುತ್ತೇನೆ ನಾನು ಸೂಪರ್ ನಾಚಿಕೆ ಮತ್ತು ಅನಾನುಕೂಲತೆಯನ್ನು ಅನುಭವಿಸುತ್ತಿದ್ದೇನೆ. ನಾನು ಅದನ್ನು ಹೇಗೆ ಮಾಡುತ್ತೇನೆ?",
+          "english": "say I have a question in a class, and I wanted to ask her if I'm feeling super shy and uncomfortable. How do I do it? When you go",
+          "target_duration": 5.22,
+          "bucket": "long"
+        },
+        {
+          "text": "ಹಾಗಾಗಿ, ನಾನು 10 ವರ್ಷಗಳ ಹಿಂದೆ ಪದವಿ ಪಡೆದಿದ್ದಕ್ಕಿಂತ ಜಗತ್ತು ಭಿನ್ನವಾಗಿತ್ತು. ಮುಂದಿನ 10 ವರ್ಷಗಳ ಕಾಲ ನಾನು ಹಳೆಯ ವಿದ್ಯಾರ್ಥಿಯಾಗಲಿದ್ದೇನೆ.",
+          "english": "So, like the world was different than I graduated almost 10 years ago. I'm going to be an alumni for 10 years next",
+          "target_duration": 6.54,
+          "bucket": "long"
+        }
+      ]
+    }
+  }
+}

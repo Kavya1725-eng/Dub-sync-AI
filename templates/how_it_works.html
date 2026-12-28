@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block title %}How It Works - DubbingAI{% endblock %}
+
+{% block content %}
+<div class="container py-5" style="min-height: 85vh;">
+    <!-- Headline -->
+    <div class="text-center max-w-2xl mx-auto mb-5">
+        <div class="badge bg-primary bg-opacity-10 border border-primary border-opacity-25 text-gradient-primary px-3 py-2 rounded-pill mb-3">
+            <i class="bi bi-diagram-3 me-1"></i> Architecture Pipeline
+        </div>
+        <h1 class="display-5 text-white fw-bold mb-3">How <span class="text-gradient-primary">DubbingAI</span> Works</h1>
+        <p class="text-muted-custom lead fs-6">A disciplined 8-stage asynchronous pipeline coordinating speech recognition, pause detection, translation, synthesis, and lip synchronization.</p>
+    </div>
+
+    <!-- 8 Pipeline Stages Cards -->
+    <div class="row g-4 mb-5">
+        <div class="col-md-6 col-lg-3">
+            <div class="glass-card p-4 h-100">
+                <span class="badge bg-dark border border-secondary text-primary mb-3">Stage 01</span>
+                <h5 class="text-white fw-bold fs-6 mb-2">Video Ingestion</h5>
+                <p class="text-muted-custom small mb-0">Demuxes input video using FFmpeg to extract high-fidelity 16kHz mono PCM WAV audio.</p>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+            <div class="glass-card p-4 h-100">
+                <span class="badge bg-dark border border-secondary text-primary mb-3">Stage 02</span>
+                <h5 class="text-white fw-bold fs-6 mb-2">Faster-Whisper ASR</h5>
+                <p class="text-muted-custom small mb-0">Generates word-level and segment-level timestamps across British, American, and Indian English accents.</p>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+            <div class="glass-card p-4 h-100">
+                <span class="badge bg-dark border border-secondary text-primary mb-3">Stage 03</span>
+                <h5 class="text-white fw-bold fs-6 mb-2">VAD Pause Detection</h5>
+                <p class="text-muted-custom small mb-0">WebRTC VAD and Librosa analyze audio energy to isolate natural speaker breathing and sentence pauses.</p>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+            <div class="glass-card p-4 h-100">
+                <span class="badge bg-dark border border-secondary text-primary mb-3">Stage 04</span>
+                <h5 class="text-white fw-bold fs-6 mb-2">NLLB-200 Translation</h5>
+                <p class="text-muted-custom small mb-0">Translates isolated speech segments into Hindi or Kannada while maintaining context and terminology.</p>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+            <div class="glass-card p-4 h-100">
+                <span class="badge bg-dark border border-secondary text-primary mb-3">Stage 05</span>
+                <h5 class="text-white fw-bold fs-6 mb-2">Speech Synthesis</h5>
+                <p class="text-muted-custom small mb-0">Synthesizes high-clarity target speech chunks matching the linguistic tone and pitch.</p>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+            <div class="glass-card p-4 h-100">
+                <span class="badge bg-dark border border-secondary text-primary mb-3">Stage 06</span>
+                <h5 class="text-white fw-bold fs-6 mb-2">Timing Alignment</h5>
+                <p class="text-muted-custom small mb-0">Applies tempo scaling via FFmpeg atempo and overlays chunks onto the original pause canvas.</p>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+            <div class="glass-card p-4 h-100">
+                <span class="badge bg-dark border border-secondary text-primary mb-3">Stage 07</span>
+                <h5 class="text-white fw-bold fs-6 mb-2">Wav2Lip Lip-Sync</h5>
+                <p class="text-muted-custom small mb-0">Adjusts facial landmark mouth movements to match the synthesized target language phonemes.</p>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+            <div class="glass-card p-4 h-100">
+                <span class="badge bg-dark border border-secondary text-primary mb-3">Stage 08</span>
+                <h5 class="text-white fw-bold fs-6 mb-2">Final Multiplexing</h5>
+                <p class="text-muted-custom small mb-0">Renders the final dubbed MP4, generates quality telemetry, and serves a secure download link.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

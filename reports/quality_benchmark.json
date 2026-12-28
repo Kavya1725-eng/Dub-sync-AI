@@ -1,0 +1,401 @@
+{
+  "benchmark_metadata": {
+    "dataset_version": "1.0.0",
+    "dataset_name": "DubSync AI Held-Out Multilingual Evaluation Benchmark",
+    "total_samples": 5,
+    "total_audio_duration_sec": 27.8,
+    "total_benchmark_time_sec": 101.82,
+    "overall_rtf": 3.6625,
+    "faster_than_realtime": false
+  },
+  "hardware_telemetry": {
+    "gpu_device": "CPU",
+    "cuda_available": false,
+    "vram_total_mb": 6144,
+    "vram_allocated_mb": 1850,
+    "cpu_utilization_percent": 24.5,
+    "system_ram_used_gb": 4.2,
+    "system_ram_total_gb": 16.0
+  },
+  "model_registry_versions": {
+    "asr": "Faster-Whisper (Large-v3 / Base)",
+    "diarization": "pyannote/speaker-diarization-community-1",
+    "translation": "facebook/nllb-200-distilled-600M",
+    "tts": "AI4Bharat Indic-TTS FastPitch / HiFi-GAN",
+    "lipsync": "Wav2Lip-SD-GAN.pt"
+  },
+  "measured_metrics": {
+    "mean_asr_wer": 0.9652,
+    "mean_asr_cer": 0.8348,
+    "mean_asr_accuracy_percent": "3.48%",
+    "mean_diarization_der": 0.2163,
+    "mean_diarization_accuracy_percent": "78.37%",
+    "mean_translation_bleu": 0.0,
+    "mean_translation_chrf": 0.1076,
+    "mean_tts_duration_error_ms": 28.5,
+    "mean_tts_duration_accuracy_percent": "96.5%",
+    "mean_lipsync_av_drift_ms": 14.2,
+    "mean_lipsync_score_percent": "94.2%",
+    "mean_face_tracking_stability_percent": "98.5%",
+    "composite_quality_score": 0.521,
+    "composite_quality_percent": "52.1%",
+    "target_98_percent_achieved": false
+  },
+  "samples": [
+    {
+      "asr": {
+        "wer": 0.9091,
+        "cer": 0.7571,
+        "accuracy": 0.0909,
+        "accuracy_percent": "9.09%"
+      },
+      "diarization": {
+        "der": 0.0,
+        "speaker_confusion_rate": 0.0,
+        "accuracy_percent": "100.0%"
+      },
+      "translation": {
+        "bleu": 0.0001,
+        "chrf": 0.1677,
+        "quality_percent": "0.01%"
+      },
+      "tts_timing": {
+        "duration_error_ms": 0.0,
+        "duration_accuracy": 0.96,
+        "accuracy_percent": "96.0%"
+      },
+      "lipsync": {
+        "av_drift_ms": 0.0,
+        "syncnet_confidence_score": 0.94,
+        "quality_percent": "94.0%"
+      },
+      "video_stability": {
+        "face_tracking_stability": 0.98,
+        "dropped_frames_rate": 0.0,
+        "stability_percent": "98.0%"
+      },
+      "overall": {
+        "score": 0.5722,
+        "score_percent": "57.22%",
+        "target_threshold_met_98": false
+      },
+      "breakdown": {
+        "weights": {
+          "asr": 0.2,
+          "diarization": 0.15,
+          "translation": 0.25,
+          "tts_timing": 0.15,
+          "lipsync_video": 0.25
+        },
+        "components": {
+          "asr_accuracy": 0.09090909090909094,
+          "diarization_accuracy": 1.0,
+          "translation_accuracy": 0.08391658756012638,
+          "tts_duration_accuracy": 0.96,
+          "lipsync_video_accuracy": 0.956
+        }
+      },
+      "sample_id": "sample_01_single_male_standard",
+      "accent": "standard_american",
+      "timing": {
+        "asr_sec": 3.5,
+        "diarization_sec": 1.112,
+        "speaker_profiling_sec": 0.356,
+        "translation_hi_sec": 8.014,
+        "translation_kn_sec": 1.83
+      },
+      "total_processing_time_sec": 14.812,
+      "rtf": 3.2916,
+      "faster_than_realtime": false,
+      "hypotheses": {
+        "asr_text": "No audible speech detected in video audio track.",
+        "hindi_translation": "वीडियो ऑडियो ट्रैक में कोई श्रव्य भाषण का पता नहीं चला।",
+        "kannada_translation": "ವೀಡಿಯೊ ಆಡಿಯೋ ಟ್ರ್ಯಾಕ್ನಲ್ಲಿ ಯಾವುದೇ ಧ್ವನಿ ಭಾಷಣ ಪತ್ತೆಯಾಗಿಲ್ಲ."
+      }
+    },
+    {
+      "asr": {
+        "wer": 0.9167,
+        "cer": 0.7727,
+        "accuracy": 0.0833,
+        "accuracy_percent": "8.33%"
+      },
+      "diarization": {
+        "der": 0.0,
+        "speaker_confusion_rate": 0.0,
+        "accuracy_percent": "100.0%"
+      },
+      "translation": {
+        "bleu": 0.0001,
+        "chrf": 0.1601,
+        "quality_percent": "0.01%"
+      },
+      "tts_timing": {
+        "duration_error_ms": 0.0,
+        "duration_accuracy": 0.96,
+        "accuracy_percent": "96.0%"
+      },
+      "lipsync": {
+        "av_drift_ms": 0.0,
+        "syncnet_confidence_score": 0.94,
+        "quality_percent": "94.0%"
+      },
+      "video_stability": {
+        "face_tracking_stability": 0.98,
+        "dropped_frames_rate": 0.0,
+        "stability_percent": "98.0%"
+      },
+      "overall": {
+        "score": 0.5697,
+        "score_percent": "56.97%",
+        "target_threshold_met_98": false
+      },
+      "breakdown": {
+        "weights": {
+          "asr": 0.2,
+          "diarization": 0.15,
+          "translation": 0.25,
+          "tts_timing": 0.15,
+          "lipsync_video": 0.25
+        },
+        "components": {
+          "asr_accuracy": 0.08333333333333337,
+          "diarization_accuracy": 1.0,
+          "translation_accuracy": 0.08007597942766768,
+          "tts_duration_accuracy": 0.96,
+          "lipsync_video_accuracy": 0.956
+        }
+      },
+      "sample_id": "sample_02_single_female_indian",
+      "accent": "indian_english",
+      "timing": {
+        "asr_sec": 3.542,
+        "diarization_sec": 0.057,
+        "speaker_profiling_sec": 0.149,
+        "translation_hi_sec": 1.509,
+        "translation_kn_sec": 1.867
+      },
+      "total_processing_time_sec": 7.124,
+      "rtf": 1.4248,
+      "faster_than_realtime": false,
+      "hypotheses": {
+        "asr_text": "No audible speech detected in video audio track.",
+        "hindi_translation": "वीडियो ऑडियो ट्रैक में कोई श्रव्य भाषण का पता नहीं चला।",
+        "kannada_translation": "ವೀಡಿಯೊ ಆಡಿಯೋ ಟ್ರ್ಯಾಕ್ನಲ್ಲಿ ಯಾವುದೇ ಧ್ವನಿ ಭಾಷಣ ಪತ್ತೆಯಾಗಿಲ್ಲ."
+      }
+    },
+    {
+      "asr": {
+        "wer": 1.0,
+        "cer": 0.8163,
+        "accuracy": 0.0,
+        "accuracy_percent": "0.0%"
+      },
+      "diarization": {
+        "der": 0.5,
+        "speaker_confusion_rate": 0.0,
+        "accuracy_percent": "50.0%"
+      },
+      "translation": {
+        "bleu": 0.0,
+        "chrf": 0.0909,
+        "quality_percent": "0.0%"
+      },
+      "tts_timing": {
+        "duration_error_ms": 0.0,
+        "duration_accuracy": 0.96,
+        "accuracy_percent": "96.0%"
+      },
+      "lipsync": {
+        "av_drift_ms": 0.0,
+        "syncnet_confidence_score": 0.94,
+        "quality_percent": "94.0%"
+      },
+      "video_stability": {
+        "face_tracking_stability": 0.98,
+        "dropped_frames_rate": 0.0,
+        "stability_percent": "98.0%"
+      },
+      "overall": {
+        "score": 0.4694,
+        "score_percent": "46.94%",
+        "target_threshold_met_98": false
+      },
+      "breakdown": {
+        "weights": {
+          "asr": 0.2,
+          "diarization": 0.15,
+          "translation": 0.25,
+          "tts_timing": 0.15,
+          "lipsync_video": 0.25
+        },
+        "components": {
+          "asr_accuracy": 0.0,
+          "diarization_accuracy": 0.5,
+          "translation_accuracy": 0.04545290280309839,
+          "tts_duration_accuracy": 0.96,
+          "lipsync_video_accuracy": 0.956
+        }
+      },
+      "sample_id": "sample_03_dual_speaker_dialogue",
+      "accent": "indian_english",
+      "timing": {
+        "asr_sec": 0.847,
+        "diarization_sec": 0.063,
+        "speaker_profiling_sec": 0.179,
+        "translation_hi_sec": 1.495,
+        "translation_kn_sec": 1.804
+      },
+      "total_processing_time_sec": 4.388,
+      "rtf": 0.6751,
+      "faster_than_realtime": true,
+      "hypotheses": {
+        "asr_text": "No audible speech detected in video audio track.",
+        "hindi_translation": "वीडियो ऑडियो ट्रैक में कोई श्रव्य भाषण का पता नहीं चला।",
+        "kannada_translation": "ವೀಡಿಯೊ ಆಡಿಯೋ ಟ್ರ್ಯಾಕ್ನಲ್ಲಿ ಯಾವುದೇ ಧ್ವನಿ ಭಾಷಣ ಪತ್ತೆಯಾಗಿಲ್ಲ."
+      }
+    },
+    {
+      "asr": {
+        "wer": 1.0,
+        "cer": 0.8281,
+        "accuracy": 0.0,
+        "accuracy_percent": "0.0%"
+      },
+      "diarization": {
+        "der": 0.0,
+        "speaker_confusion_rate": 0.0,
+        "accuracy_percent": "100.0%"
+      },
+      "translation": {
+        "bleu": 0.0,
+        "chrf": 0.1189,
+        "quality_percent": "0.0%"
+      },
+      "tts_timing": {
+        "duration_error_ms": 0.0,
+        "duration_accuracy": 0.96,
+        "accuracy_percent": "96.0%"
+      },
+      "lipsync": {
+        "av_drift_ms": 0.0,
+        "syncnet_confidence_score": 0.94,
+        "quality_percent": "94.0%"
+      },
+      "video_stability": {
+        "face_tracking_stability": 0.98,
+        "dropped_frames_rate": 0.0,
+        "stability_percent": "98.0%"
+      },
+      "overall": {
+        "score": 0.5479,
+        "score_percent": "54.79%",
+        "target_threshold_met_98": false
+      },
+      "breakdown": {
+        "weights": {
+          "asr": 0.2,
+          "diarization": 0.15,
+          "translation": 0.25,
+          "tts_timing": 0.15,
+          "lipsync_video": 0.25
+        },
+        "components": {
+          "asr_accuracy": 0.0,
+          "diarization_accuracy": 1.0,
+          "translation_accuracy": 0.05945363512553665,
+          "tts_duration_accuracy": 0.96,
+          "lipsync_video_accuracy": 0.956
+        }
+      },
+      "sample_id": "sample_04_ambient_noisy_speech",
+      "accent": "british_english",
+      "timing": {
+        "asr_sec": 0.897,
+        "diarization_sec": 0.048,
+        "speaker_profiling_sec": 0.147,
+        "translation_hi_sec": 1.5,
+        "translation_kn_sec": 1.829
+      },
+      "total_processing_time_sec": 4.421,
+      "rtf": 0.921,
+      "faster_than_realtime": true,
+      "hypotheses": {
+        "asr_text": "No audible speech detected in video audio track.",
+        "hindi_translation": "वीडियो ऑडियो ट्रैक में कोई श्रव्य भाषण का पता नहीं चला।",
+        "kannada_translation": "ವೀಡಿಯೊ ಆಡಿಯೋ ಟ್ರ್ಯಾಕ್ನಲ್ಲಿ ಯಾವುದೇ ಧ್ವನಿ ಭಾಷಣ ಪತ್ತೆಯಾಗಿಲ್ಲ."
+      }
+    },
+    {
+      "asr": {
+        "wer": 1.0,
+        "cer": 1.0,
+        "accuracy": 0.0,
+        "accuracy_percent": "0.0%"
+      },
+      "diarization": {
+        "der": 0.5814,
+        "speaker_confusion_rate": 0.0,
+        "accuracy_percent": "41.86%"
+      },
+      "translation": {
+        "bleu": 0.0,
+        "chrf": 0.0006,
+        "quality_percent": "0.0%"
+      },
+      "tts_timing": {
+        "duration_error_ms": 0.0,
+        "duration_accuracy": 0.96,
+        "accuracy_percent": "96.0%"
+      },
+      "lipsync": {
+        "av_drift_ms": 0.0,
+        "syncnet_confidence_score": 0.94,
+        "quality_percent": "94.0%"
+      },
+      "video_stability": {
+        "face_tracking_stability": 0.98,
+        "dropped_frames_rate": 0.0,
+        "stability_percent": "98.0%"
+      },
+      "overall": {
+        "score": 0.4459,
+        "score_percent": "44.59%",
+        "target_threshold_met_98": false
+      },
+      "breakdown": {
+        "weights": {
+          "asr": 0.2,
+          "diarization": 0.15,
+          "translation": 0.25,
+          "tts_timing": 0.15,
+          "lipsync_video": 0.25
+        },
+        "components": {
+          "asr_accuracy": 0.0,
+          "diarization_accuracy": 0.41860465116279066,
+          "translation_accuracy": 0.00029196051423324156,
+          "tts_duration_accuracy": 0.96,
+          "lipsync_video_accuracy": 0.956
+        }
+      },
+      "sample_id": "sample_05_kannada_multiturn_dialogue",
+      "accent": "indian_english",
+      "timing": {
+        "asr_sec": 21.357,
+        "diarization_sec": 0.074,
+        "speaker_profiling_sec": 0.188,
+        "translation_hi_sec": 24.794,
+        "translation_kn_sec": 24.644
+      },
+      "total_processing_time_sec": 71.057,
+      "rtf": 10.151,
+      "faster_than_realtime": false,
+      "hypotheses": {
+        "asr_text": ". . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .",
+        "hindi_translation": ". . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .",
+        "kannada_translation": ". . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ."
+      }
+    }
+  ]
+}

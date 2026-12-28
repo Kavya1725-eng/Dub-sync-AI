@@ -1,0 +1,12 @@
+{
+  "video_path": "test_videos\\section4b_dual_face_real2.mp4",
+  "file_size_mb": 13.68,
+  "total_frames": 2621,
+  "duration_seconds": 87.51,
+  "resolution": "848x392",
+  "fps": 29.949767577919673,
+  "max_simultaneous_faces": 2,
+  "frames_with_ge_2_faces": 73,
+  "percentage_frames_with_ge_2_faces": 2.79,
+  "section4b_video_check": "PASS"
+}

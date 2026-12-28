@@ -1,0 +1,1570 @@
+{
+  "phase": "2G",
+  "completed_at": "2026-12-27T10:49:16",
+  "elapsed_total_s": 39.74,
+  "all_tests_passed": true,
+  "gpu_before": {
+    "cuda_available": true,
+    "temp_c": 44,
+    "gpu_util_pct": 0,
+    "vram_used_mb": 0,
+    "vram_free_mb": 6001,
+    "power_w": 7.1,
+    "torch_alloc_mb": 0.0,
+    "torch_reserved_mb": 0.0,
+    "torch_peak_alloc_mb": 0.0,
+    "torch_peak_reserved_mb": 0.0
+  },
+  "performance_summary": {
+    "model_load_s": 6.771,
+    "c4_n": 6,
+    "c4_cold_ref_mean_wall_s": 2.433,
+    "c4_warm_mean_wall_s": 2.286,
+    "c4_isolated_infer_mean_s": 2.04,
+    "c4_isolated_tts_rtf_median": 0.6297,
+    "c4_isolated_tts_rtf_mean": 0.9099,
+    "c4_isolated_tts_rtf_p95": 1.9013,
+    "c4_isolated_tts_rtf_min": 0.4365,
+    "c4_all_wall_mean_s": 2.335,
+    "peak_gpu_alloc_mb": 2054.4,
+    "peak_gpu_reserved_mb": 2120.0,
+    "max_gpu_temp_c": 73,
+    "thermal_abort": false,
+    "c4_clipped_count": 0,
+    "c4_max_tp_dbtp": -1.38,
+    "rtf_scope_note": "Isolated TTS RTF measures DiT+Vocos+text on pre-loaded model. Full dubbing pipeline RTF (diarization+ASR+translation+TTS+mux) NOT measured here."
+  },
+  "tests": {
+    "G_invalid_language_rejection": {
+      "status": "PASS",
+      "rejected": [
+        "'pa'",
+        "'punjabi'",
+        "'en'",
+        "'ta'",
+        "'te'",
+        "'mr'",
+        "''",
+        "'   '",
+        "None",
+        "123"
+      ],
+      "accepted": [
+        "hi",
+        "kn"
+      ]
+    },
+    "H_missing_reference_rejection": {
+      "status": "PASS",
+      "checks": [
+        "empty_text",
+        "nul_text",
+        "missing_wav",
+        "silent_wav",
+        "too_short_wav"
+      ]
+    },
+    "I_invalid_audio_detection": {
+      "status": "PASS",
+      "checks": [
+        "empty",
+        "wrong_sr",
+        "stereo",
+        "invalid_duration",
+        "hot_peak_rejected",
+        "limiter_safe_under_minus1dbtp",
+        "truncated_wav_header"
+      ],
+      "limiter_verified_tp_dbtp": -16.98
+    },
+    "J_nan_inf_detection": {
+      "status": "PASS",
+      "checks": [
+        "nan_waveform",
+        "inf_waveform",
+        "nan_limiter",
+        "inf_limiter"
+      ]
+    },
+    "M_config_and_fallback_unit": {
+      "status": "PASS",
+      "approved": [
+        "C4_refcache_bf16_nfe16",
+        "C3_refcache_bf16_nfe24",
+        "C2_refcache_bf16_nfe32",
+        "C1_refcache_fp32_nfe32"
+      ],
+      "forbidden_rejected": [
+        "C5/FP16",
+        "C6/batch2",
+        "C7/batch2",
+        "unknown"
+      ],
+      "silent_precision_switch_blocked": true
+    },
+    "extra_missing_model_files_rejection": {
+      "status": "PASS"
+    },
+    "extra_thermal_hard_stop_logic": {
+      "status": "PASS",
+      "abort_flag_set": true
+    },
+    "A_adapter_initialization": {
+      "status": "PASS",
+      "checkpoint_meta": {
+        "model_id": "ai4bharat/IndicF5",
+        "ckpt_revision": "fb652a96e508091045890dae5bb99fe511facbcf",
+        "ckpt_path": "C:\\Users\\User\\dubsync_voice\\hf_cache\\hub\\models--ai4bharat--IndicF5\\snapshots\\fb652a96e508091045890dae5bb99fe511facbcf\\model.safetensors",
+        "ckpt_size_bytes": 1402789408,
+        "vocos_cache_exists": true,
+        "ckpt_sha256": "ba7f3671180fb7784e24bd1dafc96e729a38ce02e7f6d3877cdef32525a1865c",
+        "sha256_verified": true,
+        "tensor_count": 447,
+        "missing_keys": 0,
+        "unexpected_keys": 0,
+        "max_abs_diff": 0.0,
+        "model_load_s": 6.771,
+        "device": "cuda",
+        "bf16_supported": true
+      }
+    },
+    "B_hindi_generation": {
+      "status": "PASS",
+      "clips": 3,
+      "all_unclipped": true
+    },
+    "C_kannada_generation": {
+      "status": "PASS",
+      "clips": 3,
+      "all_unclipped": true,
+      "asr_cer": "BLOCKED"
+    },
+    "D_host_speaker_reference": {
+      "status": "PASS",
+      "first_call_cache_hit": false,
+      "repeat_cache_hits": 5
+    },
+    "E_guest_speaker_reference": {
+      "status": "PASS",
+      "first_call_cache_hit": false,
+      "repeat_cache_hits": 1
+    },
+    "F_speaker_isolation": {
+      "status": "PASS",
+      "cross_speaker_override_blocked": "Reference audio 'SPEAKER_01_GUEST_clean.wav' is already bound to speaker 'SPEAKER_01_GUEST' and cannot be silently reused for 'SPEAKER_00_HOST'.",
+      "duplicate_audio_rebind_blocked": "Reference audio 'SPEAKER_00_HOST_clean.wav' is already bound to speaker 'SPEAKER_00_HOST' and cannot be silently reused for 'FAKE_NEW_SPEAKER'.",
+      "empty_ref_substitution_blocked": "Missing reference_audio for speaker 'SPEAKER_00_HOST'. Silent speaker substitution is prohibited."
+    },
+    "K_duration_overflow_reporting": {
+      "status": "PASS",
+      "test_clip": "C_kn_guest_s14_c4",
+      "target_s": 2.5,
+      "generated_s": 3.8827,
+      "strict_overflow_s": 0.6296,
+      "pause_borrowed": true,
+      "final_overflow_s": 0.1296,
+      "overflow_detected": true,
+      "kannada_density_advisory": {
+        "char_count": 58,
+        "required_cps": 23.2,
+        "nominal_range_cps": "14.8–15.4",
+        "slot_overload_warning": true
+      }
+    },
+    "L_bf16_configuration_verification": {
+      "status": "PASS",
+      "config_id": "C4_refcache_bf16_nfe16",
+      "dit_precision": "bf16",
+      "vocoder_precision": "fp32",
+      "nfe_step": 16,
+      "cfg_strength": 2.0,
+      "sway_sampling_coef": -1.0
+    },
+    "M_fallback_configuration_selection": {
+      "status": "PASS",
+      "c3_selected": "C3_refcache_bf16_nfe24",
+      "c2_selected": "C2_refcache_bf16_nfe32",
+      "unit_checks": {
+        "status": "PASS",
+        "approved": [
+          "C4_refcache_bf16_nfe16",
+          "C3_refcache_bf16_nfe24",
+          "C2_refcache_bf16_nfe32",
+          "C1_refcache_fp32_nfe32"
+        ],
+        "forbidden_rejected": [
+          "C5/FP16",
+          "C6/batch2",
+          "C7/batch2",
+          "unknown"
+        ],
+        "silent_precision_switch_blocked": true
+      }
+    },
+    "N_repeated_inference_model_reuse": {
+      "status": "PASS",
+      "total_calls_on_single_load": 8,
+      "cold_load_during_calls": 0,
+      "total_cache_hits": 6
+    },
+    "O_resource_cleanup": {
+      "status": "PASS",
+      "model_unloaded": true,
+      "speakers_invalidated": 2,
+      "gpu_after_cleanup": {
+        "cuda_available": true,
+        "temp_c": 56,
+        "gpu_util_pct": 0,
+        "vram_used_mb": 133,
+        "vram_free_mb": 5869,
+        "power_w": 4.77,
+        "torch_alloc_mb": 8.1,
+        "torch_reserved_mb": 20.0,
+        "torch_peak_alloc_mb": 2039.5,
+        "torch_peak_reserved_mb": 2120.0
+      }
+    }
+  },
+  "generation_runs": [
+    {
+      "status": "OK",
+      "output_path": "C:\\Users\\User\\dubsync_voice\\work\\audio\\phase2g_tests\\B_hi_host_s00_c4.wav",
+      "language": "hi",
+      "speaker_id": "SPEAKER_00_HOST",
+      "config_requested": "balanced",
+      "config_selected": "C4_refcache_bf16_nfe16",
+      "precision": "bf16",
+      "vocoder_precision": "fp32",
+      "nfe_step": 16,
+      "cfg_strength": 2.0,
+      "sway_sampling_coef": -1.0,
+      "precision_fallback_used": false,
+      "seed": 20260412,
+      "cold_load_happened": false,
+      "ref_cache_hit": false,
+      "ref_build_ms": 310.96,
+      "text_original": "एक बड़ी गलती",
+      "text_normalized": "एक बड़ी गलती",
+      "normalization_notes": [],
+      "duration_plan": {
+        "duration_frames": 813,
+        "estimated_gen_s": 0.6929,
+        "floor_applied": true,
+        "min_gen_s": 1.1,
+        "ref_bytes": 350,
+        "gen_bytes": 32
+      },
+      "kannada_density_advisory": null,
+      "duration_fit": {
+        "duration_target_s": 1.06,
+        "strict_fit": {
+          "sample_rate": 24000,
+          "original_duration_s": 0.8573,
+          "target_duration_s": 1.06,
+          "fitted_duration_s": 0.965,
+          "required_ratio": 0.8088,
+          "applied_ratio": 0.88,
+          "was_clamped": true,
+          "overflow_s": 0.0,
+          "method": "ffmpeg_atempo"
+        },
+        "final_fit": {
+          "sample_rate": 24000,
+          "original_duration_s": 0.8573,
+          "target_duration_s": 1.06,
+          "fitted_duration_s": 0.965,
+          "required_ratio": 0.8088,
+          "applied_ratio": 0.88,
+          "was_clamped": true,
+          "overflow_s": 0.0,
+          "method": "ffmpeg_atempo"
+        },
+        "pause_borrowed": false,
+        "pause_borrow_s": 0.0,
+        "overflow_s": 0.0,
+        "overflow_detected": false,
+        "was_clamped_safe_limit": true,
+        "safe_rate_bounds": [
+          0.88,
+          1.18
+        ]
+      },
+      "timings": {
+        "total_wall_ms": 2860.15,
+        "inference_s": 2.3194,
+        "txt_ms": 1.07,
+        "dit_ms": 2284.1,
+        "vocos_ms": 34.2,
+        "isolated_tts_rtf": 2.153,
+        "end_to_end_call_rtf": 2.6549
+      },
+      "audio": {
+        "file": {
+          "path": "C:\\Users\\User\\dubsync_voice\\work\\audio\\phase2g_tests\\B_hi_host_s00_c4.wav",
+          "file_bytes": 51756,
+          "sample_rate": 24000,
+          "channels": 1,
+          "bit_depth": 16,
+          "num_frames": 25856,
+          "duration_s": 1.0773
+        },
+        "raw_validation": {
+          "sample_rate": 24000,
+          "channels": 1,
+          "num_samples": 25856,
+          "duration_s": 1.0773,
+          "peak_linear": 0.25003,
+          "rms_linear": 0.03325,
+          "tp_dbtp": -11.9,
+          "clipped_samples": 0,
+          "clipped": false
+        },
+        "limiter": {
+          "rms_gain_db": 9.56,
+          "max_gr_db": 0.04,
+          "tp_dbtp": -2.39,
+          "ceiling_dbtp": -1.0
+        },
+        "trimmed": null,
+        "final_validation": {
+          "sample_rate": 24000,
+          "channels": 1,
+          "num_samples": 25856,
+          "duration_s": 1.0773,
+          "peak_linear": 0.74821,
+          "rms_linear": 0.1,
+          "tp_dbtp": -2.39,
+          "clipped_samples": 0,
+          "clipped": false
+        }
+      },
+      "speaker_meta": {
+        "speaker_id": "SPEAKER_00_HOST",
+        "reference_audio": "C:\\Users\\User\\dubsync_voice\\work\\refs_derived\\SPEAKER_00_HOST_clean.wav",
+        "audio_sha256": "8cd89c36281fca3bcbd61659d84e43dc85f1f6d98aff30d69829168aab134015",
+        "text_sha256": "682cd2949b6777f28d3c11fc7a6a998e959bd1740bd0bfc4ec369c307abdd6c8",
+        "ref_wav_frames": 710,
+        "ref_mel_frames": 711,
+        "ref_dur_s": 7.5789,
+        "sample_rate": 24000,
+        "channels": 1,
+        "cache_hit_count": 0,
+        "mel_cached_on_cuda": true
+      },
+      "gpu": {
+        "pre": {
+          "cuda_available": true,
+          "temp_c": 47,
+          "gpu_util_pct": 0,
+          "vram_used_mb": 1445,
+          "vram_free_mb": 4557,
+          "power_w": 8.02,
+          "torch_alloc_mb": 1346.0,
+          "torch_reserved_mb": 1372.0,
+          "torch_peak_alloc_mb": 1346.6,
+          "torch_peak_reserved_mb": 1372.0
+        },
+        "post": {
+          "cuda_available": true,
+          "temp_c": 64,
+          "gpu_util_pct": 65,
+          "vram_used_mb": 2231,
+          "vram_free_mb": 3771,
+          "power_w": 71.1,
+          "torch_alloc_mb": 1359.7,
+          "torch_reserved_mb": 2118.0,
+          "torch_peak_alloc_mb": 2024.0,
+          "torch_peak_reserved_mb": 2118.0
+        },
+        "thermal_hard_stop_c": 85
+      },
+      "limitations": {
+        "kannada_asr_cer": "BLOCKED (no verified native Kannada ASR cached locally)",
+        "male_voice_validation": "BLOCKED (no authorized male English reference available)"
+      },
+      "test_label": "B_hi_host_s00_c4",
+      "seg_idx": 0,
+      "vs_phase2f_c4": {
+        "p2f_dur_s": 1.0773,
+        "dur_delta_s": 0.0,
+        "p2f_wall_s": 2.126,
+        "p2f_rtf": 1.9731,
+        "p2f_tp_dbtp": -2.39
+      }
+    },
+    {
+      "status": "OK",
+      "output_path": "C:\\Users\\User\\dubsync_voice\\work\\audio\\phase2g_tests\\B_hi_host_s08_c4.wav",
+      "language": "hi",
+      "speaker_id": "SPEAKER_00_HOST",
+      "config_requested": "balanced",
+      "config_selected": "C4_refcache_bf16_nfe16",
+      "precision": "bf16",
+      "vocoder_precision": "fp32",
+      "nfe_step": 16,
+      "cfg_strength": 2.0,
+      "sway_sampling_coef": -1.0,
+      "precision_fallback_used": false,
+      "seed": 20260412,
+      "cold_load_happened": false,
+      "ref_cache_hit": true,
+      "ref_build_ms": 2.1,
+      "text_original": "यह दो दोस्तों के बीच है जो कुछ महीनों के बाद पकड़ रहे थे.",
+      "text_normalized": "यह दो दोस्तों के बीच है जो कुछ महीनों के बाद पकड़ रहे थे।",
+      "normalization_notes": [
+        "hi_danda_normalization"
+      ],
+      "duration_plan": {
+        "duration_frames": 1004,
+        "estimated_gen_s": 3.1398,
+        "floor_applied": false,
+        "min_gen_s": 1.1,
+        "ref_bytes": 350,
+        "gen_bytes": 145
+      },
+      "kannada_density_advisory": null,
+      "duration_fit": {
+        "duration_target_s": 3.68,
+        "strict_fit": {
+          "sample_rate": 24000,
+          "original_duration_s": 2.9447,
+          "target_duration_s": 3.68,
+          "fitted_duration_s": 3.3351,
+          "required_ratio": 0.8002,
+          "applied_ratio": 0.88,
+          "was_clamped": true,
+          "overflow_s": 0.0,
+          "method": "ffmpeg_atempo"
+        },
+        "final_fit": {
+          "sample_rate": 24000,
+          "original_duration_s": 2.9447,
+          "target_duration_s": 3.68,
+          "fitted_duration_s": 3.3351,
+          "required_ratio": 0.8002,
+          "applied_ratio": 0.88,
+          "was_clamped": true,
+          "overflow_s": 0.0,
+          "method": "ffmpeg_atempo"
+        },
+        "pause_borrowed": false,
+        "pause_borrow_s": 0.0,
+        "overflow_s": 0.0,
+        "overflow_detected": false,
+        "was_clamped_safe_limit": true,
+        "safe_rate_bounds": [
+          0.88,
+          1.18
+        ]
+      },
+      "timings": {
+        "total_wall_ms": 2407.76,
+        "inference_s": 2.1462,
+        "txt_ms": 0.71,
+        "dit_ms": 2138.42,
+        "vocos_ms": 7.05,
+        "isolated_tts_rtf": 0.6891,
+        "end_to_end_call_rtf": 0.773
+      },
+      "audio": {
+        "file": {
+          "path": "C:\\Users\\User\\dubsync_voice\\work\\audio\\phase2g_tests\\B_hi_host_s08_c4.wav",
+          "file_bytes": 149548,
+          "sample_rate": 24000,
+          "channels": 1,
+          "bit_depth": 16,
+          "num_frames": 74752,
+          "duration_s": 3.1147
+        },
+        "raw_validation": {
+          "sample_rate": 24000,
+          "channels": 1,
+          "num_samples": 74752,
+          "duration_s": 3.1147,
+          "peak_linear": 0.29681,
+          "rms_linear": 0.04141,
+          "tp_dbtp": -10.47,
+          "clipped_samples": 0,
+          "clipped": false
+        },
+        "limiter": {
+          "rms_gain_db": 7.66,
+          "max_gr_db": 0.01,
+          "tp_dbtp": -2.82,
+          "ceiling_dbtp": -1.0
+        },
+        "trimmed": null,
+        "final_validation": {
+          "sample_rate": 24000,
+          "channels": 1,
+          "num_samples": 74752,
+          "duration_s": 3.1147,
+          "peak_linear": 0.71607,
+          "rms_linear": 0.1,
+          "tp_dbtp": -2.82,
+          "clipped_samples": 0,
+          "clipped": false
+        }
+      },
+      "speaker_meta": {
+        "speaker_id": "SPEAKER_00_HOST",
+        "reference_audio": "C:\\Users\\User\\dubsync_voice\\work\\refs_derived\\SPEAKER_00_HOST_clean.wav",
+        "audio_sha256": "8cd89c36281fca3bcbd61659d84e43dc85f1f6d98aff30d69829168aab134015",
+        "text_sha256": "682cd2949b6777f28d3c11fc7a6a998e959bd1740bd0bfc4ec369c307abdd6c8",
+        "ref_wav_frames": 710,
+        "ref_mel_frames": 711,
+        "ref_dur_s": 7.5789,
+        "sample_rate": 24000,
+        "channels": 1,
+        "cache_hit_count": 1,
+        "mel_cached_on_cuda": true
+      },
+      "gpu": {
+        "pre": {
+          "cuda_available": true,
+          "temp_c": 64,
+          "gpu_util_pct": 65,
+          "vram_used_mb": 2231,
+          "vram_free_mb": 3771,
+          "power_w": 71.1,
+          "torch_alloc_mb": 1354.4,
+          "torch_reserved_mb": 2118.0,
+          "torch_peak_alloc_mb": 2024.0,
+          "torch_peak_reserved_mb": 2118.0
+        },
+        "post": {
+          "cuda_available": true,
+          "temp_c": 66,
+          "gpu_util_pct": 98,
+          "vram_used_mb": 2233,
+          "vram_free_mb": 3769,
+          "power_w": 74.8,
+          "torch_alloc_mb": 1360.9,
+          "torch_reserved_mb": 2120.0,
+          "torch_peak_alloc_mb": 2030.0,
+          "torch_peak_reserved_mb": 2120.0
+        },
+        "thermal_hard_stop_c": 85
+      },
+      "limitations": {
+        "kannada_asr_cer": "BLOCKED (no verified native Kannada ASR cached locally)",
+        "male_voice_validation": "BLOCKED (no authorized male English reference available)"
+      },
+      "test_label": "B_hi_host_s08_c4",
+      "seg_idx": 8,
+      "vs_phase2f_c4": {
+        "p2f_dur_s": 3.1147,
+        "dur_delta_s": 0.0,
+        "p2f_wall_s": 2.428,
+        "p2f_rtf": 0.7795,
+        "p2f_tp_dbtp": -2.82
+      }
+    },
+    {
+      "status": "OK",
+      "output_path": "C:\\Users\\User\\dubsync_voice\\work\\audio\\phase2g_tests\\B_hi_guest_s08_c4.wav",
+      "language": "hi",
+      "speaker_id": "SPEAKER_01_GUEST",
+      "config_requested": "balanced",
+      "config_selected": "C4_refcache_bf16_nfe16",
+      "precision": "bf16",
+      "vocoder_precision": "fp32",
+      "nfe_step": 16,
+      "cfg_strength": 2.0,
+      "sway_sampling_coef": -1.0,
+      "precision_fallback_used": false,
+      "seed": 20260412,
+      "cold_load_happened": false,
+      "ref_cache_hit": false,
+      "ref_build_ms": 35.1,
+      "text_original": "यह दो दोस्तों के बीच है जो कुछ महीनों के बाद पकड़ रहे थे.",
+      "text_normalized": "यह दो दोस्तों के बीच है जो कुछ महीनों के बाद पकड़ रहे थे।",
+      "normalization_notes": [
+        "hi_danda_normalization"
+      ],
+      "duration_plan": {
+        "duration_frames": 721,
+        "estimated_gen_s": 3.6892,
+        "floor_applied": false,
+        "min_gen_s": 1.1,
+        "ref_bytes": 158,
+        "gen_bytes": 145
+      },
+      "kannada_density_advisory": null,
+      "duration_fit": {
+        "duration_target_s": 3.68,
+        "strict_fit": {
+          "sample_rate": 24000,
+          "original_duration_s": 3.4187,
+          "target_duration_s": 3.68,
+          "fitted_duration_s": 3.6777,
+          "required_ratio": 0.929,
+          "applied_ratio": 0.929,
+          "was_clamped": false,
+          "overflow_s": 0.0,
+          "method": "ffmpeg_atempo"
+        },
+        "final_fit": {
+          "sample_rate": 24000,
+          "original_duration_s": 3.4187,
+          "target_duration_s": 3.68,
+          "fitted_duration_s": 3.6777,
+          "required_ratio": 0.929,
+          "applied_ratio": 0.929,
+          "was_clamped": false,
+          "overflow_s": 0.0,
+          "method": "ffmpeg_atempo"
+        },
+        "pause_borrowed": false,
+        "pause_borrow_s": 0.0,
+        "overflow_s": 0.0,
+        "overflow_detected": false,
+        "was_clamped_safe_limit": false,
+        "safe_rate_bounds": [
+          0.88,
+          1.18
+        ]
+      },
+      "timings": {
+        "total_wall_ms": 2006.53,
+        "inference_s": 1.6991,
+        "txt_ms": 0.6,
+        "dit_ms": 1692.57,
+        "vocos_ms": 5.94,
+        "isolated_tts_rtf": 0.4644,
+        "end_to_end_call_rtf": 0.5484
+      },
+      "audio": {
+        "file": {
+          "path": "C:\\Users\\User\\dubsync_voice\\work\\audio\\phase2g_tests\\B_hi_guest_s08_c4.wav",
+          "file_bytes": 175660,
+          "sample_rate": 24000,
+          "channels": 1,
+          "bit_depth": 16,
+          "num_frames": 87808,
+          "duration_s": 3.6587
+        },
+        "raw_validation": {
+          "sample_rate": 24000,
+          "channels": 1,
+          "num_samples": 87808,
+          "duration_s": 3.6587,
+          "peak_linear": 0.37086,
+          "rms_linear": 0.04506,
+          "tp_dbtp": -8.61,
+          "clipped_samples": 0,
+          "clipped": false
+        },
+        "limiter": {
+          "rms_gain_db": 6.92,
+          "max_gr_db": 0.22,
+          "tp_dbtp": -1.91,
+          "ceiling_dbtp": -1.0
+        },
+        "trimmed": null,
+        "final_validation": {
+          "sample_rate": 24000,
+          "channels": 1,
+          "num_samples": 87808,
+          "duration_s": 3.6587,
+          "peak_linear": 0.80222,
+          "rms_linear": 0.09999,
+          "tp_dbtp": -1.91,
+          "clipped_samples": 0,
+          "clipped": false
+        }
+      },
+      "speaker_meta": {
+        "speaker_id": "SPEAKER_01_GUEST",
+        "reference_audio": "C:\\Users\\User\\dubsync_voice\\work\\refs_derived\\SPEAKER_01_GUEST_clean.wav",
+        "audio_sha256": "5409ffdde029925bcd3965ac5c667f5cb1bf61ad80e4cc60b0e074f377856380",
+        "text_sha256": "d7b2b0b8d00e7c39f3598fc86387b3394b26c70eac439ed4315a9aa6337ff464",
+        "ref_wav_frames": 376,
+        "ref_mel_frames": 377,
+        "ref_dur_s": 4.0199,
+        "sample_rate": 24000,
+        "channels": 1,
+        "cache_hit_count": 0,
+        "mel_cached_on_cuda": true
+      },
+      "gpu": {
+        "pre": {
+          "cuda_available": true,
+          "temp_c": 62,
+          "gpu_util_pct": 0,
+          "vram_used_mb": 2233,
+          "vram_free_mb": 3769,
+          "power_w": 68.14,
+          "torch_alloc_mb": 1354.4,
+          "torch_reserved_mb": 2120.0,
+          "torch_peak_alloc_mb": 2030.0,
+          "torch_peak_reserved_mb": 2120.0
+        },
+        "post": {
+          "cuda_available": true,
+          "temp_c": 67,
+          "gpu_util_pct": 96,
+          "vram_used_mb": 2233,
+          "vram_free_mb": 3769,
+          "power_w": 72.64,
+          "torch_alloc_mb": 1359.2,
+          "torch_reserved_mb": 2120.0,
+          "torch_peak_alloc_mb": 2036.3,
+          "torch_peak_reserved_mb": 2120.0
+        },
+        "thermal_hard_stop_c": 85
+      },
+      "limitations": {
+        "kannada_asr_cer": "BLOCKED (no verified native Kannada ASR cached locally)",
+        "male_voice_validation": "BLOCKED (no authorized male English reference available)"
+      },
+      "test_label": "B_hi_guest_s08_c4",
+      "seg_idx": 8,
+      "vs_phase2f_c4": {
+        "p2f_dur_s": 3.6587,
+        "dur_delta_s": 0.0,
+        "p2f_wall_s": 1.987,
+        "p2f_rtf": 0.543,
+        "p2f_tp_dbtp": -1.91
+      }
+    },
+    {
+      "status": "OK",
+      "output_path": "C:\\Users\\User\\dubsync_voice\\work\\audio\\phase2g_tests\\C_kn_host_s00_c4.wav",
+      "language": "kn",
+      "speaker_id": "SPEAKER_00_HOST",
+      "config_requested": "balanced",
+      "config_selected": "C4_refcache_bf16_nfe16",
+      "precision": "bf16",
+      "vocoder_precision": "fp32",
+      "nfe_step": 16,
+      "cfg_strength": 2.0,
+      "sway_sampling_coef": -1.0,
+      "precision_fallback_used": false,
+      "seed": 20260412,
+      "cold_load_happened": false,
+      "ref_cache_hit": true,
+      "ref_build_ms": 2.27,
+      "text_original": "ಚುನಾವಣಾ ಪ್ರಚಾರ ನಡೆಯುತ್ತಿತ್ತು.",
+      "text_normalized": "ಚುನಾವಣಾ ಪ್ರಚಾರ ನಡೆಯುತ್ತಿತ್ತು.",
+      "normalization_notes": [],
+      "duration_plan": {
+        "duration_frames": 874,
+        "estimated_gen_s": 1.754,
+        "floor_applied": false,
+        "min_gen_s": 1.1,
+        "ref_bytes": 350,
+        "gen_bytes": 81
+      },
+      "kannada_density_advisory": {
+        "char_count": 29,
+        "required_cps": 19.08,
+        "nominal_range_cps": "14.8–15.4",
+        "slot_overload_warning": false
+      },
+      "duration_fit": {
+        "duration_target_s": 1.52,
+        "strict_fit": {
+          "sample_rate": 24000,
+          "original_duration_s": 1.513,
+          "target_duration_s": 1.52,
+          "fitted_duration_s": 1.513,
+          "required_ratio": 0.9954,
+          "applied_ratio": 1.0,
+          "was_clamped": false,
+          "overflow_s": 0.0,
+          "method": "noop_within_tol"
+        },
+        "final_fit": {
+          "sample_rate": 24000,
+          "original_duration_s": 1.513,
+          "target_duration_s": 1.52,
+          "fitted_duration_s": 1.513,
+          "required_ratio": 0.9954,
+          "applied_ratio": 1.0,
+          "was_clamped": false,
+          "overflow_s": 0.0,
+          "method": "noop_within_tol"
+        },
+        "pause_borrowed": false,
+        "pause_borrow_s": 0.0,
+        "overflow_s": 0.0,
+        "overflow_detected": false,
+        "was_clamped_safe_limit": false,
+        "safe_rate_bounds": [
+          0.88,
+          1.18
+        ]
+      },
+      "timings": {
+        "total_wall_ms": 2141.01,
+        "inference_s": 1.9805,
+        "txt_ms": 1.23,
+        "dit_ms": 1974.64,
+        "vocos_ms": 4.59,
+        "isolated_tts_rtf": 1.1461,
+        "end_to_end_call_rtf": 1.239
+      },
+      "audio": {
+        "file": {
+          "path": "C:\\Users\\User\\dubsync_voice\\work\\audio\\phase2g_tests\\C_kn_host_s00_c4.wav",
+          "file_bytes": 82988,
+          "sample_rate": 24000,
+          "channels": 1,
+          "bit_depth": 16,
+          "num_frames": 41472,
+          "duration_s": 1.728
+        },
+        "raw_validation": {
+          "sample_rate": 24000,
+          "channels": 1,
+          "num_samples": 41472,
+          "duration_s": 1.728,
+          "peak_linear": 0.22422,
+          "rms_linear": 0.03901,
+          "tp_dbtp": -12.95,
+          "clipped_samples": 0,
+          "clipped": false
+        },
+        "limiter": {
+          "rms_gain_db": 8.18,
+          "max_gr_db": 0.0,
+          "tp_dbtp": -4.78,
+          "ceiling_dbtp": -1.0
+        },
+        "trimmed": null,
+        "final_validation": {
+          "sample_rate": 24000,
+          "channels": 1,
+          "num_samples": 41472,
+          "duration_s": 1.728,
+          "peak_linear": 0.5747,
+          "rms_linear": 0.1,
+          "tp_dbtp": -4.78,
+          "clipped_samples": 0,
+          "clipped": false
+        }
+      },
+      "speaker_meta": {
+        "speaker_id": "SPEAKER_00_HOST",
+        "reference_audio": "C:\\Users\\User\\dubsync_voice\\work\\refs_derived\\SPEAKER_00_HOST_clean.wav",
+        "audio_sha256": "8cd89c36281fca3bcbd61659d84e43dc85f1f6d98aff30d69829168aab134015",
+        "text_sha256": "682cd2949b6777f28d3c11fc7a6a998e959bd1740bd0bfc4ec369c307abdd6c8",
+        "ref_wav_frames": 710,
+        "ref_mel_frames": 711,
+        "ref_dur_s": 7.5789,
+        "sample_rate": 24000,
+        "channels": 1,
+        "cache_hit_count": 2,
+        "mel_cached_on_cuda": true
+      },
+      "gpu": {
+        "pre": {
+          "cuda_available": true,
+          "temp_c": 64,
+          "gpu_util_pct": 0,
+          "vram_used_mb": 2233,
+          "vram_free_mb": 3769,
+          "power_w": 67.54,
+          "torch_alloc_mb": 1354.6,
+          "torch_reserved_mb": 2120.0,
+          "torch_peak_alloc_mb": 2036.3,
+          "torch_peak_reserved_mb": 2120.0
+        },
+        "post": {
+          "cuda_available": true,
+          "temp_c": 69,
+          "gpu_util_pct": 97,
+          "vram_used_mb": 2233,
+          "vram_free_mb": 3769,
+          "power_w": 74.35,
+          "torch_alloc_mb": 1360.2,
+          "torch_reserved_mb": 2120.0,
+          "torch_peak_alloc_mb": 2035.6,
+          "torch_peak_reserved_mb": 2120.0
+        },
+        "thermal_hard_stop_c": 85
+      },
+      "limitations": {
+        "kannada_asr_cer": "BLOCKED (no verified native Kannada ASR cached locally)",
+        "male_voice_validation": "BLOCKED (no authorized male English reference available)"
+      },
+      "test_label": "C_kn_host_s00_c4",
+      "seg_idx": 0,
+      "vs_phase2f_c4": {
+        "p2f_dur_s": 1.728,
+        "dur_delta_s": 0.0,
+        "p2f_wall_s": 2.113,
+        "p2f_rtf": 1.2227,
+        "p2f_tp_dbtp": -4.78
+      }
+    },
+    {
+      "status": "OK",
+      "output_path": "C:\\Users\\User\\dubsync_voice\\work\\audio\\phase2g_tests\\C_kn_guest_s14_c4.wav",
+      "language": "kn",
+      "speaker_id": "SPEAKER_01_GUEST",
+      "config_requested": "balanced",
+      "config_selected": "C4_refcache_bf16_nfe16",
+      "precision": "bf16",
+      "vocoder_precision": "fp32",
+      "nfe_step": 16,
+      "cfg_strength": 2.0,
+      "sway_sampling_coef": -1.0,
+      "precision_fallback_used": false,
+      "seed": 20260412,
+      "cold_load_happened": false,
+      "ref_cache_hit": true,
+      "ref_build_ms": 1.73,
+      "text_original": "ಜಗತ್ತು ಬೇರೆ ಇತ್ತು, ಸುಮಾರು ಹತ್ತು ವರ್ಷದ ಹಿಂದೆ ಪದವಿ ಮುಗಿಸಿದೆ.",
+      "text_normalized": "ಜಗತ್ತು ಬೇರೆ ಇತ್ತು, ಸುಮಾರು ಹತ್ತು ವರ್ಷದ ಹಿಂದೆ ಪದವಿ ಮುಗಿಸಿದೆ.",
+      "normalization_notes": [],
+      "duration_plan": {
+        "duration_frames": 742,
+        "estimated_gen_s": 3.9181,
+        "floor_applied": false,
+        "min_gen_s": 1.1,
+        "ref_bytes": 158,
+        "gen_bytes": 154
+      },
+      "kannada_density_advisory": {
+        "char_count": 58,
+        "required_cps": 23.2,
+        "nominal_range_cps": "14.8–15.4",
+        "slot_overload_warning": true
+      },
+      "duration_fit": {
+        "duration_target_s": 2.5,
+        "strict_fit": {
+          "sample_rate": 24000,
+          "original_duration_s": 3.6877,
+          "target_duration_s": 2.5,
+          "fitted_duration_s": 3.1296,
+          "required_ratio": 1.4751,
+          "applied_ratio": 1.18,
+          "was_clamped": true,
+          "overflow_s": 0.6296,
+          "method": "ffmpeg_atempo"
+        },
+        "final_fit": {
+          "sample_rate": 24000,
+          "original_duration_s": 3.6877,
+          "target_duration_s": 3.0,
+          "fitted_duration_s": 3.1296,
+          "required_ratio": 1.2292,
+          "applied_ratio": 1.18,
+          "was_clamped": true,
+          "overflow_s": 0.1296,
+          "method": "ffmpeg_atempo"
+        },
+        "pause_borrowed": true,
+        "pause_borrow_s": 0.5,
+        "overflow_s": 0.1296,
+        "overflow_detected": true,
+        "was_clamped_safe_limit": true,
+        "safe_rate_bounds": [
+          0.88,
+          1.18
+        ]
+      },
+      "timings": {
+        "total_wall_ms": 1947.15,
+        "inference_s": 1.6947,
+        "txt_ms": 0.54,
+        "dit_ms": 1688.31,
+        "vocos_ms": 5.9,
+        "isolated_tts_rtf": 0.4365,
+        "end_to_end_call_rtf": 0.5015
+      },
+      "audio": {
+        "file": {
+          "path": "C:\\Users\\User\\dubsync_voice\\work\\audio\\phase2g_tests\\C_kn_guest_s14_c4.wav",
+          "file_bytes": 186412,
+          "sample_rate": 24000,
+          "channels": 1,
+          "bit_depth": 16,
+          "num_frames": 93184,
+          "duration_s": 3.8827
+        },
+        "raw_validation": {
+          "sample_rate": 24000,
+          "channels": 1,
+          "num_samples": 93184,
+          "duration_s": 3.8827,
+          "peak_linear": 0.35535,
+          "rms_linear": 0.05226,
+          "tp_dbtp": -8.95,
+          "clipped_samples": 0,
+          "clipped": false
+        },
+        "limiter": {
+          "rms_gain_db": 5.64,
+          "max_gr_db": 0.0,
+          "tp_dbtp": -3.32,
+          "ceiling_dbtp": -1.0
+        },
+        "trimmed": null,
+        "final_validation": {
+          "sample_rate": 24000,
+          "channels": 1,
+          "num_samples": 93184,
+          "duration_s": 3.8827,
+          "peak_linear": 0.67994,
+          "rms_linear": 0.1,
+          "tp_dbtp": -3.32,
+          "clipped_samples": 0,
+          "clipped": false
+        }
+      },
+      "speaker_meta": {
+        "speaker_id": "SPEAKER_01_GUEST",
+        "reference_audio": "C:\\Users\\User\\dubsync_voice\\work\\refs_derived\\SPEAKER_01_GUEST_clean.wav",
+        "audio_sha256": "5409ffdde029925bcd3965ac5c667f5cb1bf61ad80e4cc60b0e074f377856380",
+        "text_sha256": "d7b2b0b8d00e7c39f3598fc86387b3394b26c70eac439ed4315a9aa6337ff464",
+        "ref_wav_frames": 376,
+        "ref_mel_frames": 377,
+        "ref_dur_s": 4.0199,
+        "sample_rate": 24000,
+        "channels": 1,
+        "cache_hit_count": 1,
+        "mel_cached_on_cuda": true
+      },
+      "gpu": {
+        "pre": {
+          "cuda_available": true,
+          "temp_c": 69,
+          "gpu_util_pct": 97,
+          "vram_used_mb": 2233,
+          "vram_free_mb": 3769,
+          "power_w": 74.35,
+          "torch_alloc_mb": 1354.6,
+          "torch_reserved_mb": 2120.0,
+          "torch_peak_alloc_mb": 2035.6,
+          "torch_peak_reserved_mb": 2120.0
+        },
+        "post": {
+          "cuda_available": true,
+          "temp_c": 69,
+          "gpu_util_pct": 98,
+          "vram_used_mb": 2233,
+          "vram_free_mb": 3769,
+          "power_w": 73.49,
+          "torch_alloc_mb": 1359.4,
+          "torch_reserved_mb": 2120.0,
+          "torch_peak_alloc_mb": 2048.0,
+          "torch_peak_reserved_mb": 2120.0
+        },
+        "thermal_hard_stop_c": 85
+      },
+      "limitations": {
+        "kannada_asr_cer": "BLOCKED (no verified native Kannada ASR cached locally)",
+        "male_voice_validation": "BLOCKED (no authorized male English reference available)"
+      },
+      "test_label": "C_kn_guest_s14_c4",
+      "seg_idx": 14,
+      "vs_phase2f_c4": {
+        "p2f_dur_s": 3.8827,
+        "dur_delta_s": 0.0,
+        "p2f_wall_s": 2.029,
+        "p2f_rtf": 0.5226,
+        "p2f_tp_dbtp": -3.32
+      }
+    },
+    {
+      "status": "OK",
+      "output_path": "C:\\Users\\User\\dubsync_voice\\work\\audio\\phase2g_tests\\C_kn_host_s22_c4.wav",
+      "language": "kn",
+      "speaker_id": "SPEAKER_00_HOST",
+      "config_requested": "balanced",
+      "config_selected": "C4_refcache_bf16_nfe16",
+      "precision": "bf16",
+      "vocoder_precision": "fp32",
+      "nfe_step": 16,
+      "cfg_strength": 2.0,
+      "sway_sampling_coef": -1.0,
+      "precision_fallback_used": false,
+      "seed": 20260412,
+      "cold_load_happened": false,
+      "ref_cache_hit": true,
+      "ref_build_ms": 4.05,
+      "text_original": "ತರಗತಿಯಲ್ಲಿ ಅವಳನ್ನ ಪ್ರಶ್ನೆ ಕೇಳ್ಬೇಕು, ಆದ್ರೆ ತುಂಬಾ ನಾಚಿಕೆ, ಸಂಕೋಚ. ಹೇಗೆ ಕೇಳಲಿ?",
+      "text_normalized": "ತರಗತಿಯಲ್ಲಿ ಅವಳನ್ನ ಪ್ರಶ್ನೆ ಕೇಳ್ಬೇಕು, ಆದ್ರೆ ತುಂಬಾ ನಾಚಿಕೆ, ಸಂಕೋಚ. ಹೇಗೆ ಕೇಳಲಿ?",
+      "normalization_notes": [],
+      "duration_plan": {
+        "duration_frames": 1107,
+        "estimated_gen_s": 4.2442,
+        "floor_applied": false,
+        "min_gen_s": 1.1,
+        "ref_bytes": 350,
+        "gen_bytes": 196
+      },
+      "kannada_density_advisory": {
+        "char_count": 74,
+        "required_cps": 14.18,
+        "nominal_range_cps": "14.8–15.4",
+        "slot_overload_warning": false
+      },
+      "duration_fit": {
+        "duration_target_s": 5.22,
+        "strict_fit": {
+          "sample_rate": 24000,
+          "original_duration_s": 4.0533,
+          "target_duration_s": 5.22,
+          "fitted_duration_s": 4.5947,
+          "required_ratio": 0.7765,
+          "applied_ratio": 0.88,
+          "was_clamped": true,
+          "overflow_s": 0.0,
+          "method": "ffmpeg_atempo"
+        },
+        "final_fit": {
+          "sample_rate": 24000,
+          "original_duration_s": 4.0533,
+          "target_duration_s": 5.22,
+          "fitted_duration_s": 4.5947,
+          "required_ratio": 0.7765,
+          "applied_ratio": 0.88,
+          "was_clamped": true,
+          "overflow_s": 0.0,
+          "method": "ffmpeg_atempo"
+        },
+        "pause_borrowed": false,
+        "pause_borrow_s": 0.0,
+        "overflow_s": 0.0,
+        "overflow_detected": false,
+        "was_clamped_safe_limit": true,
+        "safe_rate_bounds": [
+          0.88,
+          1.18
+        ]
+      },
+      "timings": {
+        "total_wall_ms": 2649.53,
+        "inference_s": 2.4025,
+        "txt_ms": 1.28,
+        "dit_ms": 2395.02,
+        "vocos_ms": 6.2,
+        "isolated_tts_rtf": 0.5702,
+        "end_to_end_call_rtf": 0.6288
+      },
+      "audio": {
+        "file": {
+          "path": "C:\\Users\\User\\dubsync_voice\\work\\audio\\phase2g_tests\\C_kn_host_s22_c4.wav",
+          "file_bytes": 202284,
+          "sample_rate": 24000,
+          "channels": 1,
+          "bit_depth": 16,
+          "num_frames": 101120,
+          "duration_s": 4.2133
+        },
+        "raw_validation": {
+          "sample_rate": 24000,
+          "channels": 1,
+          "num_samples": 101120,
+          "duration_s": 4.2133,
+          "peak_linear": 0.35809,
+          "rms_linear": 0.03994,
+          "tp_dbtp": -8.7,
+          "clipped_samples": 0,
+          "clipped": false
+        },
+        "limiter": {
+          "rms_gain_db": 7.97,
+          "max_gr_db": 0.56,
+          "tp_dbtp": -1.38,
+          "ceiling_dbtp": -1.0
+        },
+        "trimmed": null,
+        "final_validation": {
+          "sample_rate": 24000,
+          "channels": 1,
+          "num_samples": 101120,
+          "duration_s": 4.2133,
+          "peak_linear": 0.84036,
+          "rms_linear": 0.09995,
+          "tp_dbtp": -1.38,
+          "clipped_samples": 0,
+          "clipped": false
+        }
+      },
+      "speaker_meta": {
+        "speaker_id": "SPEAKER_00_HOST",
+        "reference_audio": "C:\\Users\\User\\dubsync_voice\\work\\refs_derived\\SPEAKER_00_HOST_clean.wav",
+        "audio_sha256": "8cd89c36281fca3bcbd61659d84e43dc85f1f6d98aff30d69829168aab134015",
+        "text_sha256": "682cd2949b6777f28d3c11fc7a6a998e959bd1740bd0bfc4ec369c307abdd6c8",
+        "ref_wav_frames": 710,
+        "ref_mel_frames": 711,
+        "ref_dur_s": 7.5789,
+        "sample_rate": 24000,
+        "channels": 1,
+        "cache_hit_count": 3,
+        "mel_cached_on_cuda": true
+      },
+      "gpu": {
+        "pre": {
+          "cuda_available": true,
+          "temp_c": 69,
+          "gpu_util_pct": 68,
+          "vram_used_mb": 2233,
+          "vram_free_mb": 3769,
+          "power_w": 72.28,
+          "torch_alloc_mb": 1354.6,
+          "torch_reserved_mb": 2120.0,
+          "torch_peak_alloc_mb": 2048.0,
+          "torch_peak_reserved_mb": 2120.0
+        },
+        "post": {
+          "cuda_available": true,
+          "temp_c": 71,
+          "gpu_util_pct": 98,
+          "vram_used_mb": 2233,
+          "vram_free_mb": 3769,
+          "power_w": 74.77,
+          "torch_alloc_mb": 1361.7,
+          "torch_reserved_mb": 2120.0,
+          "torch_peak_alloc_mb": 2054.4,
+          "torch_peak_reserved_mb": 2120.0
+        },
+        "thermal_hard_stop_c": 85
+      },
+      "limitations": {
+        "kannada_asr_cer": "BLOCKED (no verified native Kannada ASR cached locally)",
+        "male_voice_validation": "BLOCKED (no authorized male English reference available)"
+      },
+      "test_label": "C_kn_host_s22_c4",
+      "seg_idx": 22,
+      "vs_phase2f_c4": {
+        "p2f_dur_s": 4.2133,
+        "dur_delta_s": 0.0,
+        "p2f_wall_s": 2.768,
+        "p2f_rtf": 0.657,
+        "p2f_tp_dbtp": -1.38
+      }
+    },
+    {
+      "status": "OK",
+      "output_path": "C:\\Users\\User\\dubsync_voice\\work\\audio\\phase2g_tests\\M_fallback_c3_high.wav",
+      "language": "hi",
+      "speaker_id": "SPEAKER_00_HOST",
+      "config_requested": "high",
+      "config_selected": "C3_refcache_bf16_nfe24",
+      "precision": "bf16",
+      "vocoder_precision": "fp32",
+      "nfe_step": 24,
+      "cfg_strength": 2.0,
+      "sway_sampling_coef": -1.0,
+      "precision_fallback_used": false,
+      "seed": 20260412,
+      "cold_load_happened": false,
+      "ref_cache_hit": true,
+      "ref_build_ms": 3.05,
+      "text_original": "यह दो दोस्तों के बीच है जो कुछ महीनों के बाद पकड़ रहे थे.",
+      "text_normalized": "यह दो दोस्तों के बीच है जो कुछ महीनों के बाद पकड़ रहे थे।",
+      "normalization_notes": [
+        "hi_danda_normalization"
+      ],
+      "duration_plan": {
+        "duration_frames": 1004,
+        "estimated_gen_s": 3.1398,
+        "floor_applied": false,
+        "min_gen_s": 1.1,
+        "ref_bytes": 350,
+        "gen_bytes": 145
+      },
+      "kannada_density_advisory": null,
+      "duration_fit": {
+        "duration_target_s": 3.68,
+        "strict_fit": {
+          "sample_rate": 24000,
+          "original_duration_s": 2.9497,
+          "target_duration_s": 3.68,
+          "fitted_duration_s": 3.344,
+          "required_ratio": 0.8015,
+          "applied_ratio": 0.88,
+          "was_clamped": true,
+          "overflow_s": 0.0,
+          "method": "ffmpeg_atempo"
+        },
+        "final_fit": {
+          "sample_rate": 24000,
+          "original_duration_s": 2.9497,
+          "target_duration_s": 3.68,
+          "fitted_duration_s": 3.344,
+          "required_ratio": 0.8015,
+          "applied_ratio": 0.88,
+          "was_clamped": true,
+          "overflow_s": 0.0,
+          "method": "ffmpeg_atempo"
+        },
+        "pause_borrowed": false,
+        "pause_borrow_s": 0.0,
+        "overflow_s": 0.0,
+        "overflow_detected": false,
+        "was_clamped_safe_limit": true,
+        "safe_rate_bounds": [
+          0.88,
+          1.18
+        ]
+      },
+      "timings": {
+        "total_wall_ms": 3450.86,
+        "inference_s": 3.229,
+        "txt_ms": 1.06,
+        "dit_ms": 3223.9,
+        "vocos_ms": 4.06,
+        "isolated_tts_rtf": 1.0367,
+        "end_to_end_call_rtf": 1.1079
+      },
+      "audio": {
+        "file": {
+          "path": "C:\\Users\\User\\dubsync_voice\\work\\audio\\phase2g_tests\\M_fallback_c3_high.wav",
+          "file_bytes": 149548,
+          "sample_rate": 24000,
+          "channels": 1,
+          "bit_depth": 16,
+          "num_frames": 74752,
+          "duration_s": 3.1147
+        },
+        "raw_validation": {
+          "sample_rate": 24000,
+          "channels": 1,
+          "num_samples": 74752,
+          "duration_s": 3.1147,
+          "peak_linear": 0.32416,
+          "rms_linear": 0.043,
+          "tp_dbtp": -9.77,
+          "clipped_samples": 0,
+          "clipped": false
+        },
+        "limiter": {
+          "rms_gain_db": 7.33,
+          "max_gr_db": 0.05,
+          "tp_dbtp": -2.49,
+          "ceiling_dbtp": -1.0
+        },
+        "trimmed": null,
+        "final_validation": {
+          "sample_rate": 24000,
+          "channels": 1,
+          "num_samples": 74752,
+          "duration_s": 3.1147,
+          "peak_linear": 0.74987,
+          "rms_linear": 0.1,
+          "tp_dbtp": -2.49,
+          "clipped_samples": 0,
+          "clipped": false
+        }
+      },
+      "speaker_meta": {
+        "speaker_id": "SPEAKER_00_HOST",
+        "reference_audio": "C:\\Users\\User\\dubsync_voice\\work\\refs_derived\\SPEAKER_00_HOST_clean.wav",
+        "audio_sha256": "8cd89c36281fca3bcbd61659d84e43dc85f1f6d98aff30d69829168aab134015",
+        "text_sha256": "682cd2949b6777f28d3c11fc7a6a998e959bd1740bd0bfc4ec369c307abdd6c8",
+        "ref_wav_frames": 710,
+        "ref_mel_frames": 711,
+        "ref_dur_s": 7.5789,
+        "sample_rate": 24000,
+        "channels": 1,
+        "cache_hit_count": 4,
+        "mel_cached_on_cuda": true
+      },
+      "gpu": {
+        "pre": {
+          "cuda_available": true,
+          "temp_c": 71,
+          "gpu_util_pct": 98,
+          "vram_used_mb": 2233,
+          "vram_free_mb": 3769,
+          "power_w": 74.77,
+          "torch_alloc_mb": 1354.6,
+          "torch_reserved_mb": 2120.0,
+          "torch_peak_alloc_mb": 2054.4,
+          "torch_peak_reserved_mb": 2120.0
+        },
+        "post": {
+          "cuda_available": true,
+          "temp_c": 72,
+          "gpu_util_pct": 97,
+          "vram_used_mb": 2233,
+          "vram_free_mb": 3769,
+          "power_w": 74.61,
+          "torch_alloc_mb": 1364.1,
+          "torch_reserved_mb": 2120.0,
+          "torch_peak_alloc_mb": 2033.5,
+          "torch_peak_reserved_mb": 2120.0
+        },
+        "thermal_hard_stop_c": 85
+      },
+      "limitations": {
+        "kannada_asr_cer": "BLOCKED (no verified native Kannada ASR cached locally)",
+        "male_voice_validation": "BLOCKED (no authorized male English reference available)"
+      },
+      "test_label": "M_fallback_c3_high",
+      "seg_idx": 8
+    },
+    {
+      "status": "OK",
+      "output_path": "C:\\Users\\User\\dubsync_voice\\work\\audio\\phase2g_tests\\M_fallback_c2_max.wav",
+      "language": "kn",
+      "speaker_id": "SPEAKER_00_HOST",
+      "config_requested": "max_quality",
+      "config_selected": "C2_refcache_bf16_nfe32",
+      "precision": "bf16",
+      "vocoder_precision": "fp32",
+      "nfe_step": 32,
+      "cfg_strength": 2.0,
+      "sway_sampling_coef": -1.0,
+      "precision_fallback_used": false,
+      "seed": 20260412,
+      "cold_load_happened": false,
+      "ref_cache_hit": true,
+      "ref_build_ms": 4.16,
+      "text_original": "ಚುನಾವಣಾ ಪ್ರಚಾರ ನಡೆಯುತ್ತಿತ್ತು.",
+      "text_normalized": "ಚುನಾವಣಾ ಪ್ರಚಾರ ನಡೆಯುತ್ತಿತ್ತು.",
+      "normalization_notes": [],
+      "duration_plan": {
+        "duration_frames": 874,
+        "estimated_gen_s": 1.754,
+        "floor_applied": false,
+        "min_gen_s": 1.1,
+        "ref_bytes": 350,
+        "gen_bytes": 81
+      },
+      "kannada_density_advisory": {
+        "char_count": 29,
+        "required_cps": 19.08,
+        "nominal_range_cps": "14.8–15.4",
+        "slot_overload_warning": false
+      },
+      "duration_fit": {
+        "duration_target_s": 1.52,
+        "strict_fit": {
+          "sample_rate": 24000,
+          "original_duration_s": 1.553,
+          "target_duration_s": 1.52,
+          "fitted_duration_s": 1.5223,
+          "required_ratio": 1.0217,
+          "applied_ratio": 1.0217,
+          "was_clamped": false,
+          "overflow_s": 0.0023,
+          "method": "ffmpeg_atempo"
+        },
+        "final_fit": {
+          "sample_rate": 24000,
+          "original_duration_s": 1.553,
+          "target_duration_s": 1.52,
+          "fitted_duration_s": 1.5223,
+          "required_ratio": 1.0217,
+          "applied_ratio": 1.0217,
+          "was_clamped": false,
+          "overflow_s": 0.0023,
+          "method": "ffmpeg_atempo"
+        },
+        "pause_borrowed": false,
+        "pause_borrow_s": 0.0,
+        "overflow_s": 0.0023,
+        "overflow_detected": false,
+        "was_clamped_safe_limit": false,
+        "safe_rate_bounds": [
+          0.88,
+          1.18
+        ]
+      },
+      "timings": {
+        "total_wall_ms": 6842.72,
+        "inference_s": 4.0533,
+        "txt_ms": 1.68,
+        "dit_ms": 4048.67,
+        "vocos_ms": 2.91,
+        "isolated_tts_rtf": 2.3457,
+        "end_to_end_call_rtf": 3.9599
+      },
+      "audio": {
+        "file": {
+          "path": "C:\\Users\\User\\dubsync_voice\\work\\audio\\phase2g_tests\\M_fallback_c2_max.wav",
+          "file_bytes": 82988,
+          "sample_rate": 24000,
+          "channels": 1,
+          "bit_depth": 16,
+          "num_frames": 41472,
+          "duration_s": 1.728
+        },
+        "raw_validation": {
+          "sample_rate": 24000,
+          "channels": 1,
+          "num_samples": 41472,
+          "duration_s": 1.728,
+          "peak_linear": 0.356,
+          "rms_linear": 0.04541,
+          "tp_dbtp": -8.91,
+          "clipped_samples": 0,
+          "clipped": false
+        },
+        "limiter": {
+          "rms_gain_db": 6.86,
+          "max_gr_db": 0.1,
+          "tp_dbtp": -2.15,
+          "ceiling_dbtp": -1.0
+        },
+        "trimmed": null,
+        "final_validation": {
+          "sample_rate": 24000,
+          "channels": 1,
+          "num_samples": 41472,
+          "duration_s": 1.728,
+          "peak_linear": 0.77456,
+          "rms_linear": 0.09999,
+          "tp_dbtp": -2.15,
+          "clipped_samples": 0,
+          "clipped": false
+        }
+      },
+      "speaker_meta": {
+        "speaker_id": "SPEAKER_00_HOST",
+        "reference_audio": "C:\\Users\\User\\dubsync_voice\\work\\refs_derived\\SPEAKER_00_HOST_clean.wav",
+        "audio_sha256": "8cd89c36281fca3bcbd61659d84e43dc85f1f6d98aff30d69829168aab134015",
+        "text_sha256": "682cd2949b6777f28d3c11fc7a6a998e959bd1740bd0bfc4ec369c307abdd6c8",
+        "ref_wav_frames": 710,
+        "ref_mel_frames": 711,
+        "ref_dur_s": 7.5789,
+        "sample_rate": 24000,
+        "channels": 1,
+        "cache_hit_count": 5,
+        "mel_cached_on_cuda": true
+      },
+      "gpu": {
+        "pre": {
+          "cuda_available": true,
+          "temp_c": 56,
+          "gpu_util_pct": 0,
+          "vram_used_mb": 2233,
+          "vram_free_mb": 3769,
+          "power_w": 11.36,
+          "torch_alloc_mb": 1354.6,
+          "torch_reserved_mb": 2120.0,
+          "torch_peak_alloc_mb": 2033.5,
+          "torch_peak_reserved_mb": 2120.0
+        },
+        "post": {
+          "cuda_available": true,
+          "temp_c": 73,
+          "gpu_util_pct": 98,
+          "vram_used_mb": 2233,
+          "vram_free_mb": 3769,
+          "power_w": 74.85,
+          "torch_alloc_mb": 1366.6,
+          "torch_reserved_mb": 2120.0,
+          "torch_peak_alloc_mb": 2039.5,
+          "torch_peak_reserved_mb": 2120.0
+        },
+        "thermal_hard_stop_c": 85
+      },
+      "limitations": {
+        "kannada_asr_cer": "BLOCKED (no verified native Kannada ASR cached locally)",
+        "male_voice_validation": "BLOCKED (no authorized male English reference available)"
+      },
+      "test_label": "M_fallback_c2_max",
+      "seg_idx": 0
+    }
+  ]
+}

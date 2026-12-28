@@ -1,0 +1,17 @@
+# DubSync AI — Known Limitations & Honest Risk Register
+
+**Date:** 2026-12-27  
+
+| Area | Status | Honest Description | Recommended Follow-Up |
+|---|---|---|---|
+| **Active DB Engine** | Verified | App runs on **SQLite** (`database/dubsync.db`), not PostgreSQL. Single-node local use is fine; concurrent multi-user production writes require migrating `DATABASE_URL` to PostgreSQL. | Configure `DATABASE_URL=postgresql://...` for public multi-user hosting. |
+| **Kannada Automated ASR CER** | **BLOCKED** | No verified native Kannada ASR model is cached locally (`faster-whisper small` outputs Devanagari for Kannada). Zero Kannada CER scores were fabricated. | Add a verified Kannada ASR model or complete human native-speaker review. |
+| **Authorized Male English Voice Test** | **BLOCKED** | Workspace contains only two female-presenting English reference speakers (`SPEAKER_00_HOST`, `SPEAKER_01_GUEST`). Male voice cloning quality is unverified. | Benchmark at least 2 authorized real human male English references with verified transcripts. |
+| **Formal Blind Human Listening** | **PENDING** | Phase 2D (`SEALED_BLIND_KEY.json`) and Phase 2F Kannada listening UI ([phase2f_kannada_listening.html](file:///d:/projects/DubSync%20AI/voice_engine/phase2f/phase2f_kannada_listening.html)) have `0` exported rating files submitted. | Complete listening check and export JSON/CSV ratings. |
+| **Cross-Lingual Voice Identity** | Partial | Resemblyzer cosine similarity across English → Hindi/Kannada is an imperfect proxy. No claim of 100% voice identity match or perfect human realism is made. | Pair objective checks with human listening per speaker. |
+| **Phonetic Reference Transcripts for Arbitrary User Uploads** | Limitation | IndicF5 avoids English prefix leakage best when `reference_text` is phonetic Devanagari (`B_deva_phonetic`). Automated English→Devanagari phonetic transliteration for arbitrary user uploads is not yet built into the diarization extractor. | Add an automatic, tested English→Devanagari phonetic transliterator (preserving `speaker_voice_overrides["reference_text_phonetic"]`). |
+| **Full 25-Min Live Render & Full-Pipeline RTF** | **NOT TESTED** | Isolated TTS RTF (`0.57×–0.84×` med/long) is verified, but a live 25-minute end-to-end video render (ASR + NLLB + IndicF5 + Wav2Lip) has not been executed on this laptop GPU. | Run a supervised 2-min → 10-min → 25-min video smoke test while monitoring GPU thermals (`<85°C`). |
+| **2 Pre-Existing Pytest Copy Assertions** | Minor | `test_about_page_loads` and `test_landing_page_render` check old pre-redesign HTML copy (`b'Technology Stack'`, etc.). | Update those 2 outdated string assertions in `tests/`. |
+| **Stale Pre-Migration `.pyc` Paths** | Cosmetic | Some test `.pyc` files still embed `C:\Users\User\OneDrive\Desktop\projects\DubSync AI` in tracebacks. | Safe to clear `__pycache__` folders anytime. |
+| **Existing Dev DB Test Side-Effect** | Disclosed | Running existing `pytest` cleared 3 prior dev rows (`2 pending`, `1 FAILED`) in `database/dubsync.db` (`users=0` unchanged). | Ensure `tests/conftest.py` always enforces isolated `sqlite:///:memory:` before running full pytest. |
+| **Public Deployment** | Blocked by Gate | Do not deploy publicly without PostgreSQL, strong `SECRET_KEY`, `INDICF5_WORKER_TOKEN`, HTTPS reverse proxy, and explicit user approval. | Keep bound to `127.0.0.1` for local use. |

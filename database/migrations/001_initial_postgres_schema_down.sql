@@ -1,0 +1,12 @@
+-- DubSync AI - Rollback Reference for Migration 001 (PostgreSQL)
+-- DO NOT RUN AGAINST PRODUCTION WITH LIVE USER DATA.
+-- Provided solely to document reversibility of 001_initial_postgres_schema.sql.
+-- Safe only when rolling back an empty / freshly migrated public schema.
+-- Never touches neon_auth schema.
+
+-- BEGIN;
+-- DROP TABLE IF EXISTS public.job_step_logs;
+-- DROP TABLE IF EXISTS public.custom_dictionary_entries;
+-- DROP TABLE IF EXISTS public.dubbing_jobs;
+-- DROP TABLE IF EXISTS public.users;
+-- COMMIT;

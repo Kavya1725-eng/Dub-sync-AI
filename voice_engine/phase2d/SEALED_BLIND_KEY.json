@@ -1,0 +1,269 @@
+{
+  "seed": 20260427,
+  "hi": [
+    {
+      "item_id": "HI-01",
+      "speaker_id": "SPEAKER_00_HOST",
+      "seg_idx": 0,
+      "mapping": {
+        "Clip A": "Phase2B",
+        "Clip B": "Phase2C",
+        "Clip C": "Phase2A"
+      }
+    },
+    {
+      "item_id": "HI-02",
+      "speaker_id": "SPEAKER_01_GUEST",
+      "seg_idx": 0,
+      "mapping": {
+        "Clip A": "Phase2B",
+        "Clip B": "Phase2C",
+        "Clip C": "Phase2A"
+      }
+    },
+    {
+      "item_id": "HI-03",
+      "speaker_id": "SPEAKER_00_HOST",
+      "seg_idx": 2,
+      "mapping": {
+        "Clip A": "Phase2C",
+        "Clip B": "Phase2A"
+      }
+    },
+    {
+      "item_id": "HI-04",
+      "speaker_id": "SPEAKER_00_HOST",
+      "seg_idx": 3,
+      "mapping": {
+        "Clip A": "Phase2A",
+        "Clip B": "Phase2C"
+      }
+    },
+    {
+      "item_id": "HI-05",
+      "speaker_id": "SPEAKER_01_GUEST",
+      "seg_idx": 4,
+      "mapping": {
+        "Clip A": "Phase2C",
+        "Clip B": "Phase2A"
+      }
+    },
+    {
+      "item_id": "HI-06",
+      "speaker_id": "SPEAKER_00_HOST",
+      "seg_idx": 8,
+      "mapping": {
+        "Clip A": "Phase2C",
+        "Clip B": "Phase2B",
+        "Clip C": "Phase2A"
+      }
+    },
+    {
+      "item_id": "HI-07",
+      "speaker_id": "SPEAKER_01_GUEST",
+      "seg_idx": 8,
+      "mapping": {
+        "Clip A": "Phase2A",
+        "Clip B": "Phase2B",
+        "Clip C": "Phase2C"
+      }
+    },
+    {
+      "item_id": "HI-08",
+      "speaker_id": "SPEAKER_00_HOST",
+      "seg_idx": 9,
+      "mapping": {
+        "Clip A": "Phase2B",
+        "Clip B": "Phase2C",
+        "Clip C": "Phase2A"
+      }
+    },
+    {
+      "item_id": "HI-09",
+      "speaker_id": "SPEAKER_01_GUEST",
+      "seg_idx": 9,
+      "mapping": {
+        "Clip A": "Phase2B",
+        "Clip B": "Phase2A",
+        "Clip C": "Phase2C"
+      }
+    },
+    {
+      "item_id": "HI-10",
+      "speaker_id": "SPEAKER_01_GUEST",
+      "seg_idx": 14,
+      "mapping": {
+        "Clip A": "Phase2C",
+        "Clip B": "Phase2A"
+      }
+    },
+    {
+      "item_id": "HI-11",
+      "speaker_id": "SPEAKER_01_GUEST",
+      "seg_idx": 18,
+      "mapping": {
+        "Clip A": "Phase2C",
+        "Clip B": "Phase2A"
+      }
+    },
+    {
+      "item_id": "HI-12",
+      "speaker_id": "SPEAKER_01_GUEST",
+      "seg_idx": 20,
+      "mapping": {
+        "Clip A": "Phase2A",
+        "Clip B": "Phase2C"
+      }
+    },
+    {
+      "item_id": "HI-13",
+      "speaker_id": "SPEAKER_00_HOST",
+      "seg_idx": 22,
+      "mapping": {
+        "Clip A": "Phase2A",
+        "Clip B": "Phase2C"
+      }
+    },
+    {
+      "item_id": "HI-14",
+      "speaker_id": "SPEAKER_01_GUEST",
+      "seg_idx": 22,
+      "mapping": {
+        "Clip A": "Phase2C",
+        "Clip B": "Phase2A"
+      }
+    }
+  ],
+  "kn": [
+    {
+      "item_id": "KN-01",
+      "speaker_id": "SPEAKER_00_HOST",
+      "seg_idx": 0,
+      "mapping": {
+        "Clip A": "Phase2C",
+        "Clip B": "Phase2B",
+        "Clip C": "Phase2A"
+      }
+    },
+    {
+      "item_id": "KN-02",
+      "speaker_id": "SPEAKER_01_GUEST",
+      "seg_idx": 0,
+      "mapping": {
+        "Clip A": "Phase2A",
+        "Clip B": "Phase2C",
+        "Clip C": "Phase2B"
+      }
+    },
+    {
+      "item_id": "KN-03",
+      "speaker_id": "SPEAKER_01_GUEST",
+      "seg_idx": 4,
+      "mapping": {
+        "Clip A": "Phase2C",
+        "Clip B": "Phase2A"
+      }
+    },
+    {
+      "item_id": "KN-04",
+      "speaker_id": "SPEAKER_00_HOST",
+      "seg_idx": 7,
+      "mapping": {
+        "Clip A": "Phase2A",
+        "Clip B": "Phase2C"
+      }
+    },
+    {
+      "item_id": "KN-05",
+      "speaker_id": "SPEAKER_00_HOST",
+      "seg_idx": 8,
+      "mapping": {
+        "Clip A": "Phase2C",
+        "Clip B": "Phase2B",
+        "Clip C": "Phase2A"
+      }
+    },
+    {
+      "item_id": "KN-06",
+      "speaker_id": "SPEAKER_01_GUEST",
+      "seg_idx": 8,
+      "mapping": {
+        "Clip A": "Phase2A",
+        "Clip B": "Phase2C",
+        "Clip C": "Phase2B"
+      }
+    },
+    {
+      "item_id": "KN-07",
+      "speaker_id": "SPEAKER_00_HOST",
+      "seg_idx": 9,
+      "mapping": {
+        "Clip A": "Phase2C",
+        "Clip B": "Phase2A"
+      }
+    },
+    {
+      "item_id": "KN-08",
+      "speaker_id": "SPEAKER_01_GUEST",
+      "seg_idx": 14,
+      "mapping": {
+        "Clip A": "Phase2C",
+        "Clip B": "Phase2A"
+      }
+    },
+    {
+      "item_id": "KN-09",
+      "speaker_id": "SPEAKER_00_HOST",
+      "seg_idx": 16,
+      "mapping": {
+        "Clip A": "Phase2C",
+        "Clip B": "Phase2A"
+      }
+    },
+    {
+      "item_id": "KN-10",
+      "speaker_id": "SPEAKER_00_HOST",
+      "seg_idx": 18,
+      "mapping": {
+        "Clip A": "Phase2A",
+        "Clip B": "Phase2C"
+      }
+    },
+    {
+      "item_id": "KN-11",
+      "speaker_id": "SPEAKER_00_HOST",
+      "seg_idx": 20,
+      "mapping": {
+        "Clip A": "Phase2A",
+        "Clip B": "Phase2C"
+      }
+    },
+    {
+      "item_id": "KN-12",
+      "speaker_id": "SPEAKER_01_GUEST",
+      "seg_idx": 20,
+      "mapping": {
+        "Clip A": "Phase2C",
+        "Clip B": "Phase2A"
+      }
+    },
+    {
+      "item_id": "KN-13",
+      "speaker_id": "SPEAKER_00_HOST",
+      "seg_idx": 22,
+      "mapping": {
+        "Clip A": "Phase2C",
+        "Clip B": "Phase2A"
+      }
+    },
+    {
+      "item_id": "KN-14",
+      "speaker_id": "SPEAKER_01_GUEST",
+      "seg_idx": 22,
+      "mapping": {
+        "Clip A": "Phase2A",
+        "Clip B": "Phase2C"
+      }
+    }
+  ]
+}

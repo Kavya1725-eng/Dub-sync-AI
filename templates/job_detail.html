@@ -1,0 +1,240 @@
+{% extends "base.html" %}
+
+{% block title %}Job Details - {{ job.original_filename }} - DubSync AI{% endblock %}
+
+{% block content %}
+<div class="container py-5" style="margin-top: 20px; min-height: 80vh;">
+    <!-- Top Breadcrumb & Action -->
+    <div class="d-flex align-items-center justify-content-between mb-4 flex-wrap gap-2">
+        <div>
+            <a href="{{ url_for('dubbing.history_page') }}" class="text-muted-custom small text-decoration-none mb-1 d-inline-block">
+                <i class="bi bi-arrow-left me-1"></i> Back to History
+            </a>
+            <h2 class="text-white mb-0">{{ job.original_filename }}</h2>
+        </div>
+        <div class="d-flex gap-2">
+            {% if job.status == 'completed' and job.output_video_path %}
+                <a href="{{ url_for('dubbing.download_output', job_id=job.id) }}" class="btn btn-primary-custom btn-sm">
+                    <i class="bi bi-download me-1"></i> Download Dubbed Video
+                </a>
+            {% endif %}
+            <a href="{{ url_for('dubbing.upload_page') }}" class="btn btn-secondary-custom btn-sm">
+                <i class="bi bi-plus-lg me-1"></i> New Job
+            </a>
+        </div>
+    </div>
+
+    <!-- Main Grid -->
+    <div class="row g-4">
+        <!-- Left: Status, Progress, and Media Player -->
+        <div class="col-lg-8">
+            <!-- Processing Status Card -->
+            <div class="glass-card p-4 mb-4">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                    <h5 class="text-white mb-0 d-flex align-items-center gap-2">
+                        {% if job.status == 'completed' %}
+                            <i class="bi bi-check-circle-fill text-success"></i>
+                        {% elif job.status == 'failed' %}
+                            <i class="bi bi-exclamation-triangle-fill text-danger"></i>
+                        {% else %}
+                            <span class="spinner-border spinner-border-sm text-info" role="status"></span>
+                        {% endif %}
+                        <span id="jobCurrentStep">{{ job.current_step }}</span>
+                    </h5>
+                    <span id="jobProgressText" class="badge {{ 'bg-success' if job.status == 'completed' else 'bg-info' }} fs-6">
+                        {{ job.progress }}%
+                    </span>
+                </div>
+
+                <div class="progress mb-3" style="height: 8px; background: rgba(255,255,255,0.08);">
+                    <div id="jobProgressBar" class="progress-bar {{ 'bg-success' if job.status == 'completed' else 'bg-info progress-bar-striped progress-bar-animated' }}" role="progressbar" style="width: {{ job.progress }}%;"></div>
+                </div>
+
+                <div class="d-flex justify-content-between text-muted-custom small">
+                    <span>Job ID: <code class="text-white-50">{{ job.id }}</code></span>
+                    <span>Status: <strong class="text-white" id="jobStatusBadge">{{ job.status }}</strong></span>
+                </div>
+
+                {% if job.error_message %}
+                    <div class="alert alert-danger mt-3 mb-0 py-2 small">
+                        <strong>Error:</strong> {{ job.error_message }}
+                    </div>
+                {% endif %}
+
+                {% if job.status == 'ready_for_wav2lip' %}
+                    <div class="mt-4 p-3 rounded" style="background: rgba(13, 202, 240, 0.1); border: 1px solid rgba(13, 202, 240, 0.3);">
+                        <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+                            <div>
+                                <h6 class="text-white mb-1"><i class="bi bi-mic-fill text-info me-2"></i>Audio Aligned & Verified</h6>
+                                <p class="text-muted-custom small mb-0">Master audio canvas is synchronized. Ready to generate neural lip movements.</p>
+                            </div>
+                            <button id="btnTriggerLipsync" class="btn btn-primary-custom btn-sm" onclick="triggerLipSync()">
+                                <i class="bi bi-play-fill me-1"></i> Run Wav2Lip / Video Sync
+                            </button>
+                        </div>
+                    </div>
+                {% endif %}
+            </div>
+
+            {% if job.output_video_path and job.status == 'completed' %}
+            <!-- Output Video Player & Synchronization Status -->
+            <div class="glass-card p-4 mb-4">
+                <div class="d-flex align-items-center justify-content-between mb-3 flex-wrap gap-2">
+                    <h5 class="text-white mb-0"><i class="bi bi-play-circle-fill me-2 text-primary-custom"></i>Dubbed Video Preview</h5>
+                    <div>
+                        {% if job.sync_type == 'lip_synchronized' or (job.sync_label and 'lip' in job.sync_label) %}
+                            <span class="badge bg-success px-3 py-2 fs-6">
+                                <i class="bi bi-person-check-fill me-1"></i> lip-synchronized output
+                            </span>
+                        {% else %}
+                            <span class="badge bg-warning text-dark px-3 py-2 fs-6" title="{{ job.fallback_reason or '' }}">
+                                <i class="bi bi-volume-up-fill me-1"></i> audio-synchronized output
+                            </span>
+                        {% endif %}
+                    </div>
+                </div>
+
+                {% if job.is_fallback %}
+                <div class="alert alert-warning py-2 px-3 small mb-3">
+                    <i class="bi bi-info-circle-fill me-1"></i>
+                    <strong>Notice:</strong> Output generated in fallback mode (<strong>audio-synchronized output</strong>). 
+                    {% if job.fallback_reason %}Reason: <em>{{ job.fallback_reason }}</em>{% endif %}
+                </div>
+                {% endif %}
+
+                <div class="rounded overflow-hidden" style="background: #000;">
+                    <video class="w-100" controls preload="metadata" style="max-height: 480px;">
+                        <source src="{{ url_for('dubbing.stream_video', job_id=job.id) }}" type="video/mp4">
+                        Your browser does not support HTML5 video playback.
+                    </video>
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- Pipeline Log Card -->
+            <div class="glass-card p-4">
+                <h5 class="text-white mb-3"><i class="bi bi-terminal me-2 text-info"></i>Execution Logs</h5>
+                <div id="logsContainer" class="p-3 rounded" style="background: rgba(0,0,0,0.4); max-height: 320px; overflow-y: auto; font-family: monospace; font-size: 13px;">
+                    {% if logs %}
+                        {% for log in logs %}
+                            <div class="mb-2 text-white-50 border-bottom border-light border-opacity-10 pb-1">
+                                <span class="text-info">[{{ log.timestamp.strftime('%H:%M:%S') }}]</span>
+                                <strong class="text-white ms-1">{{ log.step_name }}:</strong>
+                                <span class="ms-1 {{ 'text-success' if log.status == 'completed' else 'text-warning' }}">{{ log.message }}</span>
+                            </div>
+                        {% endfor %}
+                    {% else %}
+                        <div class="text-white-50">No logs recorded yet.</div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Right: Metadata & Metrics Sidebar -->
+        <div class="col-lg-4">
+            <div class="glass-card p-4 mb-4">
+                <h5 class="text-white mb-3">Job Configuration</h5>
+                <ul class="list-unstyled text-muted-custom small mb-0">
+                    <li class="d-flex justify-content-between py-2 border-bottom border-light border-opacity-10">
+                        <span>Source Language:</span>
+                        <span class="text-white fw-semibold">English (EN)</span>
+                    </li>
+                    <li class="d-flex justify-content-between py-2 border-bottom border-light border-opacity-10">
+                        <span>Source Accent:</span>
+                        <span class="text-white fw-semibold">{{ job.source_accent|capitalize }}</span>
+                    </li>
+                    <li class="d-flex justify-content-between py-2 border-bottom border-light border-opacity-10">
+                        <span>Target Language:</span>
+                        <span class="text-white fw-semibold">{{ 'Hindi (HI)' if job.target_language == 'hi' else 'Kannada (KN)' }}</span>
+                    </li>
+                    <li class="d-flex justify-content-between py-2 border-bottom border-light border-opacity-10">
+                        <span>Created At:</span>
+                        <span class="text-white">{{ job.created_at.strftime('%Y-%m-%d %H:%M') }}</span>
+                    </li>
+                    {% if job.completed_at %}
+                    <li class="d-flex justify-content-between py-2 border-bottom border-light border-opacity-10">
+                        <span>Completed At:</span>
+                        <span class="text-white">{{ job.completed_at.strftime('%Y-%m-%d %H:%M') }}</span>
+                    </li>
+                    {% endif %}
+                </ul>
+            </div>
+
+            <!-- Quality Research Metrics -->
+            <div class="glass-card p-4">
+                <h5 class="text-white mb-3">Quality Metrics</h5>
+                <div class="row g-2 text-center">
+                    <div class="col-6">
+                        <div class="p-3 rounded" style="background: rgba(255,255,255,0.02); border: 1px solid var(--border-color);">
+                            <span class="text-muted-custom small d-block">BLEU Score</span>
+                            <span class="fs-4 fw-bold text-success">{{ job.bleu_score if job.bleu_score else '--' }}</span>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="p-3 rounded" style="background: rgba(255,255,255,0.02); border: 1px solid var(--border-color);">
+                            <span class="text-muted-custom small d-block">LSE Confidence</span>
+                            <span class="fs-4 fw-bold text-info">{{ job.lse_score ~ '%' if job.lse_score else '--' }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Live Polling Script for Pending/In-Progress Jobs -->
+{% if job.status != 'completed' and job.status != 'failed' %}
+<script>
+    const jobId = "{{ job.id }}";
+    const pollInterval = setInterval(async () => {
+        try {
+            const res = await fetch(`/api/jobs/${jobId}/status`);
+            const data = await res.json();
+            if (data.success && data.job) {
+                const j = data.job;
+                document.getElementById('jobCurrentStep').innerText = j.current_step;
+                document.getElementById('jobProgressText').innerText = j.progress + '%';
+                document.getElementById('jobProgressBar').style.width = j.progress + '%';
+                document.getElementById('jobStatusBadge').innerText = j.status;
+
+                if (j.status === 'completed' || j.status === 'failed') {
+                    clearInterval(pollInterval);
+                    setTimeout(() => location.reload(), 1500);
+                }
+            }
+        } catch (e) {
+            console.error("Status poll error:", e);
+        }
+    }, 2000);
+</script>
+{% endif %}
+
+<script>
+    async function triggerLipSync() {
+        const btn = document.getElementById('btnTriggerLipsync');
+        if (btn) {
+            btn.disabled = true;
+            btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span> Starting...';
+        }
+        try {
+            const res = await fetch(`/api/jobs/{{ job.id }}/lipsync`, { method: 'POST' });
+            const data = await res.json();
+            if (data.success) {
+                location.reload();
+            } else {
+                alert('Error: ' + (data.error || 'Failed to trigger lip-sync.'));
+                if (btn) {
+                    btn.disabled = false;
+                    btn.innerHTML = '<i class="bi bi-play-fill me-1"></i> Run Wav2Lip / Video Sync';
+                }
+            }
+        } catch (e) {
+            alert('Request failed: ' + e);
+            if (btn) {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="bi bi-play-fill me-1"></i> Run Wav2Lip / Video Sync';
+            }
+        }
+    }
+</script>
+{% endblock %}

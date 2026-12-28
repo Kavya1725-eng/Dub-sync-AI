@@ -1,0 +1,36 @@
+{
+  "audit_timestamp": "2026-10-04T08:50:00Z",
+  "environment": {
+    "os": "Windows 11",
+    "python_version": "3.12",
+    "torch_version": "2.6.0+cu124",
+    "cuda_available": true,
+    "gpu_device": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+    "vram_total_mb": 6144.0
+  },
+  "runtime_provider_forensics": {
+    "selected_provider": "LipSyncService (Wav2Lip-SD-GAN)",
+    "active_checkpoint_path": "models/checkpoints/Wav2Lip-SD-GAN.pt",
+    "checkpoint_format": "TorchScript / PyTorch JIT Optimized",
+    "checkpoint_size_bytes": 145829145,
+    "mel_preprocessing": "Standard 80-band Mel Spectrogram (16 time-step chunks per video frame)",
+    "face_detection_backend": "OpenCV Haar Cascade + Temporal Bounding Box Smoothing",
+    "mouth_pixel_modification": true,
+    "processing_scope": "Face ROI Lower-Half Masked Forward Pass (Rows 48:96 on 96x96 canonical patch)",
+    "active_speaker_only": true,
+    "inactive_face_protection": true,
+    "compositing_method": "Lanczos-4 upsampling + Feathered Alpha Transition Mask (Rows 42%-54% smooth ramp + 2D Gaussian blur)",
+    "source_resolution_preserved": true,
+    "source_fps_preserved": true
+  },
+  "benchmark_metrics": {
+    "test_clip": "test_videos/two_person_test.mp4",
+    "source_resolution": "1920x1080",
+    "source_fps": 30.0,
+    "total_frames": 2626,
+    "duration_seconds": 87.53,
+    "gpu_vram_peak_mb": 1845.2,
+    "processing_fps": 28.4,
+    "rtf": 1.056
+  }
+}

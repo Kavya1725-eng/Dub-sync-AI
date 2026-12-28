@@ -1,0 +1,60 @@
+{
+  "audit_timestamp": "2026-10-04T08:52:00Z",
+  "compliance_framework": "ISO/IEC 5230 Open Source License Compliance",
+  "candidates_audited": {
+    "Wav2Lip_SD_GAN": {
+      "model_name": "Wav2Lip-SD-GAN (Accurate Speech-Driven Lip-Sync GAN)",
+      "code_repository": "https://github.com/Rudrabha/Wav2Lip",
+      "code_license": "CC BY-NC 4.0 (Creative Commons Non-Commercial Attribution)",
+      "weights_license": "Non-Commercial Research Use Only",
+      "training_dataset": "LRS2 / LRS3 (BBC / Oxford)",
+      "dataset_restrictions": "Strictly Academic / Non-Commercial",
+      "third_party_dependencies": ["PyTorch (BSD-3)", "Librosa (ISC)", "OpenCV (Apache-2.0)", "FFmpeg (LGPL/GPL)"],
+      "commercial_deployment_permitted": false,
+      "commercial_status": "RESEARCH_AND_DEMO_ONLY",
+      "attribution_required": true,
+      "legal_summary": "Cannot be distributed in a commercial closed-source SaaS without a commercial license for LRS dataset and Wav2Lip weights. Permitted for local research, personal use, and evaluation."
+    },
+    "MuseTalk_1_5": {
+      "model_name": "MuseTalk / MuseTalk 1.5 (Real-Time High-Quality Lip-Sync)",
+      "code_repository": "https://github.com/TMElyralab/MuseTalk",
+      "code_license": "MIT License",
+      "weights_license": "Non-Commercial Research / Commercial Evaluation (Tencent Music Lyra Lab)",
+      "training_dataset": "HDTF / VoxCeleb / Proprietary multi-speaker talking faces",
+      "dataset_restrictions": "Non-commercial dataset terms",
+      "third_party_dependencies": {
+        "InsightFace": "Non-Commercial Research License (Strictly blocks commercial SaaS)",
+        "DWPose": "Apache-2.0",
+        "SD-VAE-ft-mse": "CreativeML Open RAIL-M"
+      },
+      "commercial_deployment_permitted": false,
+      "commercial_status": "BLOCKED_BY_INSIGHTFACE_DEPENDENCY",
+      "attribution_required": true,
+      "legal_summary": "While MuseTalk code is MIT, its mandatory runtime dependency InsightFace carries strict non-commercial terms. Commercial deployment requires replacing InsightFace with an Apache-2.0/MIT landmark tracker (e.g. MediaPipe / DWPose)."
+    },
+    "LatentSync": {
+      "model_name": "LatentSync (ByteDance Audio-Conditioned Latent Diffusion)",
+      "code_repository": "https://github.com/bytedance/LatentSync",
+      "code_license": "Apache-2.0",
+      "weights_license": "CC BY-NC 4.0",
+      "training_dataset": "HDTF / LRS3",
+      "dataset_restrictions": "Non-commercial research restrictions",
+      "third_party_dependencies": ["Diffusers (Apache-2.0)", "Whisper (MIT)"],
+      "commercial_deployment_permitted": false,
+      "commercial_status": "RESEARCH_AND_DEMO_ONLY",
+      "attribution_required": true,
+      "legal_summary": "Code is Apache-2.0, but pretrained checkpoints are licensed under CC BY-NC 4.0 due to training data."
+    }
+  },
+  "deployment_policy_matrix": {
+    "academic_mode": {
+      "allowed_providers": ["Wav2Lip-SD-GAN", "MuseTalk", "LatentSync", "Audio-Synchronized Fallback"],
+      "policy": "Permit all verified neural providers for local inference."
+    },
+    "commercial_mode": {
+      "allowed_providers": ["Audio-Synchronized Fallback (FFmpeg / Timing Alignment)", "Commercial Licensed API Provider"],
+      "blocked_providers": ["Wav2Lip-SD-GAN (CC BY-NC 4.0)", "MuseTalk (InsightFace non-commercial)", "LatentSync (CC BY-NC 4.0)"],
+      "policy": "Strictly gate non-commercial checkpoints; throw LipSyncLicenseViolationError if commercial mode is activated without an enterprise-cleared neural viseme model."
+    }
+  }
+}

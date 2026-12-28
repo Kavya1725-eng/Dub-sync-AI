@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block title %}Product Demo - DubbingAI{% endblock %}
+
+{% block content %}
+<div class="container py-5" style="min-height: 85vh;">
+    <!-- Headline -->
+    <div class="text-center max-w-2xl mx-auto mb-5">
+        <div class="badge bg-primary bg-opacity-10 border border-primary border-opacity-25 text-gradient-primary px-3 py-2 rounded-pill mb-3">
+            <i class="bi bi-play-circle me-1"></i> Interactive Showcase
+        </div>
+        <h1 class="display-5 text-white fw-bold mb-3">Product <span class="text-gradient-primary">Demo</span></h1>
+        <p class="text-muted-custom lead fs-6">Experience side-by-side comparisons of original English video versus Hindi and Kannada dubbing with pause alignment.</p>
+    </div>
+
+    <!-- Interactive Comparison Cards -->
+    <div class="row g-4 mb-5">
+        <div class="col-lg-6">
+            <div class="glass-card p-4 h-100">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                    <span class="badge bg-secondary">Original Source</span>
+                    <span class="text-white-50 small">English (Indian Accent)</span>
+                </div>
+                <div class="rounded bg-black p-4 text-center mb-3" style="min-height: 220px;">
+                    <i class="bi bi-person-bounding-box fs-1 text-info mb-2 d-block"></i>
+                    <h6 class="text-white">Technical Lecture Sample</h6>
+                    <p class="text-white-50 small mb-0">"Welcome to this lecture on distributed neural architectures."</p>
+                </div>
+                <div class="p-3 rounded bg-dark border border-secondary text-white-50 small">
+                    <div class="d-flex justify-content-between mb-1">
+                        <span>Original Pauses:</span>
+                        <span class="text-success fw-bold">3 Pauses Detected (2.4s total)</span>
+                    </div>
+                    <div class="d-flex justify-content-between">
+                        <span>ASR Confidence:</span>
+                        <span class="text-info fw-bold">99.2%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="glass-card p-4 h-100">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                    <span class="badge bg-success">Dubbed & Lip-Synced</span>
+                    <span class="text-white-50 small">Hindi (हिंदी) / Kannada (ಕನ್ನಡ)</span>
+                </div>
+                <div class="rounded bg-black p-4 text-center mb-3" style="min-height: 220px;">
+                    <i class="bi bi-soundwave fs-1 text-success mb-2 d-block"></i>
+                    <h6 class="text-white">Dubbed Audio-Visual Output</h6>
+                    <p class="text-white-50 small mb-0">"वितरित तंत्रिका आर्किटेक्चर पर इस व्याख्यान में आपका स्वागत है।"</p>
+                </div>
+                <div class="p-3 rounded bg-dark border border-secondary text-white-50 small">
+                    <div class="d-flex justify-content-between mb-1">
+                        <span>Timing Alignment:</span>
+                        <span class="text-success fw-bold">100% Timing Preserved</span>
+                    </div>
+                    <div class="d-flex justify-content-between">
+                        <span>Lip-Sync LSE Score:</span>
+                        <span class="text-info fw-bold">94.7%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CTA Card -->
+    <div class="glass-card p-5 text-center">
+        <h3 class="text-white fw-bold mb-2">Ready to Dub Your First Video?</h3>
+        <p class="text-muted-custom small mb-4">Start translating your videos into Hindi and Kannada with perfect pause preservation.</p>
+        <a href="{{ url_for('dubbing.studio_page') }}" class="btn btn-primary-custom btn-lg rounded-pill px-5">
+            <i class="bi bi-play-fill me-1"></i> Open Studio Now
+        </a>
+    </div>
+</div>
+{% endblock %}

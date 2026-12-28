@@ -1,0 +1,210 @@
+{
+  "timestamp": "2026-10-25 11:52:43 UTC",
+  "hardware": {
+    "gpu_device": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+    "vram_total_mb": 6144,
+    "cuda_version": "12.4",
+    "pytorch_version": "2.6.0+cu124"
+  },
+  "benchmarks": {
+    "faster_whisper": {
+      "model_name": "base",
+      "framework": "faster-whisper (CTranslate2)",
+      "device": "cuda",
+      "compute_type": "float16",
+      "precision": "float16",
+      "init_time_sec": 1.122,
+      "inference_time_sec": 2.055,
+      "peak_vram_mb": 0.0,
+      "reserved_vram_mb": 0.0,
+      "runs_on_cuda": true,
+      "fallback_reason": null
+    },
+    "speaker_diarization": {
+      "model_name": "Acoustic Feature Clustering (MFCCs, Spectral Centroid, Agglomerative Cosine Clustering)",
+      "framework": "librosa / scikit-learn",
+      "device": "cpu",
+      "precision": "float32",
+      "init_time_sec": 0.01,
+      "inference_time_sec": 2.083,
+      "peak_vram_mb": 0.0,
+      "reserved_vram_mb": 0.0,
+      "runs_on_cuda": false,
+      "fallback_reason": "Zero-token offline operation; acoustic signal extraction is inherently CPU-based"
+    },
+    "speaker_classifier": {
+      "model_name": "Speaker Profile Classifier (F0 pyin, Spectral Centroid, 64-dim Embedding)",
+      "framework": "librosa / numpy",
+      "device": "cpu",
+      "precision": "float32",
+      "init_time_sec": 0.01,
+      "inference_time_sec": 2.528,
+      "peak_vram_mb": 0.0,
+      "reserved_vram_mb": 0.0,
+      "runs_on_cuda": false,
+      "fallback_reason": "Pitch tracking & spectral analysis executed on host CPU"
+    },
+    "yunet_face_tracker": {
+      "model_name": "face_detection_yunet_2023mar.onnx",
+      "framework": "OpenCV DNN (FaceDetectorYN)",
+      "device": "cpu",
+      "precision": "float32",
+      "init_time_sec": 0.05,
+      "inference_time_sec": 0.896,
+      "peak_vram_mb": 0.0,
+      "reserved_vram_mb": 0.0,
+      "runs_on_cuda": false,
+      "fallback_reason": "OpenCV on Windows default build uses optimized CPU graph engine"
+    },
+    "nllb_200_translation": {
+      "model_name": "facebook/nllb-200-distilled-600M",
+      "framework": "PyTorch / HuggingFace Transformers",
+      "device": "cuda",
+      "precision": "float16",
+      "init_time_sec": 10.046,
+      "inference_time_sec": 0.793,
+      "peak_vram_mb": 1205.6,
+      "reserved_vram_mb": 1212.0,
+      "runs_on_cuda": true,
+      "fallback_reason": null
+    },
+    "wav2lip_sd_gan": {
+      "model_name": "Wav2Lip-SD-GAN.pt",
+      "framework": "PyTorch / TorchScript",
+      "device": "cuda",
+      "precision": "float16",
+      "init_time_sec": 1.185,
+      "inference_time_sec": 0.0,
+      "peak_vram_mb": 1325.9,
+      "reserved_vram_mb": 1342.0,
+      "runs_on_cuda": true,
+      "fallback_reason": null
+    }
+  },
+  "telemetry_sample": {
+    "device": "cuda",
+    "device_name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+    "cuda_available": true,
+    "cuda_active": true,
+    "precision": "float16",
+    "memory": {
+      "cuda_available": true,
+      "cuda_active": true,
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+      "cuda_version": "12.4",
+      "pytorch_version": "2.6.0+cu124",
+      "vram_total_mb": 6143.5,
+      "vram_allocated_mb": 1185.3,
+      "vram_reserved_mb": 1342.0,
+      "peak_vram_mb": 1325.9,
+      "vram_free_mb": 4801.5,
+      "status_text": "1185.3 MB Allocated (Idle)",
+      "current_model": "Idle",
+      "current_stage": "Standby"
+    },
+    "vram_allocated_mb": 1185.3,
+    "vram_reserved_mb": 1342.0,
+    "peak_vram_mb": 1325.9,
+    "current_model": "Idle",
+    "current_stage": "Standby",
+    "waiting_reason": "Active GPU Inference (Idle)",
+    "utilization_pct": 21,
+    "temperature_c": 55,
+    "device_memory_used_mb": 1792,
+    "device_memory_total_mb": 6144
+  },
+  "dual_speaker_validation": {
+    "test_video": "test_videos/section4b_dual_face_real4.mp4",
+    "hindi_job": {
+      "job_id": "4367dc40-92a0-4a8e-bff8-7d1d28a5d428",
+      "speakers_detected": [
+        "SPEAKER_00",
+        "SPEAKER_01"
+      ],
+      "speaker_count": 2,
+      "speaker_profiles": {
+        "SPEAKER_00": {
+          "gender": "female",
+          "confidence": 0.8070208011572688,
+          "voice_type": "female"
+        },
+        "SPEAKER_01": {
+          "gender": "female",
+          "confidence": 0.7698253053231479,
+          "voice_type": "female"
+        }
+      },
+      "visual_track_count": 31,
+      "speaker_to_face_track_map": {
+        "SPEAKER_00": "FACE_TRACK_27",
+        "SPEAKER_01": "FACE_TRACK_20"
+      },
+      "output_video_path": "outputs\\4367dc40-92a0-4a8e-bff8-7d1d28a5d428\\dubbed_complete.mp4",
+      "sha256": "b3d537253e3b8103080068013e61d68290d7a80df35a3628db32512f7be87439",
+      "probe": {
+        "exists": true,
+        "size_bytes": 1034510,
+        "duration_sec": 52.46,
+        "has_video": true,
+        "has_audio": true,
+        "video_codec": "h264",
+        "audio_codec": "aac",
+        "width": 166,
+        "height": 360,
+        "fps": 15.0,
+        "sample_rate": 48000,
+        "channels": 1
+      }
+    },
+    "kannada_job": {
+      "job_id": "a8780d53-7205-4563-984f-69c9cee3d7b2",
+      "speakers_detected": [
+        "SPEAKER_00",
+        "SPEAKER_01"
+      ],
+      "speaker_count": 2,
+      "speaker_profiles": {
+        "SPEAKER_00": {
+          "gender": "female",
+          "confidence": 0.8070208011572688,
+          "voice_type": "female"
+        },
+        "SPEAKER_01": {
+          "gender": "female",
+          "confidence": 0.7698253053231479,
+          "voice_type": "female"
+        }
+      },
+      "visual_track_count": 31,
+      "speaker_to_face_track_map": {
+        "SPEAKER_00": "FACE_TRACK_27",
+        "SPEAKER_01": "FACE_TRACK_20"
+      },
+      "output_video_path": "outputs\\a8780d53-7205-4563-984f-69c9cee3d7b2\\dubbed_complete.mp4",
+      "sha256": "794c5fdca91ac49cdfd46e890b148f1ab298db3a0f9615079acb77c300a2e8c2",
+      "probe": {
+        "exists": true,
+        "size_bytes": 1037147,
+        "duration_sec": 52.46,
+        "has_video": true,
+        "has_audio": true,
+        "video_codec": "h264",
+        "audio_codec": "aac",
+        "width": 166,
+        "height": 360,
+        "fps": 15.0,
+        "sample_rate": 48000,
+        "channels": 1
+      }
+    }
+  },
+  "commercial_mode_safety": {
+    "job_id": "9efa2c18-d299-4afc-89c9-fbc20585a4eb",
+    "sync_type": "commercial_audio_sync",
+    "modifies_mouth_pixels": false,
+    "is_fallback": true,
+    "commercial_mode_safe": true
+  },
+  "status": "PIPELINE REPAIRED AND GPU BENCHMARKED"
+}

@@ -1,0 +1,1 @@
+Continuous speech recognition operates efficiently on GPU tensors.

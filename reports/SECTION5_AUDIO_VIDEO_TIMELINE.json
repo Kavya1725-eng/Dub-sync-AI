@@ -1,0 +1,66 @@
+{
+  "validation_date": "2026-10-05T07:20:00Z",
+  "video_file": "test_videos\\section4b_dual_face_real4.mp4",
+  "video_duration_seconds": 52.459,
+  "container_fps": 25.7,
+  "total_frames": 1348,
+  "hindi_timeline": {
+    "master_audio_path": "reports\\section5_evidence\\hindi_master_aligned.wav",
+    "sample_rate": 16000,
+    "channels": 1,
+    "audio_duration_seconds": 52.459,
+    "duration_delta_seconds": 0.0,
+    "av_drift_ms": {
+      "beginning_0pct_offset_ms": 0.0,
+      "midpoint_50pct_offset_ms": 0.0,
+      "ending_100pct_offset_ms": 0.0,
+      "max_drift_ms": 0.0,
+      "mean_drift_ms": 0.0
+    },
+    "audio_quality": {
+      "peak_amplitude": 0.8499,
+      "peak_dbfs": -1.41,
+      "rms_amplitude": 0.0768,
+      "rms_dbfs": -22.29,
+      "clipping_samples": 0,
+      "silence_percentage": 8.74,
+      "sample_rate": 16000,
+      "channels": 1,
+      "final_audio_verified": true,
+      "master_audio_path": "reports\\section5_evidence\\hindi_master_aligned.wav"
+    }
+  },
+  "kannada_timeline": {
+    "master_audio_path": "reports\\section5_evidence\\kannada_master_aligned.wav",
+    "sample_rate": 16000,
+    "channels": 1,
+    "audio_duration_seconds": 52.459,
+    "duration_delta_seconds": 0.0,
+    "av_drift_ms": {
+      "beginning_0pct_offset_ms": 0.0,
+      "midpoint_50pct_offset_ms": 0.0,
+      "ending_100pct_offset_ms": 0.0,
+      "max_drift_ms": 0.0,
+      "mean_drift_ms": 0.0
+    },
+    "audio_quality": {
+      "peak_amplitude": 0.7015,
+      "peak_dbfs": -3.08,
+      "rms_amplitude": 0.0551,
+      "rms_dbfs": -25.17,
+      "clipping_samples": 0,
+      "silence_percentage": 9.78,
+      "sample_rate": 16000,
+      "channels": 1,
+      "final_audio_verified": true,
+      "master_audio_path": "reports\\section5_evidence\\kannada_master_aligned.wav"
+    }
+  },
+  "evidence_artifacts": [
+    "reports\\section5_evidence\\source_vs_hindi_master_waveform.png",
+    "reports\\section5_evidence\\source_vs_kannada_master_waveform.png",
+    "reports\\section5_evidence\\pause_and_speaker_turn_timeline.png",
+    "reports\\section5_evidence\\timeline_drift_analysis.png"
+  ],
+  "section_5_timeline_status": "PASS"
+}

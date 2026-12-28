@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Something Went Wrong — DubSync AI{% endblock %}
+
+{% block content %}
+<div class="container py-5 text-center d-flex align-items-center justify-content-center" style="min-height: 70vh;">
+  <div class="glass-card p-4 p-sm-5 w-100" style="max-width: 540px;">
+    <div class="display-2 fw-extrabold brand-accent-text mb-2">500</div>
+    <h1 class="h3 fw-bold mb-2">Something Went Wrong</h1>
+    <p class="text-muted-custom small mb-4">
+      We couldn't complete that request right now. Please return to the homepage or try again in a moment.
+    </p>
+    <div class="d-flex flex-column flex-sm-row justify-content-center gap-2">
+      <a href="{{ url_for('main.index') }}" class="btn btn-primary-custom">
+        <i class="bi bi-house" aria-hidden="true"></i>Return Home
+      </a>
+      <a href="{{ url_for('dubbing.upload_page') }}" class="btn btn-secondary-custom">
+        <i class="bi bi-play-circle" aria-hidden="true"></i>Start Dubbing
+      </a>
+    </div>
+  </div>
+</div>
+{% endblock %}

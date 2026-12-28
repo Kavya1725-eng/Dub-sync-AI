@@ -1,0 +1,90 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# C extensions
+*.obj
+*.o
+*.pyd
+
+# Virtual Environments
+.venv/
+venv/
+ENV/
+env/
+env.bak/
+venv.bak/
+
+# Environment Variables & Sensitive Credentials
+.env
+*.env
+!.env.example
+*.pem
+*.key
+*.pfx
+
+# Unit test / coverage / cache
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.cache
+.mypy_cache/
+
+# Databases
+*.db
+*.sqlite
+*.sqlite3
+database/*.db
+database/*.sqlite
+database/*.sqlite3
+
+# Runtime storage, backups & temp directories
+storage/*
+!storage/.gitkeep
+temp/*
+!temp/.gitkeep
+uploads/*
+!uploads/.gitkeep
+outputs/*
+!outputs/.gitkeep
+logs/*
+!logs/.gitkeep
+scratch/*
+!scratch/.gitkeep
+backups/
+hf_cache/
+dubsync_voice/
+*.log
+temp_test.mp4
+
+# Additional sensitive credential patterns
+cookies*.txt
+credentials*.json
+service-account*.json
+*worker*token*
+*.secret
+
+# Machine Learning Large Model Weights & Checkpoints (>50MB)
+models/checkpoints/*.pt
+models/checkpoints/*.pth
+models/checkpoints/*.bin
+models/checkpoints/*.safetensors
+models/checkpoints/*.ckpt
+*.pt
+*.pth
+*.safetensors
+*.ckpt
+
+# Operating System & Editor Files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.neon
+node_modules/

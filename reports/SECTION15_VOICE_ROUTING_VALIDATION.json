@@ -1,0 +1,1404 @@
+{
+  "kannada_real3": {
+    "job_id": "e29820a9-045d-403d-becd-552b4c7aca90",
+    "source_file": "C:\\Users\\User\\OneDrive\\Desktop\\projects\\DubSync AI\\test_videos\\section4b_dual_face_real3.mp4",
+    "source_name": "section4b_dual_face_real3.mp4",
+    "source_sha256": "ccff528bf73454f3261b7d803d6fd4c0e1dc983a7191d061334fd819145f0f5f",
+    "target_language": "kn",
+    "success": true,
+    "status": "COMPLETED",
+    "error_message": null,
+    "output_video_path": "outputs\\e29820a9-045d-403d-becd-552b4c7aca90\\dubbed_complete.mp4",
+    "output_sha256": "943aff7529f89b7f995381257dfdeab130c479acd8ac21f73e283e82dc04f33a",
+    "elapsed_seconds": 136.1,
+    "source_probe": {
+      "filename": "C:\\Users\\User\\OneDrive\\Desktop\\projects\\DubSync AI\\test_videos\\section4b_dual_face_real3.mp4",
+      "nb_streams": 2,
+      "nb_programs": 0,
+      "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+      "format_long_name": "QuickTime / MOV",
+      "start_time": "0.000000",
+      "duration": "31.633733",
+      "size": "6235029",
+      "bit_rate": "1576805",
+      "tags": {
+        "major_brand": "mp42",
+        "minor_version": "0",
+        "compatible_brands": "mp42isom"
+      }
+    },
+    "output_probe": {
+      "filename": "outputs\\e29820a9-045d-403d-becd-552b4c7aca90\\dubbed_complete.mp4",
+      "nb_streams": 2,
+      "nb_programs": 0,
+      "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+      "format_long_name": "QuickTime / MOV",
+      "start_time": "-0.021333",
+      "duration": "31.630000",
+      "size": "2807929",
+      "bit_rate": "710193",
+      "tags": {
+        "major_brand": "isom",
+        "minor_version": "512",
+        "compatible_brands": "isomiso2avc1mp41",
+        "encoder": "Lavf61.7.100"
+      }
+    },
+    "output_streams": [
+      {
+        "index": 0,
+        "codec_name": "h264",
+        "codec_long_name": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+        "profile": "Constrained Baseline",
+        "codec_type": "video",
+        "codec_time_base": "1/30",
+        "codec_tag_string": "avc1",
+        "codec_tag": "0x31637661",
+        "width": 778,
+        "height": 360,
+        "has_b_frames": 0,
+        "sample_aspect_ratio": "0:1",
+        "display_aspect_ratio": "0:1",
+        "pix_fmt": "yuv420p",
+        "level": 22,
+        "r_frame_rate": "15/1",
+        "avg_frame_rate": "15/1",
+        "time_base": "1/15360",
+        "start_pts": 0,
+        "start_time": "0.000000",
+        "duration_ts": 485376,
+        "duration": "31.600000",
+        "bit_rate": "610032",
+        "nb_frames": "474",
+        "disposition": {
+          "default": 0,
+          "dub": 0,
+          "original": 0,
+          "comment": 0,
+          "lyrics": 0,
+          "karaoke": 0,
+          "forced": 0,
+          "hearing_impaired": 0,
+          "visual_impaired": 0,
+          "clean_effects": 0,
+          "attached_pic": 0
+        },
+        "tags": {
+          "language": "und",
+          "handler_name": "VideoHandler"
+        }
+      },
+      {
+        "index": 1,
+        "codec_name": "aac",
+        "codec_long_name": "AAC (Advanced Audio Coding)",
+        "codec_type": "audio",
+        "codec_time_base": "1/48000",
+        "codec_tag_string": "mp4a",
+        "codec_tag": "0x6134706d",
+        "sample_fmt": "fltp",
+        "sample_rate": "48000",
+        "channels": 1,
+        "bits_per_sample": 0,
+        "r_frame_rate": "0/0",
+        "avg_frame_rate": "0/0",
+        "time_base": "1/48000",
+        "start_pts": -1024,
+        "start_time": "-0.021333",
+        "duration_ts": 1519264,
+        "duration": "31.651333",
+        "bit_rate": "97018",
+        "nb_frames": "1484",
+        "disposition": {
+          "default": 0,
+          "dub": 0,
+          "original": 0,
+          "comment": 0,
+          "lyrics": 0,
+          "karaoke": 0,
+          "forced": 0,
+          "hearing_impaired": 0,
+          "visual_impaired": 0,
+          "clean_effects": 0,
+          "attached_pic": 0
+        },
+        "tags": {
+          "language": "und",
+          "handler_name": "SoundHandler"
+        }
+      }
+    ],
+    "speaker_voice_records": {
+      "SPEAKER_00": {
+        "target_voice_id": "kn_female_01",
+        "voice_gender": "female",
+        "voice_profile": {
+          "gender": "female",
+          "confidence": 0.7000571966160596,
+          "voice_type": "female"
+        },
+        "confidence": 0.7000571966160596,
+        "routing_basis": "acoustic_features",
+        "actual_provider_voice": "kn-IN-SapnaNeural"
+      },
+      "SPEAKER_01": {
+        "target_voice_id": "kn_male_01",
+        "voice_gender": "male",
+        "voice_profile": {
+          "gender": "male",
+          "confidence": 0.8191469011074264,
+          "voice_type": "male"
+        },
+        "confidence": 0.8191469011074264,
+        "routing_basis": "acoustic_features",
+        "actual_provider_voice": "kn-IN-GaganNeural"
+      }
+    },
+    "translated_segments": [
+      {
+        "segment_id": 1,
+        "speaker_id": "SPEAKER_00",
+        "start": 1.18,
+        "end": 2.24,
+        "original_text": "A big mistake",
+        "translated_text": "ದೊಡ್ಡ ತಪ್ಪು"
+      },
+      {
+        "segment_id": 2,
+        "speaker_id": "SPEAKER_01",
+        "start": 2.24,
+        "end": 3.9,
+        "original_text": "that a lot of people end up making is",
+        "translated_text": "ಅನೇಕ ಜನರು ಕೊನೆಯಲ್ಲಿ ಮಾಡುವ"
+      },
+      {
+        "segment_id": 3,
+        "speaker_id": "SPEAKER_00",
+        "start": 3.9,
+        "end": 13.52,
+        "original_text": "giving a biographical introduction. My name is Anubhav. I studied here. I have this degree. I have worked at all of these places. You are simply stating facts. That's a resume introduction. Let's",
+        "translated_text": "ನನ್ನ ಹೆಸರು ಅನುಭಾವ್. ನಾನು ಇಲ್ಲಿ ಅಧ್ಯಯನ ಮಾಡಿದ್ದೇನೆ. ನಾನು ಈ ಡಿಗ್ರಿ ಹೊಂದಿದ್ದೇನೆ. ನಾನು ಈ ಎಲ್ಲ ಸ್ಥಳಗಳಲ್ಲಿ ಕೆಲಸ ಮಾಡಿದ್ದೇನೆ. ನೀವು ಕೇವಲ ಸಂಗತಿಗಳನ್ನು ಹೇಳುತ್ತಿದ್ದೀರಿ. ಅದು ಜೀವನಚರಿತ್ರೆಯ ಪರಿಚಯ."
+      },
+      {
+        "segment_id": 4,
+        "speaker_id": "SPEAKER_01",
+        "start": 13.52,
+        "end": 18.74,
+        "original_text": "say I have a question in a class, and I wanted to ask her if I'm feeling super shy and uncomfortable. How do I do it? When you go",
+        "translated_text": "ಒಂದು ತರಗತಿಯಲ್ಲಿ ನಾನು ಒಂದು ಪ್ರಶ್ನೆ ಹೊಂದಿದ್ದೇನೆ, ಮತ್ತು ನಾನು ಅವಳನ್ನು ಕೇಳಲು ಬಯಸುತ್ತೇನೆ ನಾನು ಸೂಪರ್ ನಾಚಿಕೆ ಮತ್ತು ಅನಾನುಕೂಲತೆಯನ್ನು ಅನುಭವಿಸುತ್ತಿದ್ದೇನೆ. ನಾನು ಅದನ್ನು ಹೇಗೆ ಮಾಡುತ್ತೇನೆ?"
+      },
+      {
+        "segment_id": 5,
+        "speaker_id": "SPEAKER_00",
+        "start": 18.74,
+        "end": 25.56,
+        "original_text": "in with this mindset that I have to impress, as opposed to simply feeling that I need to express or connect with this person, that puts",
+        "translated_text": "ಈ ಮನಸ್ಥಿತಿಯೊಂದಿಗೆ ನಾನು ಪ್ರಭಾವ ಬೀರಲು ಬಯಸುತ್ತೇನೆ, ಈ ವ್ಯಕ್ತಿಯೊಂದಿಗೆ ನಾನು ವ್ಯಕ್ತಪಡಿಸಲು ಅಥವಾ ಸಂಪರ್ಕಿಸಲು ಬಯಸುತ್ತೇನೆ ಎಂಬ ಭಾವನೆಯ ಬದಲಾಗಿ, ಅದು"
+      },
+      {
+        "segment_id": 6,
+        "speaker_id": "SPEAKER_01",
+        "start": 25.56,
+        "end": 27.8,
+        "original_text": "performance pressure on you. That's beautiful. So,",
+        "translated_text": "ನಿಮ್ಮ ಕಾರ್ಯಕ್ಷಮತೆಯ ಮೇಲೆ ಒತ್ತಡ. ಅದು ಸುಂದರವಾಗಿರುತ್ತದೆ."
+      },
+      {
+        "segment_id": 7,
+        "speaker_id": "SPEAKER_00",
+        "start": 27.8,
+        "end": 28.9,
+        "original_text": "that puts stress over impress.",
+        "translated_text": "ಅದು ಪ್ರಭಾವದ ಮೇಲೆ ಒತ್ತಡವನ್ನು ಉಂಟುಮಾಡುತ್ತದೆ."
+      },
+      {
+        "segment_id": 8,
+        "speaker_id": "SPEAKER_00",
+        "start": 28.9,
+        "end": 30.0,
+        "original_text": "So, what does that mean? It's only",
+        "translated_text": "ಹಾಗಾದರೆ ಇದರ ಅರ್ಥವೇನು?"
+      },
+      {
+        "segment_id": 9,
+        "speaker_id": "SPEAKER_01",
+        "start": 30.0,
+        "end": 31.5,
+        "original_text": "like when you guys are...",
+        "translated_text": "ನೀವು ಹುಡುಗರು ಯಾವಾಗ..."
+      }
+    ],
+    "dub_segments": [
+      {
+        "speaker_id": "SPEAKER_00",
+        "original_start": 1.18,
+        "original_end": 2.24,
+        "original_duration": 1.06,
+        "generated_duration": 1.06,
+        "speed_factor": 1.0,
+        "timing_error_ms": 0.0,
+        "target_start": 1.18,
+        "target_end": 2.24
+      },
+      {
+        "speaker_id": "SPEAKER_01",
+        "original_start": 2.24,
+        "original_end": 3.9,
+        "original_duration": 1.66,
+        "generated_duration": 1.66,
+        "speed_factor": 1.0,
+        "timing_error_ms": 0.0,
+        "target_start": 2.24,
+        "target_end": 3.9
+      },
+      {
+        "speaker_id": "SPEAKER_00",
+        "original_start": 3.9,
+        "original_end": 13.52,
+        "original_duration": 9.62,
+        "generated_duration": 9.62,
+        "speed_factor": 1.0,
+        "timing_error_ms": 0.0,
+        "target_start": 3.9,
+        "target_end": 13.52
+      },
+      {
+        "speaker_id": "SPEAKER_01",
+        "original_start": 13.52,
+        "original_end": 18.74,
+        "original_duration": 5.22,
+        "generated_duration": 5.22,
+        "speed_factor": 1.0,
+        "timing_error_ms": 0.0,
+        "target_start": 13.52,
+        "target_end": 18.74
+      },
+      {
+        "speaker_id": "SPEAKER_00",
+        "original_start": 18.74,
+        "original_end": 25.56,
+        "original_duration": 6.82,
+        "generated_duration": 6.82,
+        "speed_factor": 1.0,
+        "timing_error_ms": 0.0,
+        "target_start": 18.74,
+        "target_end": 25.56
+      },
+      {
+        "speaker_id": "SPEAKER_01",
+        "original_start": 25.56,
+        "original_end": 27.8,
+        "original_duration": 2.24,
+        "generated_duration": 2.24,
+        "speed_factor": 1.0,
+        "timing_error_ms": 0.0,
+        "target_start": 25.56,
+        "target_end": 27.8
+      },
+      {
+        "speaker_id": "SPEAKER_00",
+        "original_start": 27.8,
+        "original_end": 28.9,
+        "original_duration": 1.1,
+        "generated_duration": 1.1,
+        "speed_factor": 1.0,
+        "timing_error_ms": 0.0,
+        "target_start": 27.8,
+        "target_end": 28.9
+      },
+      {
+        "speaker_id": "SPEAKER_00",
+        "original_start": 28.9,
+        "original_end": 30.0,
+        "original_duration": 1.1,
+        "generated_duration": 1.1,
+        "speed_factor": 1.0,
+        "timing_error_ms": 0.0,
+        "target_start": 28.9,
+        "target_end": 30.0
+      },
+      {
+        "speaker_id": "SPEAKER_01",
+        "original_start": 30.0,
+        "original_end": 31.5,
+        "original_duration": 1.5,
+        "generated_duration": 1.5,
+        "speed_factor": 1.0,
+        "timing_error_ms": 0.0,
+        "target_start": 30.0,
+        "target_end": 31.5
+      }
+    ],
+    "lipsync_telemetry": {},
+    "metadata": {
+      "job_id": "e29820a9-045d-403d-becd-552b4c7aca90",
+      "user_id": null,
+      "original_filename": "section4b_dual_face_real3.mp4",
+      "source_accent": "indian",
+      "target_language": "kn",
+      "quality_profile": "fast",
+      "device": "cuda",
+      "gpu_telemetry": {
+        "device": "cuda",
+        "device_name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+        "cuda_available": true,
+        "cuda_active": true,
+        "precision": "float16",
+        "memory": {
+          "cuda_available": true,
+          "cuda_active": true,
+          "device": "cuda",
+          "device_name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+          "cuda_version": "12.4",
+          "pytorch_version": "2.6.0+cu124",
+          "vram_total_mb": 6143.5,
+          "vram_allocated_mb": 1327.0,
+          "vram_reserved_mb": 1464.0,
+          "peak_vram_mb": 1438.0,
+          "vram_free_mb": 4679.5,
+          "status_text": "1327.0 MB Allocated (Completed (lip-synchronized output) - Ready for Playback / Download)",
+          "current_model": "Completed (lip-synchronized output) - Ready for Playback / Download",
+          "current_stage": "COMPLETED"
+        },
+        "vram_allocated_mb": 1327.0,
+        "vram_reserved_mb": 1464.0,
+        "peak_vram_mb": 1438.0,
+        "current_model": "Completed (lip-synchronized output) - Ready for Playback / Download",
+        "current_stage": "COMPLETED",
+        "waiting_reason": "Active GPU Inference (Completed (lip-synchronized output) - Ready for Playback / Download)",
+        "utilization_pct": 6,
+        "temperature_c": 54,
+        "device_memory_used_mb": 2540,
+        "device_memory_total_mb": 6144
+      },
+      "started_at": "2026-10-27T13:52:16.374588+00:00",
+      "stage_durations": {
+        "validation": 3.213,
+        "audio_extraction": 0.482,
+        "transcribing": 12.577,
+        "speaker_diarization": 10.889,
+        "speaker_classification": 27.485,
+        "visual_tracking": 11.908,
+        "translating": 13.578,
+        "generating_speech": 41.81,
+        "aligning_audio": 0.904,
+        "audio_verification": 0.403,
+        "lip_sync": 11.521,
+        "finalizing": 0.946
+      },
+      "profile_config": {
+        "name": "fast",
+        "display_name": "Fast (Rapid Preview)",
+        "description": "360p downscaled processing at 15 FPS for rapid low-power previews.",
+        "max_height": 360,
+        "target_fps": 15.0,
+        "wav2lip_batch_size": 8,
+        "ffmpeg_preset": "ultrafast",
+        "audio_bitrate": "96k",
+        "speed_factor_label": "Fastest Preview (~2-3x speedup on CPU)",
+        "crf": 28,
+        "is_default": false
+      },
+      "original_duration": 31.63,
+      "video_transformation": {
+        "source_resolution": [
+          848,
+          392
+        ],
+        "source_fps": 30.347,
+        "source_duration": 31.634,
+        "target_profile": "fast",
+        "rescaled": true,
+        "fps_resampled": true,
+        "effective_resolution": [
+          778,
+          360
+        ],
+        "effective_fps": 15.0,
+        "effective_duration": 31.667,
+        "effective_frames": 475,
+        "preprocessed_path": "C:\\Users\\User\\OneDrive\\Desktop\\projects\\DubSync AI\\temp\\jobs\\e29820a9-045d-403d-becd-552b4c7aca90\\original\\processing_source_fast.mp4"
+      },
+      "detected_language": "en",
+      "transcript_segment_count": 2,
+      "speaker_count": 2,
+      "speakers_detected": [
+        "SPEAKER_00",
+        "SPEAKER_01"
+      ],
+      "speaker_profiles": {
+        "SPEAKER_00": {
+          "gender": "female",
+          "confidence": 0.7000571966160596,
+          "voice_type": "female"
+        },
+        "SPEAKER_01": {
+          "gender": "male",
+          "confidence": 0.8191469011074264,
+          "voice_type": "male"
+        }
+      },
+      "global_speaker_mappings": {
+        "SPEAKER_00": {
+          "speaker_id": "SPEAKER_00",
+          "global_speaker_id": "GLOBAL_SPEAKER_00",
+          "voice_profile": {
+            "speaker_id": "SPEAKER_00",
+            "voice_id": "VP_SPEAKER_00_MALE_KN",
+            "language": "kn",
+            "gender": "male",
+            "reference_audio_path": "temp\\jobs\\e29820a9-045d-403d-becd-552b4c7aca90\\audio\\extracted_audio_e29820a9-045d-403d-becd-552b4c7aca90.wav",
+            "sample_rate": 16000,
+            "embedding_dims": 32,
+            "consent_status": "authorized",
+            "created_at": "2026-10-27T13:53:06.389004+00:00",
+            "metadata": {
+              "duration_sec": 31.53,
+              "mean_pitch_hz": 84.8,
+              "estimated_gender": "male",
+              "sample_rate": 16000
+            }
+          },
+          "face_track_id": "FACE_TRACK_00",
+          "gender": "male",
+          "target_language": "kn",
+          "assigned_tts_voice_id": "kn_male_01",
+          "consent_status": "authorized"
+        },
+        "SPEAKER_01": {
+          "speaker_id": "SPEAKER_01",
+          "global_speaker_id": "GLOBAL_SPEAKER_01",
+          "voice_profile": {
+            "speaker_id": "SPEAKER_01",
+            "voice_id": "VP_SPEAKER_01_MALE_KN",
+            "language": "kn",
+            "gender": "male",
+            "reference_audio_path": "temp\\jobs\\e29820a9-045d-403d-becd-552b4c7aca90\\audio\\extracted_audio_e29820a9-045d-403d-becd-552b4c7aca90.wav",
+            "sample_rate": 16000,
+            "embedding_dims": 32,
+            "consent_status": "authorized",
+            "created_at": "2026-10-27T13:53:11.118606+00:00",
+            "metadata": {
+              "duration_sec": 31.53,
+              "mean_pitch_hz": 84.8,
+              "estimated_gender": "male",
+              "sample_rate": 16000
+            }
+          },
+          "face_track_id": "FACE_TRACK_01",
+          "gender": "male",
+          "target_language": "kn",
+          "assigned_tts_voice_id": "kn_male_01",
+          "consent_status": "authorized"
+        }
+      },
+      "visual_track_count": 14,
+      "speaker_to_face_track_map": {
+        "SPEAKER_00": "FACE_TRACK_02",
+        "SPEAKER_01": "FACE_TRACK_11"
+      },
+      "translated_segments": [
+        {
+          "segment_id": 1,
+          "speaker_id": "SPEAKER_00",
+          "start": 1.18,
+          "end": 2.24,
+          "original_text": "A big mistake",
+          "translated_text": "ದೊಡ್ಡ ತಪ್ಪು"
+        },
+        {
+          "segment_id": 2,
+          "speaker_id": "SPEAKER_01",
+          "start": 2.24,
+          "end": 3.9,
+          "original_text": "that a lot of people end up making is",
+          "translated_text": "ಅನೇಕ ಜನರು ಕೊನೆಯಲ್ಲಿ ಮಾಡುವ"
+        },
+        {
+          "segment_id": 3,
+          "speaker_id": "SPEAKER_00",
+          "start": 3.9,
+          "end": 13.52,
+          "original_text": "giving a biographical introduction. My name is Anubhav. I studied here. I have this degree. I have worked at all of these places. You are simply stating facts. That's a resume introduction. Let's",
+          "translated_text": "ನನ್ನ ಹೆಸರು ಅನುಭಾವ್. ನಾನು ಇಲ್ಲಿ ಅಧ್ಯಯನ ಮಾಡಿದ್ದೇನೆ. ನಾನು ಈ ಡಿಗ್ರಿ ಹೊಂದಿದ್ದೇನೆ. ನಾನು ಈ ಎಲ್ಲ ಸ್ಥಳಗಳಲ್ಲಿ ಕೆಲಸ ಮಾಡಿದ್ದೇನೆ. ನೀವು ಕೇವಲ ಸಂಗತಿಗಳನ್ನು ಹೇಳುತ್ತಿದ್ದೀರಿ. ಅದು ಜೀವನಚರಿತ್ರೆಯ ಪರಿಚಯ."
+        },
+        {
+          "segment_id": 4,
+          "speaker_id": "SPEAKER_01",
+          "start": 13.52,
+          "end": 18.74,
+          "original_text": "say I have a question in a class, and I wanted to ask her if I'm feeling super shy and uncomfortable. How do I do it? When you go",
+          "translated_text": "ಒಂದು ತರಗತಿಯಲ್ಲಿ ನಾನು ಒಂದು ಪ್ರಶ್ನೆ ಹೊಂದಿದ್ದೇನೆ, ಮತ್ತು ನಾನು ಅವಳನ್ನು ಕೇಳಲು ಬಯಸುತ್ತೇನೆ ನಾನು ಸೂಪರ್ ನಾಚಿಕೆ ಮತ್ತು ಅನಾನುಕೂಲತೆಯನ್ನು ಅನುಭವಿಸುತ್ತಿದ್ದೇನೆ. ನಾನು ಅದನ್ನು ಹೇಗೆ ಮಾಡುತ್ತೇನೆ?"
+        },
+        {
+          "segment_id": 5,
+          "speaker_id": "SPEAKER_00",
+          "start": 18.74,
+          "end": 25.56,
+          "original_text": "in with this mindset that I have to impress, as opposed to simply feeling that I need to express or connect with this person, that puts",
+          "translated_text": "ಈ ಮನಸ್ಥಿತಿಯೊಂದಿಗೆ ನಾನು ಪ್ರಭಾವ ಬೀರಲು ಬಯಸುತ್ತೇನೆ, ಈ ವ್ಯಕ್ತಿಯೊಂದಿಗೆ ನಾನು ವ್ಯಕ್ತಪಡಿಸಲು ಅಥವಾ ಸಂಪರ್ಕಿಸಲು ಬಯಸುತ್ತೇನೆ ಎಂಬ ಭಾವನೆಯ ಬದಲಾಗಿ, ಅದು"
+        },
+        {
+          "segment_id": 6,
+          "speaker_id": "SPEAKER_01",
+          "start": 25.56,
+          "end": 27.8,
+          "original_text": "performance pressure on you. That's beautiful. So,",
+          "translated_text": "ನಿಮ್ಮ ಕಾರ್ಯಕ್ಷಮತೆಯ ಮೇಲೆ ಒತ್ತಡ. ಅದು ಸುಂದರವಾಗಿರುತ್ತದೆ."
+        },
+        {
+          "segment_id": 7,
+          "speaker_id": "SPEAKER_00",
+          "start": 27.8,
+          "end": 28.9,
+          "original_text": "that puts stress over impress.",
+          "translated_text": "ಅದು ಪ್ರಭಾವದ ಮೇಲೆ ಒತ್ತಡವನ್ನು ಉಂಟುಮಾಡುತ್ತದೆ."
+        },
+        {
+          "segment_id": 8,
+          "speaker_id": "SPEAKER_00",
+          "start": 28.9,
+          "end": 30.0,
+          "original_text": "So, what does that mean? It's only",
+          "translated_text": "ಹಾಗಾದರೆ ಇದರ ಅರ್ಥವೇನು?"
+        },
+        {
+          "segment_id": 9,
+          "speaker_id": "SPEAKER_01",
+          "start": 30.0,
+          "end": 31.5,
+          "original_text": "like when you guys are...",
+          "translated_text": "ನೀವು ಹುಡುಗರು ಯಾವಾಗ..."
+        }
+      ],
+      "translated_segment_count": 9,
+      "dictionary_replacements_applied": 0,
+      "tts_segment_count": 9,
+      "tts_provider": "indic_tts",
+      "tts_total_duration": 30.32,
+      "pacing_metrics": {
+        "total_segments": 9,
+        "mean_timing_error_ms": 0.0,
+        "median_timing_error_ms": 0.0,
+        "p95_timing_error_ms": 0.0,
+        "max_timing_error_ms": 0.0,
+        "pause_preservation_error_ms": 0.0,
+        "speaker_overlap_sec": 0.0,
+        "speaker_gap_sec": 0.0,
+        "pct_within_50ms": 100.0,
+        "pct_within_100ms": 100.0,
+        "pct_within_250ms": 100.0
+      },
+      "aligned_segment_count": 9,
+      "timing_metrics": {
+        "target_duration": 30.32,
+        "generated_duration": 31.63,
+        "timing_error": 1.31,
+        "timing_error_ms": 1310.0,
+        "segment_count": 9,
+        "overlap_count": 0,
+        "clipped_segment_count": 0,
+        "unexpected_silence_count": 0,
+        "sample_rate": 16000,
+        "channels": 1,
+        "final_audio_verified": true,
+        "total_segments": 9,
+        "total_target_duration": 30.32,
+        "total_generated_duration": 30.32,
+        "total_adjusted_duration": 30.32,
+        "total_original_speech_duration": 30.32,
+        "total_silence_duration": 1.31,
+        "mean_absolute_timing_error": 0.0,
+        "mean_absolute_timing_error_ms": 0.0,
+        "rmse": 0.0,
+        "maximum_timing_error": 0.0,
+        "total_timing_drift": 0.0,
+        "drift_percentage": 0.0,
+        "number_of_overlaps_detected": 0,
+        "max_overlap_duration": 0.0,
+        "number_of_clipping_corrections": 0,
+        "speed_adjustment_count": 0,
+        "pause_absorbed_count": 0,
+        "synchronization_accuracy_score": 100.0,
+        "final_audio_duration": 31.63,
+        "target_language": "kn",
+        "storage_uri": "private://audio/e29820a9-045d-403d-becd-552b4c7aca90/final_aligned_audio_kn.wav",
+        "audio_verification_status": "verified",
+        "timing_disclaimer": "DubSync AI utilizes cadence-preserving pause absorption and bounded tempo scaling. Acoustic dubbing operates within realistic bounds; perfect frame-accurate phonetic synchronization is subject to natural linguistic syllable duration variations."
+      },
+      "final_audio_verified": true,
+      "audio_validation": {
+        "file_path": "C:\\Users\\User\\OneDrive\\Desktop\\projects\\DubSync AI\\temp\\jobs\\e29820a9-045d-403d-becd-552b4c7aca90\\alignment\\final_aligned_audio.wav",
+        "exists": true,
+        "size_bytes": 1012204,
+        "sample_rate": 16000,
+        "channels": 1,
+        "duration": 31.63,
+        "is_playable": true,
+        "decode_test_passed": true,
+        "codec": "pcm_s16le",
+        "duration_drift_seconds": 0.0
+      },
+      "lipsync_results": [
+        {
+          "output_video_path": "C:\\Users\\User\\OneDrive\\Desktop\\projects\\DubSync AI\\outputs\\e29820a9-045d-403d-becd-552b4c7aca90\\dubbed_part_01.mp4",
+          "is_fallback": false,
+          "sync_type": "lip_synchronized",
+          "label": "lip-synchronized output",
+          "device": "cuda",
+          "checkpoint_path": "models/checkpoints/Wav2Lip-SD-GAN.pt",
+          "total_frames": 475,
+          "processed_frames": 475,
+          "faces_detected_count": 14,
+          "fps": 15.0,
+          "duration_seconds": 31.67,
+          "processing_time_seconds": 10.325,
+          "fallback_reason": null,
+          "modifies_mouth_pixels": true,
+          "diagnostic_info": {
+            "mode": "wav2lip_neural_inference",
+            "batch_size": 8,
+            "resolution": "778x360",
+            "fps": 15.0,
+            "ffmpeg_preset": "ultrafast",
+            "audio_bitrate": "96k",
+            "multi_speaker_tracking": true
+          }
+        }
+      ],
+      "segment_manifest": [
+        {
+          "part": 1,
+          "start": 0.0,
+          "end": 31.63,
+          "duration": 31.63,
+          "file": "dubbed_part_01.mp4",
+          "validation_status": "PASSED"
+        }
+      ],
+      "final_video_validation": {
+        "file_path": "C:\\Users\\User\\OneDrive\\Desktop\\projects\\DubSync AI\\outputs\\e29820a9-045d-403d-becd-552b4c7aca90\\dubbed_complete.mp4",
+        "exists": true,
+        "size_bytes": 2807929,
+        "has_video": true,
+        "has_audio": true,
+        "video_codec": "h264",
+        "audio_codec": "aac",
+        "resolution": [
+          778,
+          360
+        ],
+        "fps": 15.0,
+        "frame_count": 474,
+        "duration": 31.63,
+        "is_valid": true,
+        "decode_test_passed": true,
+        "duration_drift": 0.0
+      },
+      "completed_at": "2026-10-27T13:54:32.289323+00:00",
+      "total_processing_seconds": 136.098,
+      "output_storage_identifier": "outputs/e29820a9-045d-403d-becd-552b4c7aca90/dubbed_complete.mp4"
+    }
+  },
+  "hindi_real3": {
+    "job_id": "4cce139a-0769-4844-8e12-004521071709",
+    "source_file": "C:\\Users\\User\\OneDrive\\Desktop\\projects\\DubSync AI\\test_videos\\section4b_dual_face_real3.mp4",
+    "source_name": "section4b_dual_face_real3.mp4",
+    "source_sha256": "ccff528bf73454f3261b7d803d6fd4c0e1dc983a7191d061334fd819145f0f5f",
+    "target_language": "hi",
+    "success": true,
+    "status": "COMPLETED",
+    "error_message": null,
+    "output_video_path": "outputs\\4cce139a-0769-4844-8e12-004521071709\\dubbed_complete.mp4",
+    "output_sha256": "ba1b96b2c81939788622008485db090152599e18f5024ee5a6777b4bfd32eadd",
+    "elapsed_seconds": 108.24,
+    "source_probe": {
+      "filename": "C:\\Users\\User\\OneDrive\\Desktop\\projects\\DubSync AI\\test_videos\\section4b_dual_face_real3.mp4",
+      "nb_streams": 2,
+      "nb_programs": 0,
+      "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+      "format_long_name": "QuickTime / MOV",
+      "start_time": "0.000000",
+      "duration": "31.633733",
+      "size": "6235029",
+      "bit_rate": "1576805",
+      "tags": {
+        "major_brand": "mp42",
+        "minor_version": "0",
+        "compatible_brands": "mp42isom"
+      }
+    },
+    "output_probe": {
+      "filename": "outputs\\4cce139a-0769-4844-8e12-004521071709\\dubbed_complete.mp4",
+      "nb_streams": 2,
+      "nb_programs": 0,
+      "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+      "format_long_name": "QuickTime / MOV",
+      "start_time": "-0.021333",
+      "duration": "31.630000",
+      "size": "2809437",
+      "bit_rate": "710575",
+      "tags": {
+        "major_brand": "isom",
+        "minor_version": "512",
+        "compatible_brands": "isomiso2avc1mp41",
+        "encoder": "Lavf61.7.100"
+      }
+    },
+    "output_streams": [
+      {
+        "index": 0,
+        "codec_name": "h264",
+        "codec_long_name": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+        "profile": "Constrained Baseline",
+        "codec_type": "video",
+        "codec_time_base": "1/30",
+        "codec_tag_string": "avc1",
+        "codec_tag": "0x31637661",
+        "width": 778,
+        "height": 360,
+        "has_b_frames": 0,
+        "sample_aspect_ratio": "0:1",
+        "display_aspect_ratio": "0:1",
+        "pix_fmt": "yuv420p",
+        "level": 22,
+        "r_frame_rate": "15/1",
+        "avg_frame_rate": "15/1",
+        "time_base": "1/15360",
+        "start_pts": 0,
+        "start_time": "0.000000",
+        "duration_ts": 485376,
+        "duration": "31.600000",
+        "bit_rate": "610327",
+        "nb_frames": "474",
+        "disposition": {
+          "default": 0,
+          "dub": 0,
+          "original": 0,
+          "comment": 0,
+          "lyrics": 0,
+          "karaoke": 0,
+          "forced": 0,
+          "hearing_impaired": 0,
+          "visual_impaired": 0,
+          "clean_effects": 0,
+          "attached_pic": 0
+        },
+        "tags": {
+          "language": "und",
+          "handler_name": "VideoHandler"
+        }
+      },
+      {
+        "index": 1,
+        "codec_name": "aac",
+        "codec_long_name": "AAC (Advanced Audio Coding)",
+        "codec_type": "audio",
+        "codec_time_base": "1/48000",
+        "codec_tag_string": "mp4a",
+        "codec_tag": "0x6134706d",
+        "sample_fmt": "fltp",
+        "sample_rate": "48000",
+        "channels": 1,
+        "bits_per_sample": 0,
+        "r_frame_rate": "0/0",
+        "avg_frame_rate": "0/0",
+        "time_base": "1/48000",
+        "start_pts": -1024,
+        "start_time": "-0.021333",
+        "duration_ts": 1519264,
+        "duration": "31.651333",
+        "bit_rate": "97105",
+        "nb_frames": "1484",
+        "disposition": {
+          "default": 0,
+          "dub": 0,
+          "original": 0,
+          "comment": 0,
+          "lyrics": 0,
+          "karaoke": 0,
+          "forced": 0,
+          "hearing_impaired": 0,
+          "visual_impaired": 0,
+          "clean_effects": 0,
+          "attached_pic": 0
+        },
+        "tags": {
+          "language": "und",
+          "handler_name": "SoundHandler"
+        }
+      }
+    ],
+    "speaker_voice_records": {
+      "SPEAKER_00": {
+        "target_voice_id": "hi_female_01",
+        "voice_gender": "female",
+        "voice_profile": {
+          "gender": "female",
+          "confidence": 0.7000571966160596,
+          "voice_type": "female"
+        },
+        "confidence": 0.7000571966160596,
+        "routing_basis": "acoustic_features",
+        "actual_provider_voice": "hi-IN-SwaraNeural"
+      },
+      "SPEAKER_01": {
+        "target_voice_id": "hi_male_01",
+        "voice_gender": "male",
+        "voice_profile": {
+          "gender": "male",
+          "confidence": 0.8191469011074264,
+          "voice_type": "male"
+        },
+        "confidence": 0.8191469011074264,
+        "routing_basis": "acoustic_features",
+        "actual_provider_voice": "hi-IN-MadhurNeural"
+      }
+    },
+    "translated_segments": [
+      {
+        "segment_id": 1,
+        "speaker_id": "SPEAKER_00",
+        "start": 1.18,
+        "end": 2.24,
+        "original_text": "A big mistake",
+        "translated_text": "एक बड़ी गलती"
+      },
+      {
+        "segment_id": 2,
+        "speaker_id": "SPEAKER_01",
+        "start": 2.24,
+        "end": 3.9,
+        "original_text": "that a lot of people end up making is",
+        "translated_text": "कि बहुत से लोगों को अंत में बनाने के लिए है"
+      },
+      {
+        "segment_id": 3,
+        "speaker_id": "SPEAKER_00",
+        "start": 3.9,
+        "end": 13.52,
+        "original_text": "giving a biographical introduction. My name is Anubhav. I studied here. I have this degree. I have worked at all of these places. You are simply stating facts. That's a resume introduction. Let's",
+        "translated_text": "मेरा नाम अनुभाव है. मैंने यहां पढ़ाई की है. मेरे पास यह डिग्री है. मैंने इन सभी जगहों पर काम किया है. आप सिर्फ तथ्यों का बयान कर रहे हैं. यह एक रिज्यूमे का परिचय है. चलो करते हैं"
+      },
+      {
+        "segment_id": 4,
+        "speaker_id": "SPEAKER_01",
+        "start": 13.52,
+        "end": 18.74,
+        "original_text": "say I have a question in a class, and I wanted to ask her if I'm feeling super shy and uncomfortable. How do I do it? When you go",
+        "translated_text": "मैं एक कक्षा में एक सवाल है, और मैं उसे पूछना चाहता था अगर मैं सुपर शर्मीली और असहज महसूस कर रहा हूँ. मैं इसे कैसे कर सकता हूँ?"
+      },
+      {
+        "segment_id": 5,
+        "speaker_id": "SPEAKER_00",
+        "start": 18.74,
+        "end": 25.56,
+        "original_text": "in with this mindset that I have to impress, as opposed to simply feeling that I need to express or connect with this person, that puts",
+        "translated_text": "इस मानसिकता के साथ कि मैं प्रभावित करने के लिए है, के विपरीत बस महसूस करने के लिए कि मैं व्यक्त करने की जरूरत है या इस व्यक्ति के साथ कनेक्ट करने के लिए है, कि डालता है"
+      },
+      {
+        "segment_id": 6,
+        "speaker_id": "SPEAKER_01",
+        "start": 25.56,
+        "end": 27.8,
+        "original_text": "performance pressure on you. That's beautiful. So,",
+        "translated_text": "आप पर प्रदर्शन दबाव. यह सुंदर है. तो,"
+      },
+      {
+        "segment_id": 7,
+        "speaker_id": "SPEAKER_00",
+        "start": 27.8,
+        "end": 28.9,
+        "original_text": "that puts stress over impress.",
+        "translated_text": "जो प्रभाव पर तनाव डालता है।"
+      },
+      {
+        "segment_id": 8,
+        "speaker_id": "SPEAKER_00",
+        "start": 28.9,
+        "end": 30.0,
+        "original_text": "So, what does that mean? It's only",
+        "translated_text": "तो, इसका क्या मतलब है?"
+      },
+      {
+        "segment_id": 9,
+        "speaker_id": "SPEAKER_01",
+        "start": 30.0,
+        "end": 31.5,
+        "original_text": "like when you guys are...",
+        "translated_text": "जैसे जब आप लोग..."
+      }
+    ],
+    "dub_segments": [
+      {
+        "speaker_id": "SPEAKER_00",
+        "original_start": 1.18,
+        "original_end": 2.24,
+        "original_duration": 1.06,
+        "generated_duration": 1.06,
+        "speed_factor": 1.0,
+        "timing_error_ms": 0.0,
+        "target_start": 1.18,
+        "target_end": 2.24
+      },
+      {
+        "speaker_id": "SPEAKER_01",
+        "original_start": 2.24,
+        "original_end": 3.9,
+        "original_duration": 1.66,
+        "generated_duration": 1.66,
+        "speed_factor": 1.0,
+        "timing_error_ms": 0.0,
+        "target_start": 2.24,
+        "target_end": 3.9
+      },
+      {
+        "speaker_id": "SPEAKER_00",
+        "original_start": 3.9,
+        "original_end": 13.52,
+        "original_duration": 9.62,
+        "generated_duration": 9.62,
+        "speed_factor": 1.0,
+        "timing_error_ms": 0.0,
+        "target_start": 3.9,
+        "target_end": 13.52
+      },
+      {
+        "speaker_id": "SPEAKER_01",
+        "original_start": 13.52,
+        "original_end": 18.74,
+        "original_duration": 5.22,
+        "generated_duration": 5.22,
+        "speed_factor": 1.0,
+        "timing_error_ms": 0.0,
+        "target_start": 13.52,
+        "target_end": 18.74
+      },
+      {
+        "speaker_id": "SPEAKER_00",
+        "original_start": 18.74,
+        "original_end": 25.56,
+        "original_duration": 6.82,
+        "generated_duration": 6.82,
+        "speed_factor": 1.0,
+        "timing_error_ms": 0.0,
+        "target_start": 18.74,
+        "target_end": 25.56
+      },
+      {
+        "speaker_id": "SPEAKER_01",
+        "original_start": 25.56,
+        "original_end": 27.8,
+        "original_duration": 2.24,
+        "generated_duration": 2.24,
+        "speed_factor": 1.0,
+        "timing_error_ms": 0.0,
+        "target_start": 25.56,
+        "target_end": 27.8
+      },
+      {
+        "speaker_id": "SPEAKER_00",
+        "original_start": 27.8,
+        "original_end": 28.9,
+        "original_duration": 1.1,
+        "generated_duration": 1.1,
+        "speed_factor": 1.0,
+        "timing_error_ms": 0.0,
+        "target_start": 27.8,
+        "target_end": 28.9
+      },
+      {
+        "speaker_id": "SPEAKER_00",
+        "original_start": 28.9,
+        "original_end": 30.0,
+        "original_duration": 1.1,
+        "generated_duration": 1.1,
+        "speed_factor": 1.0,
+        "timing_error_ms": 0.0,
+        "target_start": 28.9,
+        "target_end": 30.0
+      },
+      {
+        "speaker_id": "SPEAKER_01",
+        "original_start": 30.0,
+        "original_end": 31.5,
+        "original_duration": 1.5,
+        "generated_duration": 1.5,
+        "speed_factor": 1.0,
+        "timing_error_ms": 0.0,
+        "target_start": 30.0,
+        "target_end": 31.5
+      }
+    ],
+    "lipsync_telemetry": {},
+    "metadata": {
+      "job_id": "4cce139a-0769-4844-8e12-004521071709",
+      "user_id": null,
+      "original_filename": "section4b_dual_face_real3.mp4",
+      "source_accent": "indian",
+      "target_language": "hi",
+      "quality_profile": "fast",
+      "device": "cuda",
+      "gpu_telemetry": {
+        "device": "cuda",
+        "device_name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+        "cuda_available": true,
+        "cuda_active": true,
+        "precision": "float16",
+        "memory": {
+          "cuda_available": true,
+          "cuda_active": true,
+          "device": "cuda",
+          "device_name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+          "cuda_version": "12.4",
+          "pytorch_version": "2.6.0+cu124",
+          "vram_total_mb": 6143.5,
+          "vram_allocated_mb": 1327.0,
+          "vram_reserved_mb": 1464.0,
+          "peak_vram_mb": 1438.0,
+          "vram_free_mb": 4679.5,
+          "status_text": "1327.0 MB Allocated (Completed (lip-synchronized output) - Ready for Playback / Download)",
+          "current_model": "Completed (lip-synchronized output) - Ready for Playback / Download",
+          "current_stage": "COMPLETED"
+        },
+        "vram_allocated_mb": 1327.0,
+        "vram_reserved_mb": 1464.0,
+        "peak_vram_mb": 1438.0,
+        "current_model": "Completed (lip-synchronized output) - Ready for Playback / Download",
+        "current_stage": "COMPLETED",
+        "waiting_reason": "Active GPU Inference (Completed (lip-synchronized output) - Ready for Playback / Download)",
+        "utilization_pct": 5,
+        "temperature_c": 52,
+        "device_memory_used_mb": 2504,
+        "device_memory_total_mb": 6144
+      },
+      "started_at": "2026-10-27T13:59:50.745770+00:00",
+      "stage_durations": {
+        "validation": 2.505,
+        "audio_extraction": 0.35,
+        "transcribing": 6.779,
+        "speaker_diarization": 2.725,
+        "speaker_classification": 7.071,
+        "visual_tracking": 3.08,
+        "translating": 21.583,
+        "generating_speech": 54.077,
+        "aligning_audio": 0.816,
+        "audio_verification": 0.413,
+        "lip_sync": 7.984,
+        "finalizing": 0.663
+      },
+      "profile_config": {
+        "name": "fast",
+        "display_name": "Fast (Rapid Preview)",
+        "description": "360p downscaled processing at 15 FPS for rapid low-power previews.",
+        "max_height": 360,
+        "target_fps": 15.0,
+        "wav2lip_batch_size": 8,
+        "ffmpeg_preset": "ultrafast",
+        "audio_bitrate": "96k",
+        "speed_factor_label": "Fastest Preview (~2-3x speedup on CPU)",
+        "crf": 28,
+        "is_default": false
+      },
+      "original_duration": 31.63,
+      "video_transformation": {
+        "source_resolution": [
+          848,
+          392
+        ],
+        "source_fps": 30.347,
+        "source_duration": 31.634,
+        "target_profile": "fast",
+        "rescaled": true,
+        "fps_resampled": true,
+        "effective_resolution": [
+          778,
+          360
+        ],
+        "effective_fps": 15.0,
+        "effective_duration": 31.667,
+        "effective_frames": 475,
+        "preprocessed_path": "C:\\Users\\User\\OneDrive\\Desktop\\projects\\DubSync AI\\temp\\jobs\\4cce139a-0769-4844-8e12-004521071709\\original\\processing_source_fast.mp4"
+      },
+      "detected_language": "en",
+      "transcript_segment_count": 2,
+      "speaker_count": 2,
+      "speakers_detected": [
+        "SPEAKER_00",
+        "SPEAKER_01"
+      ],
+      "speaker_profiles": {
+        "SPEAKER_00": {
+          "gender": "female",
+          "confidence": 0.7000571966160596,
+          "voice_type": "female"
+        },
+        "SPEAKER_01": {
+          "gender": "male",
+          "confidence": 0.8191469011074264,
+          "voice_type": "male"
+        }
+      },
+      "global_speaker_mappings": {
+        "SPEAKER_00": {
+          "speaker_id": "SPEAKER_00",
+          "global_speaker_id": "GLOBAL_SPEAKER_00",
+          "voice_profile": {
+            "speaker_id": "SPEAKER_00",
+            "voice_id": "VP_SPEAKER_00_MALE_HI",
+            "language": "hi",
+            "gender": "male",
+            "reference_audio_path": "temp\\jobs\\4cce139a-0769-4844-8e12-004521071709\\audio\\extracted_audio_4cce139a-0769-4844-8e12-004521071709.wav",
+            "sample_rate": 16000,
+            "embedding_dims": 32,
+            "consent_status": "authorized",
+            "created_at": "2026-10-27T14:00:08.810015+00:00",
+            "metadata": {
+              "duration_sec": 31.53,
+              "mean_pitch_hz": 84.8,
+              "estimated_gender": "male",
+              "sample_rate": 16000
+            }
+          },
+          "face_track_id": "FACE_TRACK_00",
+          "gender": "male",
+          "target_language": "hi",
+          "assigned_tts_voice_id": "hi_male_01",
+          "consent_status": "authorized"
+        },
+        "SPEAKER_01": {
+          "speaker_id": "SPEAKER_01",
+          "global_speaker_id": "GLOBAL_SPEAKER_01",
+          "voice_profile": {
+            "speaker_id": "SPEAKER_01",
+            "voice_id": "VP_SPEAKER_01_MALE_HI",
+            "language": "hi",
+            "gender": "male",
+            "reference_audio_path": "temp\\jobs\\4cce139a-0769-4844-8e12-004521071709\\audio\\extracted_audio_4cce139a-0769-4844-8e12-004521071709.wav",
+            "sample_rate": 16000,
+            "embedding_dims": 32,
+            "consent_status": "authorized",
+            "created_at": "2026-10-27T14:00:10.215466+00:00",
+            "metadata": {
+              "duration_sec": 31.53,
+              "mean_pitch_hz": 84.8,
+              "estimated_gender": "male",
+              "sample_rate": 16000
+            }
+          },
+          "face_track_id": "FACE_TRACK_01",
+          "gender": "male",
+          "target_language": "hi",
+          "assigned_tts_voice_id": "hi_male_01",
+          "consent_status": "authorized"
+        }
+      },
+      "visual_track_count": 14,
+      "speaker_to_face_track_map": {
+        "SPEAKER_00": "FACE_TRACK_02",
+        "SPEAKER_01": "FACE_TRACK_11"
+      },
+      "translated_segments": [
+        {
+          "segment_id": 1,
+          "speaker_id": "SPEAKER_00",
+          "start": 1.18,
+          "end": 2.24,
+          "original_text": "A big mistake",
+          "translated_text": "एक बड़ी गलती"
+        },
+        {
+          "segment_id": 2,
+          "speaker_id": "SPEAKER_01",
+          "start": 2.24,
+          "end": 3.9,
+          "original_text": "that a lot of people end up making is",
+          "translated_text": "कि बहुत से लोगों को अंत में बनाने के लिए है"
+        },
+        {
+          "segment_id": 3,
+          "speaker_id": "SPEAKER_00",
+          "start": 3.9,
+          "end": 13.52,
+          "original_text": "giving a biographical introduction. My name is Anubhav. I studied here. I have this degree. I have worked at all of these places. You are simply stating facts. That's a resume introduction. Let's",
+          "translated_text": "मेरा नाम अनुभाव है. मैंने यहां पढ़ाई की है. मेरे पास यह डिग्री है. मैंने इन सभी जगहों पर काम किया है. आप सिर्फ तथ्यों का बयान कर रहे हैं. यह एक रिज्यूमे का परिचय है. चलो करते हैं"
+        },
+        {
+          "segment_id": 4,
+          "speaker_id": "SPEAKER_01",
+          "start": 13.52,
+          "end": 18.74,
+          "original_text": "say I have a question in a class, and I wanted to ask her if I'm feeling super shy and uncomfortable. How do I do it? When you go",
+          "translated_text": "मैं एक कक्षा में एक सवाल है, और मैं उसे पूछना चाहता था अगर मैं सुपर शर्मीली और असहज महसूस कर रहा हूँ. मैं इसे कैसे कर सकता हूँ?"
+        },
+        {
+          "segment_id": 5,
+          "speaker_id": "SPEAKER_00",
+          "start": 18.74,
+          "end": 25.56,
+          "original_text": "in with this mindset that I have to impress, as opposed to simply feeling that I need to express or connect with this person, that puts",
+          "translated_text": "इस मानसिकता के साथ कि मैं प्रभावित करने के लिए है, के विपरीत बस महसूस करने के लिए कि मैं व्यक्त करने की जरूरत है या इस व्यक्ति के साथ कनेक्ट करने के लिए है, कि डालता है"
+        },
+        {
+          "segment_id": 6,
+          "speaker_id": "SPEAKER_01",
+          "start": 25.56,
+          "end": 27.8,
+          "original_text": "performance pressure on you. That's beautiful. So,",
+          "translated_text": "आप पर प्रदर्शन दबाव. यह सुंदर है. तो,"
+        },
+        {
+          "segment_id": 7,
+          "speaker_id": "SPEAKER_00",
+          "start": 27.8,
+          "end": 28.9,
+          "original_text": "that puts stress over impress.",
+          "translated_text": "जो प्रभाव पर तनाव डालता है।"
+        },
+        {
+          "segment_id": 8,
+          "speaker_id": "SPEAKER_00",
+          "start": 28.9,
+          "end": 30.0,
+          "original_text": "So, what does that mean? It's only",
+          "translated_text": "तो, इसका क्या मतलब है?"
+        },
+        {
+          "segment_id": 9,
+          "speaker_id": "SPEAKER_01",
+          "start": 30.0,
+          "end": 31.5,
+          "original_text": "like when you guys are...",
+          "translated_text": "जैसे जब आप लोग..."
+        }
+      ],
+      "translated_segment_count": 9,
+      "dictionary_replacements_applied": 0,
+      "tts_segment_count": 9,
+      "tts_provider": "indic_tts",
+      "tts_total_duration": 30.32,
+      "pacing_metrics": {
+        "total_segments": 9,
+        "mean_timing_error_ms": 0.0,
+        "median_timing_error_ms": 0.0,
+        "p95_timing_error_ms": 0.0,
+        "max_timing_error_ms": 0.0,
+        "pause_preservation_error_ms": 0.0,
+        "speaker_overlap_sec": 0.0,
+        "speaker_gap_sec": 0.0,
+        "pct_within_50ms": 100.0,
+        "pct_within_100ms": 100.0,
+        "pct_within_250ms": 100.0
+      },
+      "aligned_segment_count": 9,
+      "timing_metrics": {
+        "target_duration": 30.32,
+        "generated_duration": 31.63,
+        "timing_error": 1.31,
+        "timing_error_ms": 1310.0,
+        "segment_count": 9,
+        "overlap_count": 0,
+        "clipped_segment_count": 0,
+        "unexpected_silence_count": 0,
+        "sample_rate": 16000,
+        "channels": 1,
+        "final_audio_verified": true,
+        "total_segments": 9,
+        "total_target_duration": 30.32,
+        "total_generated_duration": 30.32,
+        "total_adjusted_duration": 30.32,
+        "total_original_speech_duration": 30.32,
+        "total_silence_duration": 1.31,
+        "mean_absolute_timing_error": 0.0,
+        "mean_absolute_timing_error_ms": 0.0,
+        "rmse": 0.0,
+        "maximum_timing_error": 0.0,
+        "total_timing_drift": 0.0,
+        "drift_percentage": 0.0,
+        "number_of_overlaps_detected": 0,
+        "max_overlap_duration": 0.0,
+        "number_of_clipping_corrections": 0,
+        "speed_adjustment_count": 0,
+        "pause_absorbed_count": 0,
+        "synchronization_accuracy_score": 100.0,
+        "final_audio_duration": 31.63,
+        "target_language": "hi",
+        "storage_uri": "private://audio/4cce139a-0769-4844-8e12-004521071709/final_aligned_audio_hi.wav",
+        "audio_verification_status": "verified",
+        "timing_disclaimer": "DubSync AI utilizes cadence-preserving pause absorption and bounded tempo scaling. Acoustic dubbing operates within realistic bounds; perfect frame-accurate phonetic synchronization is subject to natural linguistic syllable duration variations."
+      },
+      "final_audio_verified": true,
+      "audio_validation": {
+        "file_path": "C:\\Users\\User\\OneDrive\\Desktop\\projects\\DubSync AI\\temp\\jobs\\4cce139a-0769-4844-8e12-004521071709\\alignment\\final_aligned_audio.wav",
+        "exists": true,
+        "size_bytes": 1012204,
+        "sample_rate": 16000,
+        "channels": 1,
+        "duration": 31.63,
+        "is_playable": true,
+        "decode_test_passed": true,
+        "codec": "pcm_s16le",
+        "duration_drift_seconds": 0.0
+      },
+      "lipsync_results": [
+        {
+          "output_video_path": "C:\\Users\\User\\OneDrive\\Desktop\\projects\\DubSync AI\\outputs\\4cce139a-0769-4844-8e12-004521071709\\dubbed_part_01.mp4",
+          "is_fallback": false,
+          "sync_type": "lip_synchronized",
+          "label": "lip-synchronized output",
+          "device": "cuda",
+          "checkpoint_path": "models/checkpoints/Wav2Lip-SD-GAN.pt",
+          "total_frames": 475,
+          "processed_frames": 475,
+          "faces_detected_count": 14,
+          "fps": 15.0,
+          "duration_seconds": 31.67,
+          "processing_time_seconds": 6.977,
+          "fallback_reason": null,
+          "modifies_mouth_pixels": true,
+          "diagnostic_info": {
+            "mode": "wav2lip_neural_inference",
+            "batch_size": 8,
+            "resolution": "778x360",
+            "fps": 15.0,
+            "ffmpeg_preset": "ultrafast",
+            "audio_bitrate": "96k",
+            "multi_speaker_tracking": true
+          }
+        }
+      ],
+      "segment_manifest": [
+        {
+          "part": 1,
+          "start": 0.0,
+          "end": 31.63,
+          "duration": 31.63,
+          "file": "dubbed_part_01.mp4",
+          "validation_status": "PASSED"
+        }
+      ],
+      "final_video_validation": {
+        "file_path": "C:\\Users\\User\\OneDrive\\Desktop\\projects\\DubSync AI\\outputs\\4cce139a-0769-4844-8e12-004521071709\\dubbed_complete.mp4",
+        "exists": true,
+        "size_bytes": 2809437,
+        "has_video": true,
+        "has_audio": true,
+        "video_codec": "h264",
+        "audio_codec": "aac",
+        "resolution": [
+          778,
+          360
+        ],
+        "fps": 15.0,
+        "frame_count": 474,
+        "duration": 31.63,
+        "is_valid": true,
+        "decode_test_passed": true,
+        "duration_drift": 0.0
+      },
+      "completed_at": "2026-10-27T14:01:38.875701+00:00",
+      "total_processing_seconds": 108.218,
+      "output_storage_identifier": "outputs/4cce139a-0769-4844-8e12-004521071709/dubbed_complete.mp4"
+    }
+  }
+}

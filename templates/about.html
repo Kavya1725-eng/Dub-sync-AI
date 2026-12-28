@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block title %}About DubSync AI — Automated Video Dubbing Platform{% endblock %}
+
+{% block content %}
+<div class="container py-4 py-md-5">
+  <div class="row mb-5">
+    <div class="col-lg-8 mx-auto text-center">
+      <div class="ds-eyebrow mb-3">About DubSync AI</div>
+      <h1 class="h1 fw-bold mb-3">
+        Built to Help Your Videos Speak <span class="brand-accent-text">Hindi &amp; Kannada</span>
+      </h1>
+      <p class="text-muted-custom mb-0">
+        DubSync AI converts spoken English videos into clear, natural Hindi and Kannada outputs with synchronized pacing and speaker consistency.
+      </p>
+    </div>
+  </div>
+
+  <div class="row g-4 mb-5 align-items-center">
+    <div class="col-lg-6">
+      <div class="glass-card p-4 p-md-5 h-100">
+        <h2 class="h4 fw-bold mb-3">Simple, Automated Video Localization</h2>
+        <p class="text-muted-custom small mb-3">
+          Creators, educators, and product teams can localize English tutorials, courses, and presentations for Hindi and Kannada viewers from one focused workspace.
+        </p>
+        <p class="text-muted-custom small mb-4">
+          Upload MP4, MOV, WebM, or MKV videos up to {{ max_upload_label|default('8 GB') }} and {{ max_duration_minutes|default(25) }} minutes, choose your target language, track live backend progress, and download ready-to-share MP4 files.
+        </p>
+        <div class="d-flex flex-wrap gap-2">
+          <a href="{{ url_for('dubbing.upload_page') }}" class="btn btn-primary-custom">
+            <i class="bi bi-play-circle-fill" aria-hidden="true"></i>
+            <span>Start Dubbing</span>
+          </a>
+          {% if not current_user.is_authenticated %}
+          <a href="{{ url_for('auth.register') }}" class="btn btn-secondary-custom">
+            Create Account
+          </a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-6">
+      <div class="row g-3">
+        <div class="col-6">
+          <div class="glass-card p-4 text-center h-100">
+            <div class="fs-2 fw-bold brand-accent-text mb-1">2</div>
+            <h3 class="h6 fw-bold mb-1">Target Languages</h3>
+            <p class="text-muted-custom x-small mb-0">Hindi (हिंदी) &amp; Kannada (ಕನ್ನಡ)</p>
+          </div>
+        </div>
+        <div class="col-6">
+          <div class="glass-card p-4 text-center h-100">
+            <div class="fs-2 fw-bold brand-accent-text mb-1">3</div>
+            <h3 class="h6 fw-bold mb-1">English Accents</h3>
+            <p class="text-muted-custom x-small mb-0">American, British &amp; Indian</p>
+          </div>
+        </div>
+        <div class="col-6">
+          <div class="glass-card p-4 text-center h-100">
+            <div class="fs-2 fw-bold brand-accent-text mb-1">{{ max_upload_label|default('8 GB') }}</div>
+            <h3 class="h6 fw-bold mb-1">Max File Size</h3>
+            <p class="text-muted-custom x-small mb-0">MP4, MOV, WebM &amp; MKV</p>
+          </div>
+        </div>
+        <div class="col-6">
+          <div class="glass-card p-4 text-center h-100">
+            <div class="fs-2 fw-bold brand-accent-text mb-1">{{ max_duration_minutes|default(25) }} min</div>
+            <h3 class="h6 fw-bold mb-1">Max Video Length</h3>
+            <p class="text-muted-custom x-small mb-0">Long-form lecture support</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

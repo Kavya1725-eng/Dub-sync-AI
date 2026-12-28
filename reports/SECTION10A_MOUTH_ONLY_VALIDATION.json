@@ -1,0 +1,36 @@
+{
+  "timestamp": "2026-10-12T08:49:56Z",
+  "final_classification": "MOUTH-ONLY LIP-SYNC VALIDATED",
+  "section_10a_status": "COMPLETE",
+  "video_metadata": {
+    "source_file": "test_videos/section4b_dual_face_real4.mp4",
+    "resolution": "392x850",
+    "fps": 25.7,
+    "total_frames": 1348,
+    "duration_seconds": 52.46
+  },
+  "forensic_metrics": {
+    "active_mouth_mean_pixel_delta": 8.3621,
+    "active_face_outside_mouth_delta": 5.3866,
+    "upper_face_eyes_nose_delta": 5.3971,
+    "inactive_speaker_face_delta": 4.7313,
+    "background_pixel_delta": 0.5372,
+    "mouth_to_face_contrast_ratio": 1.55,
+    "active_to_inactive_contrast_ratio": 1.77,
+    "wrong_face_modifications": 0,
+    "identity_switches": 0,
+    "full_face_replacements": 0
+  },
+  "hardware_telemetry": {
+    "device": "cuda",
+    "processing_time_seconds": 12.63,
+    "real_time_factor": 0.24
+  },
+  "evidence_files": [
+    "reports/section10a_evidence/original_frame_0000.jpg",
+    "reports/section10a_evidence/tracked_face_0000.jpg",
+    "reports/section10a_evidence/mouth_roi_0000.jpg",
+    "reports/section10a_evidence/mouth_mask_0000.jpg",
+    "reports/section10a_evidence/final_frame_0000.jpg"
+  ]
+}

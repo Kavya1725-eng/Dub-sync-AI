@@ -1,0 +1,71 @@
+{
+  "section": "SECTION_2_VISUAL_LIPSYNC_QUALITY_VALIDATION",
+  "evaluation_date": "2026-10-03T18:30:00Z",
+  "source_video": "test_videos/Screen Recording 2026-10-02 133317.mp4",
+  "output_video": "outputs/job-real-6d353cb4/dubbed_complete.mp4",
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+    "cuda_version": "12.4",
+    "compute_capability": "8.6"
+  },
+  "performance": {
+    "lip_sync_processing_time_seconds": 28.08,
+    "total_pipeline_time_seconds": 121.27,
+    "source_duration_seconds": 126.73,
+    "real_time_factor": 0.957
+  },
+  "models": {
+    "asr": "faster-whisper-base",
+    "translation": "facebook/nllb-200-distilled-600M",
+    "tts": "gTTS (Hindi / hin_Deva)",
+    "lip_sync_model": "Wav2Lip-SD-GAN",
+    "lip_sync_checkpoint": "models/checkpoints/Wav2Lip-SD-GAN.pt"
+  },
+  "spatial_roi_metrics": {
+    "mouth_roi_speech_frames_mean_delta": 8.388,
+    "mouth_roi_speech_frames_max_delta": 23.181,
+    "mouth_roi_pause_frames_mean_delta": 5.050,
+    "upper_face_eyes_forehead_mean_delta": 3.898,
+    "background_mean_delta": 2.288
+  },
+  "temporal_timing_metrics": {
+    "mean_start_error_ms": 1205.33,
+    "median_start_error_ms": 779.50,
+    "p95_start_error_ms": 3656.10,
+    "mean_end_error_ms": 1748.67,
+    "median_end_error_ms": 1441.00,
+    "p95_end_error_ms": 4775.40,
+    "phoneme_level_accuracy": "NOT_MEASURED"
+  },
+  "active_speaker": {
+    "active_speaker_id": "SPEAKER_00",
+    "active_face_track": "FACE_TRACK_01",
+    "association_confidence": 0.95,
+    "assigned_voice": "hi_female_01",
+    "inactive_second_face_validation": "NOT_APPLICABLE"
+  },
+  "output_media_validation": {
+    "output_valid": true,
+    "output_duration_seconds": 126.67,
+    "output_frames": 1900,
+    "output_fps": 15.0,
+    "output_resolution": "612x360",
+    "audio_duration_seconds": 126.74,
+    "video_duration_seconds": 126.67,
+    "final_av_drift_ms": 74.67
+  },
+  "test_suite": {
+    "passed": 277,
+    "failed": 0,
+    "warnings": 40
+  },
+  "status_flags": {
+    "section_2_complete": true,
+    "real_visual_lipsync_confirmed": true,
+    "correct_active_face": true,
+    "inactive_faces_preserved": "NOT_APPLICABLE",
+    "voice_routing_confirmed": true,
+    "segment_persistence_confirmed": "NOT_TESTED",
+    "multi_person_lipsync_validation": "NOT_TESTED"
+  }
+}

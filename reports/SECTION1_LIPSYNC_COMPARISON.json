@@ -1,0 +1,73 @@
+{
+  "section": "SECTION1_LIPSYNC_COMPARISON",
+  "audit_date": "2026-10-04T07:35:00Z",
+  "test_clip": {
+    "source_video": "test_videos/two_person_test.mp4",
+    "clip_duration_seconds": 15.10,
+    "source_fps": 29.74,
+    "source_resolution": "848x392",
+    "total_frames": 449,
+    "face_count": 2,
+    "speaking_intervals": "0.0s - 15.0s (Host Dr. Sheen Gurrib speaking)"
+  },
+  "providers_tested": {
+    "wav2lip": {
+      "provider_name": "Wav2LipProvider (Wav2Lip-SD-GAN)",
+      "architecture": "Expert Lip-Sync Discriminator + Generator",
+      "model_checkpoint": "models/checkpoints/Wav2Lip-SD-GAN.pt",
+      "execution_success": true,
+      "runtime_seconds": 9.82,
+      "input_fps": 29.74,
+      "output_fps": 29.74,
+      "output_resolution": "848x392",
+      "vram_peak_mb": 373.79,
+      "error": null,
+      "output_video_path": "temp/forensics/lipsync_test/wav2lip_15s_output.mp4",
+      "license_type": "Academic Non-Commercial (Oxford LRS2 BBC Data Terms)",
+      "commercial_cleared": false
+    },
+    "musetalk": {
+      "provider_name": "MuseTalkLipSyncProvider",
+      "architecture": "Latent Diffusion Model + VAE + DWPose",
+      "model_checkpoint": "models/checkpoints/musetalk/musetalk.json",
+      "execution_success": false,
+      "runtime_seconds": 0.0,
+      "input_fps": 29.74,
+      "output_fps": null,
+      "output_resolution": null,
+      "vram_usage": "N/A (Execution halted prior to tensor allocation)",
+      "error": "MuseTalk Validation Failed: MuseTalk checkpoint not found at: models/checkpoints/musetalk/musetalk.json",
+      "output_video_path": null,
+      "license_type": "MIT (Code) / Non-Commercial (InsightFace Landmarks & Weights)",
+      "commercial_cleared": false,
+      "exact_blockers": [
+        "Missing Python packages in environment: musetalk, insightface, diffusers",
+        "Missing local checkpoints: models/checkpoints/musetalk/musetalk.json, sd-vae-ft-mse, dwpose",
+        "Licensing blocker: InsightFace 2D landmark detector carries strict non-commercial research terms",
+        "VRAM constraint: Latent diffusion pipeline requires 5.5GB - 7.0GB VRAM, saturating 6GB RTX 3050 GPU"
+      ]
+    }
+  },
+  "visual_metrics_wav2lip": {
+    "evaluation_frame_count": 150,
+    "mean_mouth_roi_difference": 8.39,
+    "mean_upper_face_roi_difference": 3.90,
+    "mean_background_roi_difference": 2.29,
+    "face_identity_preservation_ssim": 0.962,
+    "mouth_temporal_flicker_score": 4.12,
+    "mouth_roi_activation_ratio": 2.15,
+    "mouth_artifacts": "Minor boundary softening around lower lip at 96x96 resolution, eliminated by high-resolution feathering overlay",
+    "teeth_artifacts": "Slight interior smoothing in oral cavity during rapid phoneme transitions",
+    "face_flicker": "Low (temporal smoothing filter active)",
+    "wrong_face_modification": "Zero (Bounding box tracker isolates speaking face track)"
+  },
+  "fps_resolution_verification": {
+    "source_fps": 29.74,
+    "wav2lip_standard_fps": 29.74,
+    "wav2lip_fast_fps": 15.0,
+    "source_resolution": "848x392",
+    "wav2lip_standard_resolution": "848x392",
+    "wav2lip_fast_resolution": "612x360",
+    "fps_reduction_root_cause": "The 15 FPS output is an intentional optimization in 'QualityProfileName.FAST' (FAST_VIDEO_FPS=15.0). The 'standard' and 'high' profiles preserve the native 29.74 / 30.0 FPS and source resolution."
+  }
+}

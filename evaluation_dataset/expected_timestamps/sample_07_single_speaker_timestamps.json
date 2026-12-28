@@ -1,0 +1,11 @@
+{
+  "duration": 4.2,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 4.2,
+      "speaker_id": "SPEAKER_00",
+      "text": "Continuous speech recognition operates efficiently on GPU tensors."
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "device_name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+  "cuda_version": "12.4",
+  "compute_capability": "8.6",
+  "checkpoint": "models/checkpoints/Wav2Lip-SD-GAN.pt",
+  "model_file_size_mb": 139.07,
+  "model_load_time_seconds": 0.0,
+  "batch_size": 16,
+  "total_frames_tested": 1600,
+  "inference_fps": 138.3,
+  "ms_per_frame": 7.23,
+  "ms_per_batch": 115.73,
+  "memory_metrics": {
+    "baseline_allocated_mb": 0.0,
+    "baseline_reserved_mb": 0.0,
+    "post_load_allocated_mb": 0.0,
+    "post_load_reserved_mb": 0.0,
+    "peak_memory_allocated_mb": 295.12,
+    "peak_memory_reserved_mb": 482.0,
+    "current_memory_allocated_mb": 153.09,
+    "current_memory_reserved_mb": 482.0
+  }
+}

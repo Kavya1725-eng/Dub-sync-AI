@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>DubSync AI — Phase 2D Blind Listening (Hindi)</title>
+<style>
+  body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: #0f172a; color: #e2e8f0; margin: 0; padding: 24px; line-height: 1.5; }
+  .wrap { max-width: 1120px; margin: 0 auto; }
+  h1 { margin: 0 0 6px; font-size: 1.5rem; color: #f8fafc; }
+  .meta { color: #94a3b8; font-size: 0.9rem; margin-bottom: 18px; }
+  .bar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; background: #1e293b; border: 1px solid #334155; padding: 12px 16px; border-radius: 10px; margin-bottom: 20px; }
+  .bar input { background: #0f172a; color: #f8fafc; border: 1px solid #475569; border-radius: 6px; padding: 6px 10px; }
+  button { background: #2563eb; color: #fff; border: none; border-radius: 6px; padding: 8px 14px; cursor: pointer; font-weight: 600; }
+  button.sec { background: #334155; }
+  button:hover { opacity: 0.92; }
+  .card { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 16px; margin-bottom: 18px; }
+  .hdr { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; flex-wrap: wrap; gap: 8px; }
+  .badge { background: #0f172a; border: 1px solid #475569; color: #38bdf8; padding: 2px 9px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
+  .txt { background: #0f172a; padding: 10px 12px; border-radius: 8px; margin: 8px 0; font-size: 0.96rem; border-left: 3px solid #38bdf8; }
+  .en { font-size: 0.85rem; color: #94a3b8; margin-top: 4px; }
+  .refbox { background: #172033; border: 1px dashed #475569; border-radius: 8px; padding: 8px 12px; margin: 10px 0; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .clip { background: #0f172a; border: 1px solid #334155; border-radius: 8px; padding: 12px; margin-top: 10px; }
+  .clip-top { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 8px; }
+  .clip-lbl { font-weight: 700; color: #fbbf24; min-width: 64px; }
+  audio { height: 34px; width: 320px; max-width: 100%; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin-top: 8px; }
+  label { display: flex; flex-direction: column; font-size: 0.75rem; color: #94a3b8; gap: 3px; }
+  select, textarea { background: #1e293b; color: #f8fafc; border: 1px solid #475569; border-radius: 5px; padding: 5px; font-size: 0.82rem; }
+  textarea { width: 100%; margin-top: 8px; box-sizing: border-box; }
+  .warn { background: #451a03; border: 1px solid #b45309; color: #fde68a; padding: 10px 14px; border-radius: 8px; font-size: 0.85rem; margin-bottom: 16px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>DubSync AI — Phase 2D Blind Listening (Hindi)</h1>
+  <div class="meta">Use closed-back headphones in a quiet room. Clips A / B / C are randomized per item; the unblinding key is stored separately in <code>SEALED_BLIND_KEY.json</code>. Do <b>not</b> open the key until you export your scores.</div>
+  <div class="warn"><b>Important:</b> Some browsers restrict local <code>file:///</code> audio tags if opened from certain paths. If audio does not play, run <code>python -m http.server</code> or open directly from the local file path shown beside each clip. Zero scores are pre-filled.</div>
+  <div class="bar">
+    <label style="flex-direction:row;align-items:center;gap:6px;color:#e2e8f0;font-size:0.85rem;">Evaluator ID: <input id="evalId" placeholder="e.g. HI_Listener_1"></label>
+    <button onclick="exportJSON()">Export JSON</button>
+    <button class="sec" onclick="exportCSV()">Export CSV</button>
+    <button class="sec" onclick="clearAll()">Reset</button>
+    <span id="status" style="color:#86efac;font-size:0.85rem;"></span>
+  </div>
+  <div id="list"></div>
+</div>
+<script>
+const LANG = "hi";
+const ITEMS = [{"item_id": "HI-01", "speaker_label": "Speaker 00 (Host)", "bucket": "short", "slot_s": 1.06, "english_sentence": "A big mistake", "target_text": "एक बड़ी गलती", "en_ref_url": "file:///C:/Users/User/dubsync_voice/work/refs_derived/SPEAKER_00_HOST_clean.wav", "clips": [{"label": "Clip A", "wav_url": "file:///C:/Users/User/dubsync_voice/work/audio/phase2b_ref_leak/B_deva_phonetic/SPEAKER_00_HOST/hi/seg00_short_limited.wav"}, {"label": "Clip B", "wav_url": "file:///C:/Users/User/dubsync_voice/work/audio/phase2c_indicf5/stage4_full96/limited/SPEAKER_00_HOST/hi/seg00_short.wav"}, {"label": "Clip C", "wav_url": "file:///C:/Users/User/dubsync_voice/work/audio/indicf5_voice_pres/raw/SPEAKER_00_HOST/hi/seg00_short.wav"}]}, {"item_id": "HI-02", "speaker_label": "Speaker 01 (Guest)", "bucket": "short", "slot_s": 1.06, "english_sentence": "A big mistake", "target_text": "एक बड़ी गलती", "en_ref_url": "file:///C:/Users/User/dubsync_voice/work/refs_derived/SPEAKER_01_GUEST_clean.wav", "clips": [{"label": "Clip A", "wav_url": "file:///C:/Users/User/dubsync_voice/work/audio/phase2b_ref_leak/B_deva_phonetic/SPEAKER_01_GUEST/hi/seg00_short_limited.wav"}, {"label": "Clip B", "wav_url": "file:///C:/Users/User/dubsync_voice/work/audio/phase2c_indicf5/stage4_full96/limited/SPEAKER_01_GUEST/hi/seg00_short.wav"}, {"label": "Clip C", "wav_url": "file:///C:/Users/User/dubsync_voice/work/audio/indicf5_voice_pres/raw/SPEAKER_01_GUEST/hi/seg00_short.wav"}]}, {"item_id": "HI-03", "speaker_label": "Speaker 00 (Host)", "bucket": "short", "slot_s": 1.28, "english_sentence": "Good call on the cold coffee.", "target_text": "ठंडी कॉफी पर अच्छा निर्णय।", "en_ref_url": "file:///C:/Users/User/dubsync_voice/work/refs_derived/SPEAKER_00_HOST_clean.wav", "clips": [{"label": "Clip A", "wav_url": "file:///C:/Users/User/dubsync_voice/work/audio/phase2c_indicf5/stage4_full96/limited/SPEAKER_00_HOST/hi/seg02_short.wav"}, {"label": "Clip B", "wav_url": "file:///C:/Users/User/dubsync_voice/work/audio/indicf5_voice_pres/raw/SPEAKER_00_HOST/hi/seg02_short.wav"}]}, {"item_id": "HI-04", "speaker_label": "Speaker 00 (Host)", "bucket": "short", "slot_s": 1.14, "english_sentence": "out new recipes.", "target_text": "नए नुस्खे बाहर।", "en_ref_url": "file:///C:/Users/User/dubsync_voice/work/refs_derived/SPEAKER_00_HOST_clean.wav", "clips": [{"label": "Clip A", "wav_url": "file:///C:/Users/User/dubsync_voice/work/audio/indicf5_voice_pres/raw/SPEAKER_00_HOST/hi/seg03_short.wav"}, {"label": "Clip B", "wav_url": "file:///C:/Users/User/dubsync_voice/work/audio/phase2c_indicf5/stage4_full96/limited/SPEAKER_00_HOST/hi/seg03_short.wav"}]}, {"item_id": "HI-05", "speaker_label": "Speaker 01 (Guest)", "bucket": "short", "slot_s": 1.04, "english_sentence": "I tried to go live", "target_text": "मैं लाइव जाने की कोशिश की", "en_ref_url": "file:///C:/Users/User/dubsync_voice/work/refs_derived/SPEAKER_01_GUEST_clean.wav", "clips": [{"label": "Clip A", "wav_url": "file:///C:/Users/User/dubsync_voice/work/audio/phase2c_indicf5/stage4_full96/limited/SPEAKER_01_GUEST/hi/seg04_short.wav"}, {"label": "Clip B", "wav_url": "file:///C:/Users/User/dubsync_voice/work/audio/indicf5_voice_pres/raw/SPEAKER_01_GUEST/hi/seg04_short.wav"}]}, {"item_id": "HI-06", "speaker_label": "Speaker 00 (Host)", "bucket": "medium", "slot_s": 3.68, "english_sentence": "It's between two friends who were catching up after a few months.", "target_text": "यह दो दोस्तों के बीच है जो कुछ महीनों के बाद पकड़ रहे थे।", "en_ref_url": "file:///C:/Users/User/dubsync_voice/work/refs_derived/SPEAKER_00_HOST_clean.wav", "clips": [{"label": "Clip A", "wav_url": "file:///C:/Users/User/dubsync_voice/work/audio/phase2c_indicf5/stage4_full96/limited/SPEAKER_00_HOST/hi/seg08_medium.wav"}, {"label": "Clip B", "wav_url": "file:///C:/Users/User/dubsync_voice/work/audio/phase2b_ref_leak/B_deva_phonetic/SPEAKER_00_HOST/hi/seg08_medium_limited.wav"}, {"label": "Clip C", "wav_url": "file:///C:/Users/User/dubsync_voice/work/audio/indicf5_voice_pres/raw/SPEAKER_00_HOST/hi/seg08_medium.wav"}]}, {"item_id": "HI-07", "speaker_label": "Speaker 01 (Guest)", "bucket": "medium", "slot_s": 3.68, "english_sentence": "It's between two friends who were catching up after a few months.", "target_text": "यह दो दोस्तों के बीच है जो कुछ महीनों के बाद पकड़ रहे थे।", "en_ref_url": "file:///C:/Users/User/dubsync_voice/work/refs_derived/SPEAKER_01_GUEST_clean.wav", "clips": [{"label": "Clip A", "wav_url": "file:///C:/Users/User/dubsync_voice/work/audio/indicf5_voice_pres/raw/SPEAKER_01_GUEST/hi/seg08_medium.wav"}, {"label": "Clip B", "wav_url": "file:///C:/Users/User/dubsync_voice/work/audio/phase2b_ref_leak/B_deva_phonetic/SPEAKER_01_GUEST/hi/seg08_medium_limited.wav"}, {"label": "Clip C", "wav_url": "file:///C:/Users/User/dubsync_voice/work/audio/phase2c_indicf5/stage4_full96/limited/SPEAKER_01_GUEST/hi/seg08_medium.wav"}]}, {"item_id": "HI-08", "speaker_label": "Speaker 00 (Host)", "bucket": "medium", "slot_s": 3.3, "english_sentence": "So it's going to be a proper dialogue you and me", "target_text": "तो यह एक उचित संवाद होगा आप और मैं", "en_ref_url": "file:///C:/Users/User/dubsync_voice/work/refs_derived/SPEAKER_00_HOST_clean.wav", "clips": [{"label": "Clip A", "wav_url": "file:///C:/Users/User/dubsync_voice/work/audio/phase2b_ref_leak/B_deva_phonetic/SPEAKER_00_HOST/hi/seg09_medium_limited.wav"}, {"label": "Clip B", "wav_url": "file:///C:/Users/User/dubsync_voice/work/audio/phase2c_indicf5/stage4_full96/limited/SPEAKER_00_HOST/hi/seg09_medium.wav"}, {"label": "Clip C", "wav_url": "file:///C:/Users/User/dubsync_voice/work/audio/indicf5_voice_pres/raw/SPEAKER_00_HOST/hi/seg09_medium.wav"}]}, {"item_id": "HI-09", "speaker_label": "Speaker 01 (Guest)", "bucket": "medium", "slot_s": 3.3, "english_sentence": "So it's going to be a proper dialogue you and me", "target_text": "तो यह एक उचित संवाद होगा आप और मैं", "en_ref_url": "file:///C:/Users/User/dubsync_voice/work/refs_derived/SPEAKER_01_GUEST_clean.wav", "clips": [{"label": "Clip A", "wav_url": "file:///C:/Users/User/dubsync_voice/work/audio/phase2b_ref_leak/B_deva_phonetic/SPEAKER_01_GUEST/hi/seg09_medium_limited.wav"}, {"label": "Clip B", "wav_url": "file:///C:/Users/User/dubsync_voice/work/audio/indicf5_voice_pres/raw/SPEAKER_01_GUEST/hi/seg09_medium.wav"}, {"label": "Clip C", "wav_url": "file:///C:/Users/User/dubsync_voice/work/audio/phase2c_indicf5/stage4_full96/limited/SPEAKER_01_GUEST/hi/seg09_medium.wav"}]}, {"item_id": "HI-10", "speaker_label": "Speaker 01 (Guest)", "bucket": "medium", "slot_s": 3.72, "english_sentence": "Yeah. How do I do it? When you go in with this mindset that I have to impress as", "target_text": "जब आप इस मानसिकता के साथ जाते हैं कि मुझे प्रभावित करना है के रूप में", "en_ref_url": "file:///C:/Users/User/dubsync_voice/work/refs_derived/SPEAKER_01_GUEST_clean.wav", "clips": [{"label": "Clip A", "wav_url": "file:///C:/Users/User/dubsync_voice/work/audio/phase2c_indicf5/stage4_full96/limited/SPEAKER_01_GUEST/hi/seg14_medium.wav"}, {"label": "Clip B", "wav_url": "file:///C:/Users/User/dubsync_voice/work/audio/indicf5_voice_pres/raw/SPEAKER_01_GUEST/hi/seg14_medium.wav"}]}, {"item_id": "HI-11", "speaker_label": "Speaker 01 (Guest)", "bucket": "long", "slot_s": 5.43, "english_sentence": "my turn. What's your comfort food?", "target_text": "मेरी बारी है। आपका आराम भोजन क्या है?", "en_ref_url": "file:///C:/Users/User/dubsync_voice/work/refs_derived/SPEAKER_01_GUEST_clean.wav", "clips": [{"label": "Clip A", "wav_url": "file:///C:/Users/User/dubsync_voice/work/audio/phase2c_indicf5/stage4_full96/limited/SPEAKER_01_GUEST/hi/seg18_long.wav"}, {"label": "Clip B", "wav_url": "file:///C:/Users/User/dubsync_voice/work/audio/indicf5_voice_pres/raw/SPEAKER_01_GUEST/hi/seg18_long.wav"}]}, {"item_id": "HI-12", "speaker_label": "Speaker 01 (Guest)", "bucket": "long", "slot_s": 7.56, "english_sentence": "So, I went to college in 2013 to 2017, right? So, think about what was happening in America at that time.", "target_text": "तो, मैं दो हज़ार तेरह से दो हज़ार सत्रह तक कॉलेज गया था, ठीक है? तो, सोचिए उस समय अमेरिका में क्या हो रहा था।", "en_ref_url": "file:///C:/Users/User/dubsync_voice/work/refs_derived/SPEAKER_01_GUEST_clean.wav", "clips": [{"label": "Clip A", "wav_url": "file:///C:/Users/User/dubsync_voice/work/audio/indicf5_voice_pres/raw/SPEAKER_01_GUEST/hi/seg20_long.wav"}, {"label": "Clip B", "wav_url": "file:///C:/Users/User/dubsync_voice/work/audio/phase2c_indicf5/stage4_full96/limited/SPEAKER_01_GUEST/hi/seg20_long.wav"}]}, {"item_id": "HI-13", "speaker_label": "Speaker 00 (Host)", "bucket": "long", "slot_s": 9.08, "english_sentence": "Have you been? Yeah, I have. I have been and it's a wonderful experience. No one knows you at all and just to be able to walk on the streets, going unnoticed is a great feeling.", "target_text": "हाँ, मैंने किया है और यह एक अद्भुत अनुभव है कोई भी आपको नहीं जानता और सिर्फ सड़कों पर चलना, अनदेखा होना एक महान भावना है।", "en_ref_url": "file:///C:/Users/User/dubsync_voice/work/refs_derived/SPEAKER_00_HOST_clean.wav", "clips": [{"label": "Clip A", "wav_url": "file:///C:/Users/User/dubsync_voice/work/audio/indicf5_voice_pres/raw/SPEAKER_00_HOST/hi/seg22_long.wav"}, {"label": "Clip B", "wav_url": "file:///C:/Users/User/dubsync_voice/work/audio/phase2c_indicf5/stage4_full96/limited/SPEAKER_00_HOST/hi/seg22_long.wav"}]}, {"item_id": "HI-14", "speaker_label": "Speaker 01 (Guest)", "bucket": "long", "slot_s": 9.08, "english_sentence": "Have you been? Yeah, I have. I have been and it's a wonderful experience. No one knows you at all and just to be able to walk on the streets, going unnoticed is a great feeling.", "target_text": "हाँ, मैंने किया है और यह एक अद्भुत अनुभव है कोई भी आपको नहीं जानता और सिर्फ सड़कों पर चलना, अनदेखा होना एक महान भावना है।", "en_ref_url": "file:///C:/Users/User/dubsync_voice/work/refs_derived/SPEAKER_01_GUEST_clean.wav", "clips": [{"label": "Clip A", "wav_url": "file:///C:/Users/User/dubsync_voice/work/audio/phase2c_indicf5/stage4_full96/limited/SPEAKER_01_GUEST/hi/seg22_long.wav"}, {"label": "Clip B", "wav_url": "file:///C:/Users/User/dubsync_voice/work/audio/indicf5_voice_pres/raw/SPEAKER_01_GUEST/hi/seg22_long.wav"}]}];
+const KEY = "dubsync_p2d_blind_" + LANG;
+let state = JSON.parse(localStorage.getItem(KEY) || "{}");
+const RATINGS = [
+  ["naturalness", "Naturalness (1-5)"],
+  ["pronunciation", "Pronunciation (1-5)"],
+  ["identity", "Speaker ID Match (1-5)"],
+  ["emotion", "Emotion Sim. (1-5)"],
+  ["pauses", "Pause Quality (1-5)"],
+  ["overall", "Overall Dubbing (1-5)"]
+];
+function save(id, clip, field, val) {
+  state[id] = state[id] || {};
+  state[id][clip] = state[id][clip] || {};
+  state[id][clip][field] = val;
+  localStorage.setItem(KEY, JSON.stringify(state));
+  document.getElementById("status").textContent = "Saved locally (" + new Date().toLocaleTimeString() + ")";
+}
+function render() {
+  const root = document.getElementById("list");
+  root.innerHTML = "";
+  ITEMS.forEach(it => {
+    const d = document.createElement("div");
+    d.className = "card";
+    let html = `<div class="hdr"><div><strong>${it.item_id}</strong> &nbsp; ${it.speaker_label}</div><div><span class="badge">${it.bucket}</span> <span class="badge">slot ${it.slot_s}s</span></div></div>`;
+    html += `<div class="txt"><div>${it.target_text}</div><div class="en">EN source: ${it.english_sentence}</div></div>`;
+    html += `<div class="refbox"><strong style="color:#38bdf8;">EN Reference</strong><audio controls preload="none" src="${it.en_ref_url}"></audio></div>`;
+    it.clips.forEach(c => {
+      const sv = (state[it.item_id] && state[it.item_id][c.label]) || {};
+      html += `<div class="clip"><div class="clip-top"><span class="clip-lbl">${c.label}</span><audio controls preload="none" src="${c.wav_url}"></audio></div><div class="grid">`;
+      RATINGS.forEach(([fk, fl]) => {
+        const cur = sv[fk] || "";
+        html += `<label>${fl}<select onchange="save('${it.item_id}','${c.label}','${fk}',this.value)"><option value="">—</option>${[1,2,3,4,5].map(n => `<option value="${n}" ${cur==String(n)?'selected':''}>${n}</option>`).join("")}</select></label>`;
+      });
+      const comp = sv.completeness || "";
+      html += `<label>Completeness<select onchange="save('${it.item_id}','${c.label}','completeness',this.value)"><option value="">—</option>${["OK","TRUNCATED_START","TRUNCATED_END","PREFIX_LEAK","MISSING_CLAUSE","RUNAWAY"].map(v => `<option ${comp===v?'selected':''}>${v}</option>`).join("")}</select></label>`;
+      const art = sv.artefacts || "";
+      html += `<label>Artefacts<select onchange="save('${it.item_id}','${c.label}','artefacts',this.value)"><option value="">—</option>${["NONE","SLIGHT","ROBOTIC","CLIPPING","DEAD_AIR","GLITCH"].map(v => `<option ${art===v?'selected':''}>${v}</option>`).join("")}</select></label>`;
+      html += `</div><textarea rows="1" placeholder="Notes for ${it.item_id} ${c.label}..." oninput="save('${it.item_id}','${c.label}','notes',this.value)">${sv.notes || ""}</textarea></div>`;
+    });
+    d.innerHTML = html;
+    root.appendChild(d);
+  });
+}
+function exportJSON() {
+  const payload = { evaluator_id: document.getElementById("evalId").value || "ANONYMOUS", lang: LANG, exported_at: new Date().toISOString(), ratings: state };
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], {type:"application/json"}));
+  a.download = `phase2d_ratings_${LANG}.json`;
+  a.click();
+}
+function exportCSV() {
+  const evalId = (document.getElementById("evalId").value || "ANONYMOUS").replace(/,/g," ");
+  const cols = ["evaluator_id","lang","item_id","clip_label","naturalness","pronunciation","identity","emotion","pauses","overall","completeness","artefacts","notes"];
+  const rows = [cols.join(",")];
+  ITEMS.forEach(it => it.clips.forEach(c => {
+    const sv = (state[it.item_id] && state[it.item_id][c.label]) || {};
+    rows.push([evalId, LANG, it.item_id, c.label, sv.naturalness||"", sv.pronunciation||"", sv.identity||"", sv.emotion||"", sv.pauses||"", sv.overall||"", sv.completeness||"", sv.artefacts||"", '"' + (sv.notes||"").replace(/"/g,'""') + '"'].join(","));
+  }));
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([rows.join("\n")], {type:"text/csv"}));
+  a.download = `phase2d_ratings_${LANG}.csv`;
+  a.click();
+}
+function clearAll() { if (confirm("Clear all saved ratings on this page?")) { state = {}; localStorage.removeItem(KEY); render(); } }
+render();
+</script>
+</body>
+</html>

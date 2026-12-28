@@ -1,0 +1,11 @@
+{
+  "sample_id": "sample_04_american_english",
+  "num_speakers": 1,
+  "speakers": [
+    {
+      "speaker_id": "SPEAKER_00",
+      "gender": "male",
+      "f0_hz": 115.0
+    }
+  ]
+}

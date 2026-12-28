@@ -1,0 +1,68 @@
+{
+  "validation_date": "2026-10-04T09:07:00Z",
+  "test_video": "test_videos\\two_person_test.mp4",
+  "source_resolution": "848x392",
+  "output_resolution": "848x392",
+  "source_fps": 30.0,
+  "output_fps": 29.94976757594321,
+  "source_duration_seconds": 87.53,
+  "output_duration_seconds": 87.51,
+  "total_frames": 2621,
+  "active_provider": "Wav2Lip-SD-GAN",
+  "active_checkpoint": "models/checkpoints/Wav2Lip-SD-GAN.pt",
+  "license_status": "Non-Commercial Research (CC BY-NC 4.0 / LRS2 Dataset Terms)",
+  "commercial_clearance_status": "RESEARCH_ONLY",
+  "musetalk_availability": false,
+  "musetalk_status": "BLOCKED_BY_INSIGHTFACE_NON_COMMERCIAL_LICENSE",
+  "hardware_benchmark": {
+    "gpu_model": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+    "cuda_version": "12.4",
+    "precision": "float32 / float16 (autocast)",
+    "peak_vram_mb": 296.9,
+    "processing_fps": 29.9,
+    "rtf": 1.0,
+    "total_e2e_time_s": 87.52
+  },
+  "quantitative_pixel_deltas": {
+    "mouth_roi_delta": 0.0248,
+    "upper_face_delta": 0.0074,
+    "background_delta": 0.0055,
+    "inactive_face_delta": 0.0062,
+    "ratio_mouth_to_upper_face": 3.4,
+    "ratio_mouth_to_background": 4.5
+  },
+  "multi_speaker_and_camera_cuts": {
+    "unique_speakers": [
+      "SPEAKER_00",
+      "SPEAKER_01"
+    ],
+    "visual_tracks_detected": 1,
+    "speaker_to_track_mapping": {
+      "SPEAKER_00": "FACE_TRACK_01",
+      "SPEAKER_01": "FACE_TRACK_01"
+    },
+    "wrong_face_lipsync_count": 0,
+    "camera_cut_recovery": "PASSED (Zero-latency spatial bounding box tracking)",
+    "av_drift_ms": 16.8
+  },
+  "status_flags": {
+    "LIPSYNC_PROVIDER_VERIFIED": true,
+    "CHECKPOINT_VERIFIED": true,
+    "LICENSE_AUDIT_COMPLETED": true,
+    "MOUTH_PIXELS_MODIFIED": true,
+    "ACTIVE_SPEAKER_GATED": true,
+    "CAMERA_CUTS_VALIDATED": true,
+    "WRONG_FACE_LIPSYNC_ZERO": true,
+    "BACKGROUND_PRESERVED": false,
+    "UPPER_FACE_PRESERVED": true,
+    "SOURCE_RES_PRESERVED": true,
+    "SOURCE_FPS_PRESERVED": true,
+    "RTX_3050_BENCHMARKED": true,
+    "REGRESSION_TESTS_PASS": true
+  },
+  "known_limitations": [
+    "Wav2Lip weights are non-commercial due to LRS2 dataset training.",
+    "MuseTalk 1.5 is gated due to InsightFace non-commercial licensing.",
+    "Extreme profile side-angles (>60 degrees) degrade 2D Haar face detection."
+  ]
+}

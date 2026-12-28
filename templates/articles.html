@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}Product Guides — DubSync AI{% endblock %}
+
+{% block content %}
+<div class="container py-4 py-md-5">
+  <div class="text-center mx-auto mb-5" style="max-width: 680px;">
+    <div class="ds-eyebrow mb-2">Product Guides</div>
+    <h1 class="h2 fw-bold mb-2">Getting the Best Results from DubSync AI</h1>
+    <p class="text-muted-custom mb-0">
+      Practical guidelines for preparing source videos, choosing output quality, and managing dubbed projects.
+    </p>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-md-6 col-lg-4">
+      <div class="ds-feature-card d-flex flex-column">
+        <span class="badge ds-badge-primary mb-3 align-self-start">Audio Clarity</span>
+        <h2 class="h6 fw-bold mb-2">Preparing Clear English Speech</h2>
+        <p class="text-muted-custom small mb-4">
+          Videos with crisp spoken English and minimal overlapping background noise yield smoother speech recognition and more natural Hindi and Kannada pacing.
+        </p>
+        <div class="mt-auto">
+          <a href="{{ url_for('dubbing.upload_page') }}" class="small fw-semibold">
+            Upload a video <i class="bi bi-arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6 col-lg-4">
+      <div class="ds-feature-card d-flex flex-column">
+        <span class="badge ds-badge-primary mb-3 align-self-start">Language &amp; Pacing</span>
+        <h2 class="h6 fw-bold mb-2">Choosing Output Quality Profiles</h2>
+        <p class="text-muted-custom small mb-4">
+          Use Standard HD (720p) for balanced turnaround and clarity, Fast Preview (360p) for quick drafts, or High Quality (1080p) for crisp presentations.
+        </p>
+        <div class="mt-auto">
+          <a href="{{ url_for('dubbing.upload_page') }}" class="small fw-semibold">
+            Try SyncStudio <i class="bi bi-arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6 col-lg-4">
+      <div class="ds-feature-card d-flex flex-column">
+        <span class="badge ds-badge-primary mb-3 align-self-start">Workspace</span>
+        <h2 class="h6 fw-bold mb-2">Managing Your Dubbed Library</h2>
+        <p class="text-muted-custom small mb-4">
+          Signed-in creators can compare original English audio alongside dubbed outputs, download complete MP4s or parts, and manage past jobs in History.
+        </p>
+        <div class="mt-auto">
+          <a href="{{ url_for('auth.dashboard' if current_user.is_authenticated else 'auth.register') }}" class="small fw-semibold">
+            {{ 'Open Dashboard' if current_user.is_authenticated else 'Create Account' }} <i class="bi bi-arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

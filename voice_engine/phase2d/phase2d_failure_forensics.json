@@ -1,0 +1,1054 @@
+{
+  "hi_outliers_ge_0_35": [
+    {
+      "speaker_id": "SPEAKER_00_HOST",
+      "seg_idx": 22,
+      "bucket": "long",
+      "slot_s": 9.08,
+      "dur_s": 6.6667,
+      "est_gen_s": 6.71,
+      "floor_applied": false,
+      "ref_chars": 121,
+      "text_raw": "हाँ, मैंने किया है और यह एक अद्भुत अनुभव है कोई भी आपको नहीं जानता और सिर्फ सड़कों पर चलना, अनदेखा होना एक महान भावना है।",
+      "text_norm": "हाँ, मैंने किया है और यह एक अद्भुत अनुभव है कोई भी आपको नहीं जानता और सिर्फ सड़कों पर चलना, अनदेखा होना एक महान भावना है।",
+      "english": "Have you been? Yeah, I have. I have been and it's a wonderful experience. No one knows you at all and just to be able to walk on the streets, going unnoticed is a great feeling.",
+      "cer_beam1": 0.75,
+      "asr_beam1": "अगर बद्यादा देखाना एक महान बावना है।",
+      "cer_beam5_lim": 0.1146,
+      "asr_beam5_lim": "हा, मैंने किया है और ये एक अदबुत अनुबव है, कोई भी आपको नहीं जानता और सिर्फ सडको पर चलना, अन देखाँना एक महान भावना है.",
+      "internal_gaps_gt250ms": [
+        {
+          "start_s": 4.71,
+          "dur_ms": 310
+        }
+      ],
+      "p2a_dur_s": 15.477,
+      "p2a_cer_raw": 0.5312,
+      "b5_fitted_if_s22": {
+        "text": "मैंने किया है और ये एक अदबुत अनुभव है, कोई भी आपको नहीं जानता और सिर्फ सड़को पर चलना, अन दिखा उना एक महान भावना है.",
+        "words": [
+          {
+            "w": "मैंने",
+            "s": 0.0,
+            "e": 0.58
+          },
+          {
+            "w": "किया",
+            "s": 0.58,
+            "e": 0.8
+          },
+          {
+            "w": "है",
+            "s": 0.8,
+            "e": 0.92
+          },
+          {
+            "w": "और",
+            "s": 0.92,
+            "e": 1.1
+          },
+          {
+            "w": "ये",
+            "s": 1.1,
+            "e": 1.26
+          },
+          {
+            "w": "एक",
+            "s": 1.26,
+            "e": 1.38
+          },
+          {
+            "w": "अदबुत",
+            "s": 1.38,
+            "e": 1.78
+          },
+          {
+            "w": "अनुभव",
+            "s": 1.78,
+            "e": 2.28
+          },
+          {
+            "w": "है,",
+            "s": 2.28,
+            "e": 2.42
+          },
+          {
+            "w": "कोई",
+            "s": 2.5,
+            "e": 2.66
+          },
+          {
+            "w": "भी",
+            "s": 2.66,
+            "e": 2.76
+          },
+          {
+            "w": "आपको",
+            "s": 2.76,
+            "e": 3.02
+          },
+          {
+            "w": "नहीं",
+            "s": 3.02,
+            "e": 3.28
+          },
+          {
+            "w": "जानता",
+            "s": 3.28,
+            "e": 3.66
+          },
+          {
+            "w": "और",
+            "s": 3.66,
+            "e": 3.76
+          },
+          {
+            "w": "सिर्फ",
+            "s": 3.76,
+            "e": 4.06
+          },
+          {
+            "w": "सड़को",
+            "s": 4.06,
+            "e": 4.44
+          },
+          {
+            "w": "पर",
+            "s": 4.44,
+            "e": 4.62
+          },
+          {
+            "w": "चलना,",
+            "s": 4.62,
+            "e": 5.06
+          },
+          {
+            "w": "अन",
+            "s": 5.42,
+            "e": 5.6
+          },
+          {
+            "w": "दिखा",
+            "s": 5.6,
+            "e": 5.86
+          },
+          {
+            "w": "उना",
+            "s": 5.86,
+            "e": 6.04
+          },
+          {
+            "w": "एक",
+            "s": 6.04,
+            "e": 6.14
+          },
+          {
+            "w": "महान",
+            "s": 6.14,
+            "e": 6.6
+          },
+          {
+            "w": "भावना",
+            "s": 6.6,
+            "e": 7.12
+          },
+          {
+            "w": "है.",
+            "s": 7.12,
+            "e": 7.26
+          }
+        ],
+        "dur_s": 7.324
+      }
+    },
+    {
+      "speaker_id": "SPEAKER_00_HOST",
+      "seg_idx": 2,
+      "bucket": "short",
+      "slot_s": 1.28,
+      "dur_s": 1.504,
+      "est_gen_s": 1.52,
+      "floor_applied": false,
+      "ref_chars": 26,
+      "text_raw": "ठंडी कॉफी पर अच्छा निर्णय।",
+      "text_norm": "ठंडी कॉफी पर अच्छा निर्णय।",
+      "english": "Good call on the cold coffee.",
+      "cer_beam1": 0.5,
+      "asr_beam1": "तन्टी कोफी पच्छा निरने",
+      "cer_beam5_lim": 0.5,
+      "asr_beam5_lim": "तन्टी कोफी पच्छा निरने",
+      "internal_gaps_gt250ms": [],
+      "p2a_dur_s": 3.499,
+      "p2a_cer_raw": 1.4091,
+      "b5_fitted_if_s22": null
+    },
+    {
+      "speaker_id": "SPEAKER_01_GUEST",
+      "seg_idx": 20,
+      "bucket": "long",
+      "slot_s": 7.56,
+      "dur_s": 6.8587,
+      "est_gen_s": 6.939,
+      "floor_applied": false,
+      "ref_chars": 109,
+      "text_raw": "तो, मैं 2013 से 2017 तक कॉलेज गया था, ठीक है? तो, सोचिए उस समय अमेरिका में क्या हो रहा था।",
+      "text_norm": "तो, मैं दो हज़ार तेरह से दो हज़ार सत्रह तक कॉलेज गया था, ठीक है? तो, सोचिए उस समय अमेरिका में क्या हो रहा था।",
+      "english": "So, I went to college in 2013 to 2017, right? So, think about what was happening in America at that time.",
+      "cer_beam1": 0.4824,
+      "asr_beam1": "तो मैं 2013 से 2017 दब कुलिज गया था तीक है तो सोची ए उसमः आमेरीका में क्या हूँ राथा",
+      "cer_beam5_lim": 0.4706,
+      "asr_beam5_lim": "तो मैं 2013 से 2017 दब कौलेज गया था. तीक है. तो सोची ए उसमें आमेरिका में क्या हूँ रा था?",
+      "internal_gaps_gt250ms": [
+        {
+          "start_s": 3.47,
+          "dur_ms": 300
+        },
+        {
+          "start_s": 4.16,
+          "dur_ms": 460
+        }
+      ],
+      "p2a_dur_s": 16.203,
+      "p2a_cer_raw": 0.3529,
+      "b5_fitted_if_s22": null
+    },
+    {
+      "speaker_id": "SPEAKER_00_HOST",
+      "seg_idx": 3,
+      "bucket": "short",
+      "slot_s": 1.14,
+      "dur_s": 1.088,
+      "est_gen_s": 0.89,
+      "floor_applied": true,
+      "ref_chars": 15,
+      "text_raw": "नए नुस्खे बाहर.",
+      "text_norm": "नए नुस्खे बाहर।",
+      "english": "out new recipes.",
+      "cer_beam1": 0.4615,
+      "asr_beam1": "ने नुस के बहार",
+      "cer_beam5_lim": 0.4615,
+      "asr_beam5_lim": "ने नुस के बहार",
+      "internal_gaps_gt250ms": [],
+      "p2a_dur_s": 2.037,
+      "p2a_cer_raw": 0.6923,
+      "b5_fitted_if_s22": null
+    },
+    {
+      "speaker_id": "SPEAKER_01_GUEST",
+      "seg_idx": 3,
+      "bucket": "short",
+      "slot_s": 1.14,
+      "dur_s": 1.0987,
+      "est_gen_s": 1.05,
+      "floor_applied": true,
+      "ref_chars": 15,
+      "text_raw": "नए नुस्खे बाहर.",
+      "text_norm": "नए नुस्खे बाहर।",
+      "english": "out new recipes.",
+      "cer_beam1": 0.4615,
+      "asr_beam1": "नाई उसके बाहर",
+      "cer_beam5_lim": 0.3077,
+      "asr_beam5_lim": "नैनुस के बाहर",
+      "internal_gaps_gt250ms": [],
+      "p2a_dur_s": 2.443,
+      "p2a_cer_raw": 1.3077,
+      "b5_fitted_if_s22": null
+    },
+    {
+      "speaker_id": "SPEAKER_00_HOST",
+      "seg_idx": 20,
+      "bucket": "long",
+      "slot_s": 7.56,
+      "dur_s": 5.8453,
+      "est_gen_s": 5.885,
+      "floor_applied": false,
+      "ref_chars": 109,
+      "text_raw": "तो, मैं 2013 से 2017 तक कॉलेज गया था, ठीक है? तो, सोचिए उस समय अमेरिका में क्या हो रहा था।",
+      "text_norm": "तो, मैं दो हज़ार तेरह से दो हज़ार सत्रह तक कॉलेज गया था, ठीक है? तो, सोचिए उस समय अमेरिका में क्या हो रहा था।",
+      "english": "So, I went to college in 2013 to 2017, right? So, think about what was happening in America at that time.",
+      "cer_beam1": 0.4471,
+      "asr_beam1": "तो मैं 2013 से 2017 तक कूलेज गया था तीक हैं तो सोची है उसमें आमेरीका में क्या हो रहा था",
+      "cer_beam5_lim": 0.4706,
+      "asr_beam5_lim": "तो मैं 2013 से 2017 ता कूलेज गया ता टीक हैं तो सोची है उसमें आमेरीका में क्या हो रहा था",
+      "internal_gaps_gt250ms": [
+        {
+          "start_s": 3.23,
+          "dur_ms": 430
+        }
+      ],
+      "p2a_dur_s": 13.579,
+      "p2a_cer_raw": 2.8118,
+      "b5_fitted_if_s22": null
+    },
+    {
+      "speaker_id": "SPEAKER_00_HOST",
+      "seg_idx": 1,
+      "bucket": "short",
+      "slot_s": 1.92,
+      "dur_s": 1.7173,
+      "est_gen_s": 1.737,
+      "floor_applied": false,
+      "ref_chars": 32,
+      "text_raw": "मैं एक वाक्य कहने जा रहा हूँ, और",
+      "text_norm": "मैं एक वाक्य कहने जा रहा हूँ, और",
+      "english": "I'm going to be saying a sentence, and",
+      "cer_beam1": 0.44,
+      "asr_beam1": "मैं बाखे के ने जारहूं और",
+      "cer_beam5_lim": 0.48,
+      "asr_beam5_lim": "में बाखे के ने जारहूं और",
+      "internal_gaps_gt250ms": [],
+      "p2a_dur_s": 4.0,
+      "p2a_cer_raw": 0.36,
+      "b5_fitted_if_s22": null
+    },
+    {
+      "speaker_id": "SPEAKER_01_GUEST",
+      "seg_idx": 2,
+      "bucket": "short",
+      "slot_s": 1.28,
+      "dur_s": 1.76,
+      "est_gen_s": 1.792,
+      "floor_applied": false,
+      "ref_chars": 26,
+      "text_raw": "ठंडी कॉफी पर अच्छा निर्णय।",
+      "text_norm": "ठंडी कॉफी पर अच्छा निर्णय।",
+      "english": "Good call on the cold coffee.",
+      "cer_beam1": 0.4091,
+      "asr_beam1": "तन्दी कोफी पर अच्छा निरने",
+      "cer_beam5_lim": 0.4091,
+      "asr_beam5_lim": "तन्दी कोफी पर अच्छा निरने",
+      "internal_gaps_gt250ms": [],
+      "p2a_dur_s": 4.171,
+      "p2a_cer_raw": 1.0909,
+      "b5_fitted_if_s22": null
+    },
+    {
+      "speaker_id": "SPEAKER_00_HOST",
+      "seg_idx": 7,
+      "bucket": "short",
+      "slot_s": 1.76,
+      "dur_s": 1.632,
+      "est_gen_s": 1.65,
+      "floor_applied": false,
+      "ref_chars": 30,
+      "text_raw": "एक बड़ी गलती है कि बहुत से लोग",
+      "text_norm": "एक बड़ी गलती है कि बहुत से लोग",
+      "english": "A big mistake that a lot of people",
+      "cer_beam1": 0.3913,
+      "asr_beam1": "अग बडी ग़्तिये कि बहुज से लोग",
+      "cer_beam5_lim": 0.0435,
+      "asr_beam5_lim": "एक बडी गलती है कि बहुत से लोग",
+      "internal_gaps_gt250ms": [],
+      "p2a_dur_s": 3.737,
+      "p2a_cer_raw": 0.4348,
+      "b5_fitted_if_s22": null
+    },
+    {
+      "speaker_id": "SPEAKER_00_HOST",
+      "seg_idx": 10,
+      "bucket": "medium",
+      "slot_s": 2.97,
+      "dur_s": 2.144,
+      "est_gen_s": 2.172,
+      "floor_applied": false,
+      "ref_chars": 40,
+      "text_raw": "लेकिन अब जब आप यह कहा है, आप अध्ययन किया",
+      "text_norm": "लेकिन अब जब आप यह कहा है, आप अध्ययन किया",
+      "english": "but now that you said it, you studied at",
+      "cer_beam1": 0.3871,
+      "asr_beam1": "लिकिन अब जब ये कहाई आप दिएन किया",
+      "cer_beam5_lim": 0.3548,
+      "asr_beam5_lim": "लिकिन अब जब ये कहाई आप दियन किया",
+      "internal_gaps_gt250ms": [],
+      "p2a_dur_s": 5.003,
+      "p2a_cer_raw": 0.9355,
+      "b5_fitted_if_s22": null
+    },
+    {
+      "speaker_id": "SPEAKER_01_GUEST",
+      "seg_idx": 10,
+      "bucket": "medium",
+      "slot_s": 2.97,
+      "dur_s": 2.5173,
+      "est_gen_s": 2.56,
+      "floor_applied": false,
+      "ref_chars": 40,
+      "text_raw": "लेकिन अब जब आप यह कहा है, आप अध्ययन किया",
+      "text_norm": "लेकिन अब जब आप यह कहा है, आप अध्ययन किया",
+      "english": "but now that you said it, you studied at",
+      "cer_beam1": 0.3548,
+      "asr_beam1": "लेकिन अप जब आप यह कहाए आप द्द्द्दिन किया",
+      "cer_beam5_lim": 0.3226,
+      "asr_beam5_lim": "लेकिन आप जब आप यह कहाए आप द्द्दियन किया",
+      "internal_gaps_gt250ms": [],
+      "p2a_dur_s": 5.973,
+      "p2a_cer_raw": 0.7097,
+      "b5_fitted_if_s22": null
+    }
+  ],
+  "kn_overflows_total": 18,
+  "kn_overflow_root_causes": {
+    "translation_density_slot_overload": 16,
+    "moderate_text_expansion_and_ref_cadence": 2
+  },
+  "kn_overflows": [
+    {
+      "speaker_id": "SPEAKER_01_GUEST",
+      "seg_idx": 22,
+      "bucket": "long",
+      "slot_s": 5.22,
+      "dur_s": 11.84,
+      "trim_s": 11.58,
+      "overflow_s": 4.5905,
+      "ratio_trim_over_slot": 2.22,
+      "en_chars": 129,
+      "kn_chars": 171,
+      "kn_over_en_ratio": 1.33,
+      "required_slot_cps": 32.8,
+      "actual_gen_cps": 14.8,
+      "lead_sil_s": 0.3,
+      "internal_gaps_gt250ms": [
+        {
+          "start_s": 2.67,
+          "dur_ms": 470
+        },
+        {
+          "start_s": 5.76,
+          "dur_ms": 390
+        },
+        {
+          "start_s": 9.85,
+          "dur_ms": 450
+        }
+      ],
+      "primary_root_cause": "translation_density_slot_overload",
+      "norm_rules": [],
+      "text_norm": "ಒಂದು ತರಗತಿಯಲ್ಲಿ ನಾನು ಒಂದು ಪ್ರಶ್ನೆ ಹೊಂದಿದ್ದೇನೆ, ಮತ್ತು ನಾನು ಅವಳನ್ನು ಕೇಳಲು ಬಯಸುತ್ತೇನೆ ನಾನು ಸೂಪರ್ ನಾಚಿಕೆ ಮತ್ತು ಅನಾನುಕೂಲತೆಯನ್ನು ಅನುಭವಿಸುತ್ತಿದ್ದೇನೆ. ನಾನು ಅದನ್ನು ಹೇಗೆ ಮಾಡುತ್ತೇನೆ?"
+    },
+    {
+      "speaker_id": "SPEAKER_00_HOST",
+      "seg_idx": 22,
+      "bucket": "long",
+      "slot_s": 5.22,
+      "dur_s": 10.0907,
+      "trim_s": 9.8657,
+      "overflow_s": 3.15,
+      "ratio_trim_over_slot": 1.89,
+      "en_chars": 129,
+      "kn_chars": 171,
+      "kn_over_en_ratio": 1.33,
+      "required_slot_cps": 32.8,
+      "actual_gen_cps": 17.3,
+      "lead_sil_s": 0.27,
+      "internal_gaps_gt250ms": [
+        {
+          "start_s": 1.44,
+          "dur_ms": 410
+        },
+        {
+          "start_s": 3.13,
+          "dur_ms": 280
+        },
+        {
+          "start_s": 8.15,
+          "dur_ms": 480
+        }
+      ],
+      "primary_root_cause": "translation_density_slot_overload",
+      "norm_rules": [],
+      "text_norm": "ಒಂದು ತರಗತಿಯಲ್ಲಿ ನಾನು ಒಂದು ಪ್ರಶ್ನೆ ಹೊಂದಿದ್ದೇನೆ, ಮತ್ತು ನಾನು ಅವಳನ್ನು ಕೇಳಲು ಬಯಸುತ್ತೇನೆ ನಾನು ಸೂಪರ್ ನಾಚಿಕೆ ಮತ್ತು ಅನಾನುಕೂಲತೆಯನ್ನು ಅನುಭವಿಸುತ್ತಿದ್ದೇನೆ. ನಾನು ಅದನ್ನು ಹೇಗೆ ಮಾಡುತ್ತೇನೆ?"
+    },
+    {
+      "speaker_id": "SPEAKER_01_GUEST",
+      "seg_idx": 20,
+      "bucket": "long",
+      "slot_s": 5.02,
+      "dur_s": 9.4507,
+      "trim_s": 9.2407,
+      "overflow_s": 2.8207,
+      "ratio_trim_over_slot": 1.84,
+      "en_chars": 140,
+      "kn_chars": 137,
+      "kn_over_en_ratio": 0.98,
+      "required_slot_cps": 27.3,
+      "actual_gen_cps": 14.8,
+      "lead_sil_s": 0.28,
+      "internal_gaps_gt250ms": [
+        {
+          "start_s": 2.69,
+          "dur_ms": 600
+        },
+        {
+          "start_s": 5.26,
+          "dur_ms": 660
+        }
+      ],
+      "primary_root_cause": "translation_density_slot_overload",
+      "norm_rules": [],
+      "text_norm": "ಒಂದು ತರಗತಿಯಲ್ಲಿ ನಾನು ಪ್ರಶ್ನೆಯನ್ನು ಕೇಳುತ್ತಿದ್ದೇನೆ, ಮತ್ತು ನಾನು ಅದನ್ನು ಕೇಳಲು ಬಯಸುತ್ತೇನೆ, ಆದರೆ ನಾನು ಸೂಪರ್ ನಾಚಿಕೆ ಮತ್ತು ನನಗೆ ಆತ್ಮವಿಶ್ವಾಸವಿಲ್ಲ."
+    },
+    {
+      "speaker_id": "SPEAKER_01_GUEST",
+      "seg_idx": 16,
+      "bucket": "long",
+      "slot_s": 5.37,
+      "dur_s": 9.8347,
+      "trim_s": 9.5447,
+      "overflow_s": 2.7149,
+      "ratio_trim_over_slot": 1.78,
+      "en_chars": 98,
+      "kn_chars": 146,
+      "kn_over_en_ratio": 1.49,
+      "required_slot_cps": 27.2,
+      "actual_gen_cps": 15.3,
+      "lead_sil_s": 0.33,
+      "internal_gaps_gt250ms": [
+        {
+          "start_s": 2.55,
+          "dur_ms": 570
+        },
+        {
+          "start_s": 5.03,
+          "dur_ms": 410
+        },
+        {
+          "start_s": 7.52,
+          "dur_ms": 510
+        }
+      ],
+      "primary_root_cause": "translation_density_slot_overload",
+      "norm_rules": [
+        "acronym:NYU"
+      ],
+      "text_norm": "ನೀವು ಅದನ್ನು ನೋಡಬೇಕೆಂದು ನಾನು ಬಯಸಲಿಲ್ಲ, ಆದರೆ ಈಗ ನೀವು ಅದನ್ನು ಹೇಳಿದ್ದೀರಿ, ನೀವು ಎನ್ ವೈ ಯು ಯಲ್ಲಿ ಅಧ್ಯಯನ ಮಾಡಿದ್ದೀರಿ, ಪಾಲ್ ಸೈನ್ಸ್ ಅನ್ನು ಅಧ್ಯಯನ ಮಾಡಿದ್ದೀರಿ."
+    },
+    {
+      "speaker_id": "SPEAKER_01_GUEST",
+      "seg_idx": 14,
+      "bucket": "medium",
+      "slot_s": 2.5,
+      "dur_s": 5.44,
+      "trim_s": 5.24,
+      "overflow_s": 1.9524,
+      "ratio_trim_over_slot": 2.1,
+      "en_chars": 58,
+      "kn_chars": 79,
+      "kn_over_en_ratio": 1.36,
+      "required_slot_cps": 31.6,
+      "actual_gen_cps": 15.1,
+      "lead_sil_s": 0.24,
+      "internal_gaps_gt250ms": [
+        {
+          "start_s": 1.62,
+          "dur_ms": 520
+        }
+      ],
+      "primary_root_cause": "translation_density_slot_overload",
+      "norm_rules": [
+        "number:10"
+      ],
+      "text_norm": "ಪ್ರಪಂಚವು ವಿಭಿನ್ನವಾಗಿತ್ತು, ನಂತರ ನಾನು ಸುಮಾರು ಹತ್ತು ವರ್ಷಗಳ ಹಿಂದೆ ಪದವಿ ಪಡೆದಿದ್ದೇನೆ."
+    },
+    {
+      "speaker_id": "SPEAKER_01_GUEST",
+      "seg_idx": 4,
+      "bucket": "short",
+      "slot_s": 1.74,
+      "dur_s": 4.448,
+      "trim_s": 4.153,
+      "overflow_s": 1.7867,
+      "ratio_trim_over_slot": 2.39,
+      "en_chars": 60,
+      "kn_chars": 64,
+      "kn_over_en_ratio": 1.07,
+      "required_slot_cps": 36.8,
+      "actual_gen_cps": 15.4,
+      "lead_sil_s": 0.34,
+      "internal_gaps_gt250ms": [
+        {
+          "start_s": 1.64,
+          "dur_ms": 260
+        }
+      ],
+      "primary_root_cause": "translation_density_slot_overload",
+      "norm_rules": [],
+      "text_norm": "ನಿಮಗೆ ತಿಳಿದಿರುವಂತೆ, ನಿಮಗಿಂತ ಸ್ವಲ್ಪ ಹಿರಿಯ ವ್ಯಕ್ತಿಯೊಬ್ಬರು ಇದ್ದಾರೆ."
+    },
+    {
+      "speaker_id": "SPEAKER_00_HOST",
+      "seg_idx": 20,
+      "bucket": "long",
+      "slot_s": 5.02,
+      "dur_s": 8.0533,
+      "trim_s": 7.8233,
+      "overflow_s": 1.6259,
+      "ratio_trim_over_slot": 1.56,
+      "en_chars": 140,
+      "kn_chars": 137,
+      "kn_over_en_ratio": 0.98,
+      "required_slot_cps": 27.3,
+      "actual_gen_cps": 17.5,
+      "lead_sil_s": 0.27,
+      "internal_gaps_gt250ms": [
+        {
+          "start_s": 4.98,
+          "dur_ms": 350
+        }
+      ],
+      "primary_root_cause": "translation_density_slot_overload",
+      "norm_rules": [],
+      "text_norm": "ಒಂದು ತರಗತಿಯಲ್ಲಿ ನಾನು ಪ್ರಶ್ನೆಯನ್ನು ಕೇಳುತ್ತಿದ್ದೇನೆ, ಮತ್ತು ನಾನು ಅದನ್ನು ಕೇಳಲು ಬಯಸುತ್ತೇನೆ, ಆದರೆ ನಾನು ಸೂಪರ್ ನಾಚಿಕೆ ಮತ್ತು ನನಗೆ ಆತ್ಮವಿಶ್ವಾಸವಿಲ್ಲ."
+    },
+    {
+      "speaker_id": "SPEAKER_00_HOST",
+      "seg_idx": 16,
+      "bucket": "long",
+      "slot_s": 5.37,
+      "dur_s": 8.384,
+      "trim_s": 8.154,
+      "overflow_s": 1.5446,
+      "ratio_trim_over_slot": 1.52,
+      "en_chars": 98,
+      "kn_chars": 146,
+      "kn_over_en_ratio": 1.49,
+      "required_slot_cps": 27.2,
+      "actual_gen_cps": 17.9,
+      "lead_sil_s": 0.27,
+      "internal_gaps_gt250ms": [
+        {
+          "start_s": 2.27,
+          "dur_ms": 480
+        },
+        {
+          "start_s": 4.31,
+          "dur_ms": 510
+        },
+        {
+          "start_s": 6.43,
+          "dur_ms": 370
+        }
+      ],
+      "primary_root_cause": "translation_density_slot_overload",
+      "norm_rules": [
+        "acronym:NYU"
+      ],
+      "text_norm": "ನೀವು ಅದನ್ನು ನೋಡಬೇಕೆಂದು ನಾನು ಬಯಸಲಿಲ್ಲ, ಆದರೆ ಈಗ ನೀವು ಅದನ್ನು ಹೇಳಿದ್ದೀರಿ, ನೀವು ಎನ್ ವೈ ಯು ಯಲ್ಲಿ ಅಧ್ಯಯನ ಮಾಡಿದ್ದೀರಿ, ಪಾಲ್ ಸೈನ್ಸ್ ಅನ್ನು ಅಧ್ಯಯನ ಮಾಡಿದ್ದೀರಿ."
+    },
+    {
+      "speaker_id": "SPEAKER_00_HOST",
+      "seg_idx": 14,
+      "bucket": "medium",
+      "slot_s": 2.5,
+      "dur_s": 4.64,
+      "trim_s": 4.465,
+      "overflow_s": 1.2939,
+      "ratio_trim_over_slot": 1.79,
+      "en_chars": 58,
+      "kn_chars": 79,
+      "kn_over_en_ratio": 1.36,
+      "required_slot_cps": 31.6,
+      "actual_gen_cps": 17.7,
+      "lead_sil_s": 0.21,
+      "internal_gaps_gt250ms": [
+        {
+          "start_s": 1.47,
+          "dur_ms": 410
+        }
+      ],
+      "primary_root_cause": "translation_density_slot_overload",
+      "norm_rules": [
+        "number:10"
+      ],
+      "text_norm": "ಪ್ರಪಂಚವು ವಿಭಿನ್ನವಾಗಿತ್ತು, ನಂತರ ನಾನು ಸುಮಾರು ಹತ್ತು ವರ್ಷಗಳ ಹಿಂದೆ ಪದವಿ ಪಡೆದಿದ್ದೇನೆ."
+    },
+    {
+      "speaker_id": "SPEAKER_00_HOST",
+      "seg_idx": 4,
+      "bucket": "short",
+      "slot_s": 1.74,
+      "dur_s": 3.7973,
+      "trim_s": 3.3573,
+      "overflow_s": 1.1156,
+      "ratio_trim_over_slot": 1.93,
+      "en_chars": 60,
+      "kn_chars": 64,
+      "kn_over_en_ratio": 1.07,
+      "required_slot_cps": 36.8,
+      "actual_gen_cps": 19.1,
+      "lead_sil_s": 0.48,
+      "internal_gaps_gt250ms": [
+        {
+          "start_s": 1.54,
+          "dur_ms": 330
+        }
+      ],
+      "primary_root_cause": "translation_density_slot_overload",
+      "norm_rules": [],
+      "text_norm": "ನಿಮಗೆ ತಿಳಿದಿರುವಂತೆ, ನಿಮಗಿಂತ ಸ್ವಲ್ಪ ಹಿರಿಯ ವ್ಯಕ್ತಿಯೊಬ್ಬರು ಇದ್ದಾರೆ."
+    },
+    {
+      "speaker_id": "SPEAKER_01_GUEST",
+      "seg_idx": 15,
+      "bucket": "medium",
+      "slot_s": 3.14,
+      "dur_s": 5.312,
+      "trim_s": 5.012,
+      "overflow_s": 1.1148,
+      "ratio_trim_over_slot": 1.6,
+      "en_chars": 74,
+      "kn_chars": 76,
+      "kn_over_en_ratio": 1.03,
+      "required_slot_cps": 24.2,
+      "actual_gen_cps": 15.2,
+      "lead_sil_s": 0.36,
+      "internal_gaps_gt250ms": [
+        {
+          "start_s": 3.17,
+          "dur_ms": 520
+        }
+      ],
+      "primary_root_cause": "translation_density_slot_overload",
+      "norm_rules": [],
+      "text_norm": "ಹಾಗಾಗಿ ಟ್ರಂಪ್ ಅವರು ಅಧ್ಯಕ್ಷರಾಗಲು ಪ್ರಾರಂಭಿಸಿದರು. ಚುನಾವಣಾ ಪ್ರಚಾರ ನಡೆಯುತ್ತಿತ್ತು."
+    },
+    {
+      "speaker_id": "SPEAKER_01_GUEST",
+      "seg_idx": 17,
+      "bucket": "long",
+      "slot_s": 6.82,
+      "dur_s": 9.6,
+      "trim_s": 9.345,
+      "overflow_s": 1.1097,
+      "ratio_trim_over_slot": 1.37,
+      "en_chars": 120,
+      "kn_chars": 139,
+      "kn_over_en_ratio": 1.16,
+      "required_slot_cps": 20.4,
+      "actual_gen_cps": 14.9,
+      "lead_sil_s": 0.29,
+      "internal_gaps_gt250ms": [
+        {
+          "start_s": 5.07,
+          "dur_ms": 440
+        }
+      ],
+      "primary_root_cause": "translation_density_slot_overload",
+      "norm_rules": [
+        "number:10",
+        "number:10"
+      ],
+      "text_norm": "ಆದ್ದರಿಂದ, ಪ್ರಪಂಚವು ನಾನು ಹತ್ತು ವರ್ಷಗಳ ಹಿಂದೆ ಪದವಿ ಪಡೆದಿದ್ದಕ್ಕಿಂತ ಭಿನ್ನವಾಗಿತ್ತು. ಮುಂದಿನ ವರ್ಷ ನಾನು ಹತ್ತು ವರ್ಷಗಳ ಕಾಲ ಹಳೆಯ ವಿದ್ಯಾರ್ಥಿಯಾಗಲಿದ್ದೇನೆ."
+    },
+    {
+      "speaker_id": "SPEAKER_01_GUEST",
+      "seg_idx": 23,
+      "bucket": "long",
+      "slot_s": 6.54,
+      "dur_s": 8.9707,
+      "trim_s": 8.7207,
+      "overflow_s": 0.8565,
+      "ratio_trim_over_slot": 1.33,
+      "en_chars": 114,
+      "kn_chars": 130,
+      "kn_over_en_ratio": 1.14,
+      "required_slot_cps": 19.9,
+      "actual_gen_cps": 14.9,
+      "lead_sil_s": 0.29,
+      "internal_gaps_gt250ms": [
+        {
+          "start_s": 5.03,
+          "dur_ms": 420
+        }
+      ],
+      "primary_root_cause": "moderate_text_expansion_and_ref_cadence",
+      "norm_rules": [
+        "number:10",
+        "number:10"
+      ],
+      "text_norm": "ಹಾಗಾಗಿ, ನಾನು ಹತ್ತು ವರ್ಷಗಳ ಹಿಂದೆ ಪದವಿ ಪಡೆದಿದ್ದಕ್ಕಿಂತ ಜಗತ್ತು ಭಿನ್ನವಾಗಿತ್ತು. ಮುಂದಿನ ಹತ್ತು ವರ್ಷಗಳ ಕಾಲ ನಾನು ಹಳೆಯ ವಿದ್ಯಾರ್ಥಿಯಾಗಲಿದ್ದೇನೆ."
+    },
+    {
+      "speaker_id": "SPEAKER_01_GUEST",
+      "seg_idx": 8,
+      "bucket": "medium",
+      "slot_s": 2.24,
+      "dur_s": 3.584,
+      "trim_s": 3.374,
+      "overflow_s": 0.62,
+      "ratio_trim_over_slot": 1.51,
+      "en_chars": 50,
+      "kn_chars": 52,
+      "kn_over_en_ratio": 1.04,
+      "required_slot_cps": 23.2,
+      "actual_gen_cps": 15.4,
+      "lead_sil_s": 0.25,
+      "internal_gaps_gt250ms": [
+        {
+          "start_s": 2.0,
+          "dur_ms": 390
+        }
+      ],
+      "primary_root_cause": "translation_density_slot_overload",
+      "norm_rules": [],
+      "text_norm": "ನಿಮ್ಮ ಕಾರ್ಯಕ್ಷಮತೆಯ ಮೇಲೆ ಒತ್ತಡ. ಅದು ಸುಂದರವಾಗಿರುತ್ತದೆ."
+    },
+    {
+      "speaker_id": "SPEAKER_00_HOST",
+      "seg_idx": 15,
+      "bucket": "medium",
+      "slot_s": 3.14,
+      "dur_s": 4.5333,
+      "trim_s": 4.3033,
+      "overflow_s": 0.5178,
+      "ratio_trim_over_slot": 1.37,
+      "en_chars": 74,
+      "kn_chars": 76,
+      "kn_over_en_ratio": 1.03,
+      "required_slot_cps": 24.2,
+      "actual_gen_cps": 17.7,
+      "lead_sil_s": 0.29,
+      "internal_gaps_gt250ms": [],
+      "primary_root_cause": "translation_density_slot_overload",
+      "norm_rules": [],
+      "text_norm": "ಹಾಗಾಗಿ ಟ್ರಂಪ್ ಅವರು ಅಧ್ಯಕ್ಷರಾಗಲು ಪ್ರಾರಂಭಿಸಿದರು. ಚುನಾವಣಾ ಪ್ರಚಾರ ನಡೆಯುತ್ತಿತ್ತು."
+    },
+    {
+      "speaker_id": "SPEAKER_01_GUEST",
+      "seg_idx": 10,
+      "bucket": "medium",
+      "slot_s": 2.73,
+      "dur_s": 3.8187,
+      "trim_s": 3.5487,
+      "overflow_s": 0.283,
+      "ratio_trim_over_slot": 1.3,
+      "en_chars": 49,
+      "kn_chars": 55,
+      "kn_over_en_ratio": 1.12,
+      "required_slot_cps": 20.1,
+      "actual_gen_cps": 15.5,
+      "lead_sil_s": 0.31,
+      "internal_gaps_gt250ms": [],
+      "primary_root_cause": "translation_density_slot_overload",
+      "norm_rules": [],
+      "text_norm": "ಮುಂದಿನ ವರ್ಷ ನಾನು ಹತ್ತು ವರ್ಷ ಹಳೆಯ ವಿದ್ಯಾರ್ಥಿಯಾಗಲಿದ್ದೇನೆ."
+    },
+    {
+      "speaker_id": "SPEAKER_00_HOST",
+      "seg_idx": 8,
+      "bucket": "medium",
+      "slot_s": 2.24,
+      "dur_s": 3.0613,
+      "trim_s": 2.8863,
+      "overflow_s": 0.2102,
+      "ratio_trim_over_slot": 1.29,
+      "en_chars": 50,
+      "kn_chars": 52,
+      "kn_over_en_ratio": 1.04,
+      "required_slot_cps": 23.2,
+      "actual_gen_cps": 18.0,
+      "lead_sil_s": 0.21,
+      "internal_gaps_gt250ms": [
+        {
+          "start_s": 1.62,
+          "dur_ms": 290
+        }
+      ],
+      "primary_root_cause": "translation_density_slot_overload",
+      "norm_rules": [],
+      "text_norm": "ನಿಮ್ಮ ಕಾರ್ಯಕ್ಷಮತೆಯ ಮೇಲೆ ಒತ್ತಡ. ಅದು ಸುಂದರವಾಗಿರುತ್ತದೆ."
+    },
+    {
+      "speaker_id": "SPEAKER_01_GUEST",
+      "seg_idx": 18,
+      "bucket": "long",
+      "slot_s": 8.1,
+      "dur_s": 8.3627,
+      "trim_s": 8.1577,
+      "overflow_s": 0.0577,
+      "ratio_trim_over_slot": 1.01,
+      "en_chars": 125,
+      "kn_chars": 122,
+      "kn_over_en_ratio": 0.98,
+      "required_slot_cps": 15.1,
+      "actual_gen_cps": 15.0,
+      "lead_sil_s": 0.25,
+      "internal_gaps_gt250ms": [
+        {
+          "start_s": 2.69,
+          "dur_ms": 460
+        }
+      ],
+      "primary_root_cause": "moderate_text_expansion_and_ref_cadence",
+      "norm_rules": [
+        "acronym:AQI"
+      ],
+      "text_norm": "ನೀವು ಭಾರತಕ್ಕೆ ಮರಳಲು ನಿರ್ಧರಿಸಿದ್ದೀರಿ. ಯಾಕೆ? ನೀವು ಉತ್ತಮ ಎ ಕ್ಯೂ ಐ ಮತ್ತು ವಿಭಿನ್ನ ಜಗತ್ತಿನೊಂದಿಗೆ ಅಲ್ಲಿನ ಜೀವನವನ್ನು ಆರಿಸಬಹುದಿತ್ತು."
+    }
+  ],
+  "internal_gaps_gt250ms_summary": {
+    "hi_clips_with_gap": 13,
+    "kn_clips_with_gap": 25,
+    "hi_top5": [
+      {
+        "spk": "SPEAKER_01_GUEST",
+        "seg_idx": 21,
+        "bucket": "long",
+        "dur_s": 4.2453,
+        "gaps": [
+          {
+            "start_s": 2.06,
+            "dur_ms": 820
+          }
+        ],
+        "max_gap_ms": 820
+      },
+      {
+        "spk": "SPEAKER_01_GUEST",
+        "seg_idx": 20,
+        "bucket": "long",
+        "dur_s": 6.8587,
+        "gaps": [
+          {
+            "start_s": 3.47,
+            "dur_ms": 300
+          },
+          {
+            "start_s": 4.16,
+            "dur_ms": 460
+          }
+        ],
+        "max_gap_ms": 460
+      },
+      {
+        "spk": "SPEAKER_01_GUEST",
+        "seg_idx": 19,
+        "bucket": "long",
+        "dur_s": 9.7067,
+        "gaps": [
+          {
+            "start_s": 2.71,
+            "dur_ms": 280
+          },
+          {
+            "start_s": 5.09,
+            "dur_ms": 320
+          },
+          {
+            "start_s": 7.47,
+            "dur_ms": 450
+          }
+        ],
+        "max_gap_ms": 450
+      },
+      {
+        "spk": "SPEAKER_01_GUEST",
+        "seg_idx": 16,
+        "bucket": "long",
+        "dur_s": 7.3707,
+        "gaps": [
+          {
+            "start_s": 4.18,
+            "dur_ms": 440
+          }
+        ],
+        "max_gap_ms": 440
+      },
+      {
+        "spk": "SPEAKER_00_HOST",
+        "seg_idx": 20,
+        "bucket": "long",
+        "dur_s": 5.8453,
+        "gaps": [
+          {
+            "start_s": 3.23,
+            "dur_ms": 430
+          }
+        ],
+        "max_gap_ms": 430
+      }
+    ],
+    "kn_top5": [
+      {
+        "spk": "SPEAKER_01_GUEST",
+        "seg_idx": 21,
+        "bucket": "long",
+        "dur_s": 5.44,
+        "gaps": [
+          {
+            "start_s": 2.55,
+            "dur_ms": 670
+          }
+        ],
+        "max_gap_ms": 670
+      },
+      {
+        "spk": "SPEAKER_01_GUEST",
+        "seg_idx": 20,
+        "bucket": "long",
+        "dur_s": 9.4507,
+        "gaps": [
+          {
+            "start_s": 2.69,
+            "dur_ms": 600
+          },
+          {
+            "start_s": 5.26,
+            "dur_ms": 660
+          }
+        ],
+        "max_gap_ms": 660
+      },
+      {
+        "spk": "SPEAKER_00_HOST",
+        "seg_idx": 23,
+        "bucket": "long",
+        "dur_s": 7.648,
+        "gaps": [
+          {
+            "start_s": 0.79,
+            "dur_ms": 260
+          },
+          {
+            "start_s": 4.22,
+            "dur_ms": 630
+          }
+        ],
+        "max_gap_ms": 630
+      },
+      {
+        "spk": "SPEAKER_00_HOST",
+        "seg_idx": 17,
+        "bucket": "long",
+        "dur_s": 8.1813,
+        "gaps": [
+          {
+            "start_s": 4.45,
+            "dur_ms": 580
+          }
+        ],
+        "max_gap_ms": 580
+      },
+      {
+        "spk": "SPEAKER_01_GUEST",
+        "seg_idx": 16,
+        "bucket": "long",
+        "dur_s": 9.8347,
+        "gaps": [
+          {
+            "start_s": 2.55,
+            "dur_ms": 570
+          },
+          {
+            "start_s": 5.03,
+            "dur_ms": 410
+          },
+          {
+            "start_s": 7.52,
+            "dur_ms": 510
+          }
+        ],
+        "max_gap_ms": 570
+      }
+    ]
+  }
+}

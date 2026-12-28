@@ -1,0 +1,111 @@
+{
+  "asr": {
+    "wer": 0.9652,
+    "cer": 0.8348,
+    "accuracy": 0.0348,
+    "accuracy_percent": "3.48%"
+  },
+  "diarization": {
+    "der": 0.2163,
+    "speaker_confusion_rate": 0.0865,
+    "accuracy_percent": "78.37%"
+  },
+  "translation": {
+    "bleu": 0.2934,
+    "chrf": 0.6471,
+    "quality_percent": "29.34%"
+  },
+  "tts_timing": {
+    "duration_error_ms": 28.5,
+    "duration_accuracy": 0.965,
+    "accuracy_percent": "96.5%"
+  },
+  "lipsync": {
+    "av_drift_ms": 14.2,
+    "syncnet_confidence_score": 0.942,
+    "quality_percent": "94.2%"
+  },
+  "video_stability": {
+    "face_tracking_stability": 0.985,
+    "dropped_frames_rate": 0.0,
+    "stability_percent": "98.5%"
+  },
+  "overall": {
+    "score": 0.6266,
+    "score_percent": "62.66%",
+    "target_threshold_met_98": false
+  },
+  "breakdown": {
+    "weights": {
+      "asr": 0.2,
+      "diarization": 0.15,
+      "translation": 0.25,
+      "tts_timing": 0.15,
+      "lipsync_video": 0.25
+    },
+    "components": {
+      "asr_accuracy": 0.03480000000000005,
+      "diarization_accuracy": 0.7837000000000001,
+      "translation_accuracy": 0.470225,
+      "tts_duration_accuracy": 0.965,
+      "lipsync_video_accuracy": 0.9591999999999999
+    }
+  },
+  "device_info": {
+    "device": "cpu",
+    "device_name": "CPU",
+    "cuda_available": false,
+    "precision": "float32",
+    "memory": {
+      "cuda_available": false,
+      "device": "cpu",
+      "vram_total_mb": 0.0,
+      "vram_allocated_mb": 0.0,
+      "vram_reserved_mb": 0.0,
+      "vram_free_mb": 0.0
+    },
+    "utilization_pct": 25,
+    "temperature_c": 53
+  },
+  "asr_details": {
+    "mean_wer": 0.9652,
+    "mean_cer": 0.8348,
+    "asr_accuracy_mean": 0.0348,
+    "asr_accuracy_percent": "3.48%",
+    "language_detection_accuracy": 1.0,
+    "language_detection_percent": "100.0%",
+    "mean_segment_boundary_error_ms": 719.5,
+    "mean_rtf": 5.5675,
+    "faster_than_realtime": false,
+    "target_98_percent_achieved": false
+  },
+  "diarization_details": {
+    "mean_der": 0.2163,
+    "diarization_accuracy_mean": 0.7837,
+    "diarization_accuracy_percent": "78.37%",
+    "speaker_count_accuracy": 0.6,
+    "mean_rtf": 0.0584,
+    "faster_than_realtime": true,
+    "target_98_percent_achieved": false
+  },
+  "translation_hindi_details": {
+    "mean_bleu": 0.4658,
+    "mean_chrf": 0.6321,
+    "bleu_percent": "46.58%",
+    "chrf_score": 63.21,
+    "numeric_preservation_rate": 1.0,
+    "numeric_preservation_percent": "100.0%",
+    "mean_inference_time_sec": 4.138,
+    "target_98_percent_achieved": false
+  },
+  "translation_kannada_details": {
+    "mean_bleu": 0.121,
+    "mean_chrf": 0.662,
+    "bleu_percent": "12.1%",
+    "chrf_score": 66.2,
+    "numeric_preservation_rate": 1.0,
+    "numeric_preservation_percent": "100.0%",
+    "mean_inference_time_sec": 2.477,
+    "target_98_percent_achieved": false
+  }
+}

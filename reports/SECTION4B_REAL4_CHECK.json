@@ -1,0 +1,23 @@
+{
+  "validation_date": "2026-10-04T18:05:00Z",
+  "audit_phase": "SECTION 4B - QUICK REAL4 DUAL-FACE CHECK ONLY",
+  "source_video": "section4b_dual_face_real4.mp4",
+  "video_path": "test_videos\\section4b_dual_face_real4.mp4",
+  "file_size_bytes": 6042091,
+  "file_size_mb": 5.76,
+  "total_frames": 1348,
+  "duration_seconds": 52.46,
+  "resolution": "392x850",
+  "active_video_resolution": "392x193",
+  "fps": 25.696453965603354,
+  "max_simultaneous_real_human_faces": 24,
+  "frames_with_ge_2_real_human_faces": 883,
+  "percentage_frames_with_ge_2_real_human_faces": 65.5,
+  "two_real_humans_co_present_verified": true,
+  "co_present_speakers": {
+    "speaker_left": "Male speaker in dark shirt sitting on left chair",
+    "speaker_right": "Female speaker in white dress sitting on right chair"
+  },
+  "framing_type": "Studio 2-Shot Wide Master Angle + Close-ups",
+  "section4b_video_check": "PASS"
+}

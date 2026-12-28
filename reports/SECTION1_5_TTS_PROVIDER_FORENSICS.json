@@ -1,0 +1,54 @@
+{
+  "forensic_audit_date": "2026-10-04T08:12:00Z",
+  "test_video": "test_videos/two_person_test.mp4",
+  "summary": {
+    "indicf5_available": false,
+    "indicf5_gated_access": false,
+    "hf_token_present": false,
+    "primary_tts_provider_hindi": "IndicTTSService (gTTS acoustic engine + DurationController + Pitch Modulation)",
+    "primary_tts_provider_kannada": "IndicTTSService (gTTS acoustic engine + DurationController + Pitch Modulation)",
+    "voice_identity_source": "acoustic_profile",
+    "total_utterances_hindi": 36,
+    "total_utterances_kannada": 36,
+    "fallback_silence_count_hindi": 0,
+    "fallback_silence_count_kannada": 0
+  },
+  "provider_breakdown": {
+    "hi": {
+      "IndicTTSService": 36,
+      "IndicF5": 0,
+      "FallbackSilence": 0,
+      "voice_profile_distribution": {
+        "hi_female_01": 17,
+        "hi_female_02": 19
+      }
+    },
+    "kn": {
+      "IndicTTSService": 36,
+      "IndicF5": 0,
+      "FallbackSilence": 0,
+      "voice_profile_distribution": {
+        "kn_female_01": 17,
+        "kn_female_02": 19
+      }
+    }
+  },
+  "questions_answered": {
+    "1_hindi_provider": "IndicTTSService (gTTS acoustic backend)",
+    "2_kannada_provider": "IndicTTSService (gTTS acoustic backend)",
+    "3_indicf5_loaded": false,
+    "4_hf_gated_access": false,
+    "5_gtts_used": true,
+    "6_indic_tts_service_used": true,
+    "7_utterances_per_provider": {
+      "IndicTTSService": 72,
+      "IndicF5": 0,
+      "Others": 0
+    },
+    "8_fallback_count": 0,
+    "9_voice_profiles_used": {
+      "Hindi": ["hi_female_01 (17 utterances)", "hi_female_02 (19 utterances)"],
+      "Kannada": ["kn_female_01 (17 utterances)", "kn_female_02 (19 utterances)"]
+    }
+  }
+}

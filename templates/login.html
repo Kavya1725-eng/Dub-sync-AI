@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+
+{% block title %}Login - DubSync AI{% endblock %}
+
+{% block content %}
+<div class="login-container d-flex align-items-center justify-content-center" style="min-height: 80vh;">
+    <div class="login-card glass-card text-center p-5" style="max-width: 450px; width: 100%;">
+        <h2 class="mb-3 fw-bold" style="color: var(--text-white);">Log in or sign up</h2>
+        <p class="text-muted-custom mb-4">You'll get smarter responses, 1-free trial, and can upload files, images, and more.</p>
+
+        <div class="d-grid gap-3 mb-4">
+            <button class="btn btn-login-provider">
+                <i class="bi bi-google me-2 text-danger"></i> Continue with Google
+            </button>
+            <button class="btn btn-login-provider">
+                <i class="bi bi-apple me-2" style="color: var(--text-white);"></i> Continue with Apple
+            </button>
+            <button class="btn btn-login-provider">
+                <i class="bi bi-telephone me-2" style="color: var(--text-white);"></i> Continue with phone
+            </button>
+        </div>
+
+        <div class="d-flex align-items-center mb-4">
+            <hr class="flex-grow-1" style="border-color: var(--border-color);">
+            <span class="mx-3 text-muted-custom small fw-bold">OR</span>
+            <hr class="flex-grow-1" style="border-color: var(--border-color);">
+        </div>
+
+        <form>
+            <div class="mb-4 text-start">
+                <input type="email" class="form-control login-input" id="emailInput" placeholder="Email address" required>
+            </div>
+            <button type="submit" class="btn btn-login-continue w-100">Continue</button>
+        </form>
+    </div>
+</div>
+
+<style>
+    .btn-login-provider {
+        background-color: transparent;
+        border: 1px solid var(--border-color);
+        color: var(--text-white);
+        border-radius: 30px;
+        padding: 12px;
+        font-weight: 500;
+        transition: var(--transition-smooth);
+    }
+    .btn-login-provider:hover {
+        background-color: rgba(255, 255, 255, 0.05);
+        border-color: var(--text-white);
+    }
+    .login-input {
+        background-color: transparent;
+        border: 1px solid var(--border-color);
+        color: var(--text-white);
+        border-radius: 12px;
+        padding: 14px;
+    }
+    .login-input:focus {
+        background-color: rgba(255, 255, 255, 0.02);
+        border-color: var(--primary);
+        box-shadow: 0 0 0 0.25rem var(--primary-glow);
+        color: var(--text-white);
+    }
+    .btn-login-continue {
+        background-color: #1A1A1A; /* Dark button */
+        color: #FFFFFF;
+        border-radius: 30px;
+        padding: 12px;
+        font-weight: 600;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        transition: var(--transition-smooth);
+    }
+    .btn-login-continue:hover {
+        background-color: #000000;
+        color: #FFFFFF;
+    }
+    body.light-theme .btn-login-continue {
+        background-color: #2C1E16;
+        color: #FFEBCD;
+    }
+    body.light-theme .btn-login-continue:hover {
+        background-color: #1A110D;
+    }
+    body.light-theme .btn-login-provider {
+        color: var(--text-white);
+        border-color: var(--border-color);
+    }
+    body.light-theme .btn-login-provider i.bi-apple,
+    body.light-theme .btn-login-provider i.bi-telephone {
+        color: var(--text-white) !important;
+    }
+    body.light-theme .btn-login-provider:hover {
+        background-color: rgba(0, 0, 0, 0.05);
+        border-color: var(--text-white);
+    }
+    body.light-theme .login-input {
+        color: var(--text-white);
+        border-color: var(--border-color);
+    }
+    body.light-theme .login-input:focus {
+        color: var(--text-white);
+    }
+</style>
+{% endblock %}

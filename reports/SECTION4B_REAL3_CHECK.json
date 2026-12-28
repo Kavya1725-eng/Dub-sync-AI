@@ -1,0 +1,32 @@
+{
+  "validation_date": "2026-10-04T17:40:00Z",
+  "audit_phase": "SECTION 4B - QUICK REAL3 DUAL-FACE CHECK ONLY",
+  "source_video": "section4b_dual_face_real3.mp4",
+  "video_path": "test_videos/section4b_dual_face_real3.mp4",
+  "file_size_bytes": 6235029,
+  "file_size_mb": 5.95,
+  "duration_seconds": 31.63,
+  "total_frames": 960,
+  "resolution": "848x392",
+  "fps": 30.35,
+  "raw_detector_detections": {
+    "max_detections_in_any_frame": 2,
+    "frames_with_ge_2_detections": 22,
+    "percentage_with_ge_2_detections": 2.29
+  },
+  "forensic_human_verification": {
+    "face_1_identity": "Single human male speaker (black polo shirt, beard)",
+    "face_1_confidence_avg": 0.92,
+    "face_1_is_real_human": true,
+    "face_2_identity": "Speaker's moving hand / open palm / gesture false positive",
+    "face_2_confidence_avg": 0.62,
+    "face_2_is_real_human": false,
+    "video_framing_type": "Solo Single-Speaker Close-up / Medium Shot",
+    "maximum_simultaneous_real_human_faces": 1,
+    "frames_with_ge_2_real_human_faces": 0,
+    "percentage_with_ge_2_real_human_faces": 0.0
+  },
+  "section4b_video_check": "BLOCKED",
+  "blocked_reason": "The video 'section4b_dual_face_real3.mp4' is a solo presentation featuring only 1 human person throughout the entire 31.63 seconds. The 22 secondary detections (Face 2) are fleeting false positives caused by the speaker's hand gestures in front of the camera. True simultaneous human co-presence is 1 (0 wide two-shot frames).",
+  "required_to_pass": "A video containing at least 2 real human beings simultaneously visible in the same camera frame."
+}

@@ -1,0 +1,192 @@
+{
+  "validation_date": "2026-10-25 09:32:30 UTC",
+  "section": "SECTION 10B \u2014 REAL WEBSITE OUTPUT ACCEPTANCE TEST",
+  "source_video": "test_videos/section4b_dual_face_real4.mp4",
+  "source_probe": {
+    "exists": true,
+    "size_bytes": 6042091,
+    "duration_sec": 52.459,
+    "has_video": true,
+    "has_audio": true,
+    "video_codec": "h264",
+    "audio_codec": "aac",
+    "width": 392,
+    "height": 850,
+    "fps": 60.0,
+    "sample_rate": 48000,
+    "channels": 2
+  },
+  "jobs": {
+    "hindi": {
+      "job_id": "11748698-74da-448e-8050-7bff7fdbf186",
+      "target_language": "hi",
+      "execution_duration_sec": 135.95,
+      "status": "COMPLETED",
+      "output_path": "outputs\\11748698-74da-448e-8050-7bff7fdbf186\\dubbed_complete.mp4",
+      "probe": {
+        "exists": true,
+        "size_bytes": 1064618,
+        "duration_sec": 52.46,
+        "has_video": true,
+        "has_audio": true,
+        "video_codec": "h264",
+        "audio_codec": "aac",
+        "width": 166,
+        "height": 360,
+        "fps": 15.0,
+        "sample_rate": 48000,
+        "channels": 1
+      },
+      "sha256": "51e484e16fb4600702c47577cb7aaae75a4dc1b981d6f343b5ebf20b7065faa3",
+      "download_route_verified": true,
+      "stream_route_verified": true,
+      "result_page_verified": true
+    },
+    "kannada": {
+      "job_id": "f39a9431-ccf8-4793-bdc2-fb6878be2d5e",
+      "target_language": "kn",
+      "execution_duration_sec": 45.4,
+      "status": "COMPLETED",
+      "output_path": "outputs\\f39a9431-ccf8-4793-bdc2-fb6878be2d5e\\dubbed_complete.mp4",
+      "probe": {
+        "exists": true,
+        "size_bytes": 1064686,
+        "duration_sec": 52.46,
+        "has_video": true,
+        "has_audio": true,
+        "video_codec": "h264",
+        "audio_codec": "aac",
+        "width": 166,
+        "height": 360,
+        "fps": 15.0,
+        "sample_rate": 48000,
+        "channels": 1
+      },
+      "sha256": "e6d321f893c85f6bde02a31ba16dfbb5255324d60e88719942b043fd18626d0a",
+      "download_route_verified": true,
+      "stream_route_verified": true,
+      "result_page_verified": true
+    }
+  },
+  "visual_audits": {
+    "hindi": {
+      "frames_evaluated": 786,
+      "active_mouth_frames": 714,
+      "mean_background_codec_noise": 0.4914,
+      "mean_active_mouth_delta": 29.7712,
+      "mean_active_upper_face_delta": 0.9895,
+      "mean_inactive_face_delta": 0.4914,
+      "net_active_mouth_delta": 29.2799,
+      "net_active_upper_face_delta": 0.4982,
+      "net_inactive_face_delta": 0.0,
+      "active_to_inactive_contrast_ratio": 60.59,
+      "is_mouth_localized": true,
+      "is_upper_face_preserved": true,
+      "is_inactive_face_preserved": true
+    },
+    "kannada": {
+      "frames_evaluated": 786,
+      "active_mouth_frames": 712,
+      "mean_background_codec_noise": 0.4828,
+      "mean_active_mouth_delta": 29.6033,
+      "mean_active_upper_face_delta": 1.0005,
+      "mean_inactive_face_delta": 0.4828,
+      "net_active_mouth_delta": 29.1206,
+      "net_active_upper_face_delta": 0.5177,
+      "net_inactive_face_delta": 0.0,
+      "active_to_inactive_contrast_ratio": 61.32,
+      "is_mouth_localized": true,
+      "is_upper_face_preserved": true,
+      "is_inactive_face_preserved": true
+    }
+  },
+  "audio_audits": {
+    "hindi": {
+      "duration_sec": 52.46,
+      "rms_energy": 0.1197,
+      "peak_amplitude": 0.8499,
+      "clipping_count": 0,
+      "is_clipped": false,
+      "pause_count": 5,
+      "pauses": [
+        {
+          "start": 2.88,
+          "end": 3.136,
+          "duration": 0.256
+        },
+        {
+          "start": 9.12,
+          "end": 9.28,
+          "duration": 0.16
+        },
+        {
+          "start": 20.384,
+          "end": 20.544,
+          "duration": 0.16
+        },
+        {
+          "start": 27.776,
+          "end": 28.032,
+          "duration": 0.256
+        },
+        {
+          "start": 46.336,
+          "end": 46.592,
+          "duration": 0.256
+        }
+      ]
+    },
+    "kannada": {
+      "duration_sec": 52.46,
+      "rms_energy": 0.136,
+      "peak_amplitude": 0.8499,
+      "clipping_count": 0,
+      "is_clipped": false,
+      "pause_count": 2,
+      "pauses": [
+        {
+          "start": 22.016,
+          "end": 22.176,
+          "duration": 0.16
+        },
+        {
+          "start": 34.56,
+          "end": 34.72,
+          "duration": 0.16
+        }
+      ]
+    }
+  },
+  "commercial_safety_audit": {
+    "deployment_mode_tested": "commercial",
+    "wav2lip_invoked": false,
+    "sync_type": "commercial_audio_sync",
+    "sync_label": "Commercial Audio-Synchronized Video Canvas (Non-Neural)",
+    "is_fallback": true,
+    "modifies_mouth_pixels": false,
+    "transparent_ui_notice_displayed": true,
+    "commercial_mode_safe": true
+  },
+  "test_suite_status": {
+    "total_tests": 414,
+    "passed": 414,
+    "failed": 0,
+    "skipped": 0,
+    "warnings": 55,
+    "duration_sec": 174.38,
+    "exit_code": 0
+  },
+  "classification": "WEBSITE E2E LIP-SYNC VALIDATED",
+  "audio_sync_summary": {
+    "source_duration_sec": 52.459,
+    "hindi_duration_sec": 52.46,
+    "hindi_drift_sec": 0.001,
+    "kannada_duration_sec": 52.46,
+    "kannada_drift_sec": 0.001,
+    "is_hindi_drift_within_tolerance": true,
+    "is_kannada_drift_within_tolerance": true,
+    "phoneme_accuracy_requires_human_review": true,
+    "human_review_notice": "Perceptual lip-sync and phoneme-to-mouth naturalness requires human auditor review."
+  },
+  "total_elapsed_sec": 5.85
+}

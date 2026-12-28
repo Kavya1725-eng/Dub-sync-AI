@@ -1,0 +1,126 @@
+{
+  "evaluation_engine": "PyAnnote Diarization Community-1 + VAD",
+  "total_samples": 5,
+  "successful_evaluations": 5,
+  "summary_metrics": {
+    "mean_der": 0.2163,
+    "diarization_accuracy_mean": 0.7837,
+    "diarization_accuracy_percent": "78.37%",
+    "speaker_count_accuracy": 0.6,
+    "mean_rtf": 0.0584,
+    "faster_than_realtime": true,
+    "target_98_percent_achieved": false
+  },
+  "individual_evaluations": [
+    {
+      "audio_path": "evaluation_dataset/english/sample_01_single_male_standard.wav",
+      "expected_speakers_count": 1,
+      "predicted_speakers_count": 1,
+      "speaker_count_match": true,
+      "der": 0.0,
+      "diarization_accuracy": 1.0,
+      "diarization_accuracy_percent": "100.0%",
+      "der_breakdown": {
+        "missed_speech_rate": 0.0,
+        "false_alarm_rate": 0.0,
+        "speaker_confusion_rate": 0.0,
+        "total_ref_duration_sec": 4.5
+      },
+      "inference_time_sec": 1.126,
+      "audio_duration_sec": 4.5,
+      "rtf": 0.2502,
+      "faster_than_realtime": true,
+      "predicted_segments_count": 1,
+      "expected_segments_count": 1,
+      "sample_id": "sample_01_single_male_standard"
+    },
+    {
+      "audio_path": "evaluation_dataset/english/sample_02_single_female_indian.wav",
+      "expected_speakers_count": 1,
+      "predicted_speakers_count": 1,
+      "speaker_count_match": true,
+      "der": 0.0,
+      "diarization_accuracy": 1.0,
+      "diarization_accuracy_percent": "100.0%",
+      "der_breakdown": {
+        "missed_speech_rate": 0.0,
+        "false_alarm_rate": 0.0,
+        "speaker_confusion_rate": 0.0,
+        "total_ref_duration_sec": 5.0
+      },
+      "inference_time_sec": 0.053,
+      "audio_duration_sec": 5.0,
+      "rtf": 0.0106,
+      "faster_than_realtime": true,
+      "predicted_segments_count": 1,
+      "expected_segments_count": 1,
+      "sample_id": "sample_02_single_female_indian"
+    },
+    {
+      "audio_path": "evaluation_dataset/english/sample_03_dual_speaker_dialogue.wav",
+      "expected_speakers_count": 2,
+      "predicted_speakers_count": 1,
+      "speaker_count_match": false,
+      "der": 0.5,
+      "diarization_accuracy": 0.5,
+      "diarization_accuracy_percent": "50.0%",
+      "der_breakdown": {
+        "missed_speech_rate": 0.0,
+        "false_alarm_rate": 0.0833,
+        "speaker_confusion_rate": 0.4167,
+        "total_ref_duration_sec": 6.0
+      },
+      "inference_time_sec": 0.063,
+      "audio_duration_sec": 6.5,
+      "rtf": 0.0097,
+      "faster_than_realtime": true,
+      "predicted_segments_count": 1,
+      "expected_segments_count": 2,
+      "sample_id": "sample_03_dual_speaker_dialogue"
+    },
+    {
+      "audio_path": "evaluation_dataset/english/sample_04_ambient_noisy_speech.wav",
+      "expected_speakers_count": 1,
+      "predicted_speakers_count": 1,
+      "speaker_count_match": true,
+      "der": 0.0,
+      "diarization_accuracy": 1.0,
+      "diarization_accuracy_percent": "100.0%",
+      "der_breakdown": {
+        "missed_speech_rate": 0.0,
+        "false_alarm_rate": 0.0,
+        "speaker_confusion_rate": 0.0,
+        "total_ref_duration_sec": 4.8
+      },
+      "inference_time_sec": 0.056,
+      "audio_duration_sec": 4.8,
+      "rtf": 0.0117,
+      "faster_than_realtime": true,
+      "predicted_segments_count": 1,
+      "expected_segments_count": 1,
+      "sample_id": "sample_04_ambient_noisy_speech"
+    },
+    {
+      "audio_path": "evaluation_dataset/english/sample_05_kannada_multiturn_dialogue.wav",
+      "expected_speakers_count": 2,
+      "predicted_speakers_count": 1,
+      "speaker_count_match": false,
+      "der": 0.5814,
+      "diarization_accuracy": 0.4186,
+      "diarization_accuracy_percent": "41.86%",
+      "der_breakdown": {
+        "missed_speech_rate": 0.0,
+        "false_alarm_rate": 0.0853,
+        "speaker_confusion_rate": 0.4961,
+        "total_ref_duration_sec": 6.4
+      },
+      "inference_time_sec": 0.069,
+      "audio_duration_sec": 7.0,
+      "rtf": 0.0099,
+      "faster_than_realtime": true,
+      "predicted_segments_count": 1,
+      "expected_segments_count": 2,
+      "sample_id": "sample_05_kannada_multiturn_dialogue"
+    }
+  ]
+}

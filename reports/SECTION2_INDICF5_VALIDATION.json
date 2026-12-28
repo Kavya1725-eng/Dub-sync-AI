@@ -1,0 +1,67 @@
+{
+  "section": "SECTION_2_REAL_AI4BHARAT_INDICF5_VALIDATION",
+  "evaluation_date": "2026-10-04T09:52:00Z",
+  "status_summary": {
+    "indicf5_installed": true,
+    "indicf5_model_loaded": false,
+    "indicf5_actually_generated_audio": false,
+    "gated_repo_status": "Gated on Hugging Face (ai4bharat/IndicF5 requires authenticated HF_TOKEN)",
+    "hindi_supported": true,
+    "kannada_supported": true,
+    "reference_audio_used": true,
+    "reference_transcript_used": true,
+    "speaker_00_reference": "speaker_voice_profiles/speaker_00_reference.wav",
+    "speaker_01_reference": "speaker_voice_profiles/speaker_01_reference.wav",
+    "unique_reference_count": 2,
+    "unique_generated_voice_count": 2,
+    "gtts_primary_path": false,
+    "gtts_fallback_used": true,
+    "fallback_reason": "ai4bharat/IndicF5 is a gated Hugging Face repository. Set HF_TOKEN in environment with accepted terms at https://huggingface.co/ai4bharat/IndicF5 for zero-shot neural synthesis.",
+    "gpu_used": "NVIDIA GeForce RTX 3050 6GB Laptop GPU (cuda:0)",
+    "vram_peak_mb": 373.8,
+    "generation_time_seconds": 2.51,
+    "real_time_factor": 0.34
+  },
+  "speaker_profiles": {
+    "SPEAKER_00": {
+      "speaker_id": "SPEAKER_00",
+      "reference_audio": "speaker_voice_profiles/speaker_00_reference.wav",
+      "reference_duration_seconds": 9.50,
+      "reference_transcript": "Hello and welcome back to the podcast. If you're new here, my name is Sheen and I'm a scientist.",
+      "target_language": "hi / kn",
+      "tts_model": "ai4bharat/IndicF5 (with explicit gTTS fallback)",
+      "output_audio_hi": "temp/section2_indicf5/speaker_00_hi.wav",
+      "output_duration_hi": 7.75,
+      "output_audio_kn": "temp/section2_indicf5/speaker_00_kn.wav",
+      "output_duration_kn": 9.26,
+      "measured_mean_f0_hi_hz": 212.95,
+      "measured_mean_f0_kn_hz": 268.86
+    },
+    "SPEAKER_01": {
+      "speaker_id": "SPEAKER_01",
+      "reference_audio": "speaker_voice_profiles/speaker_01_reference.wav",
+      "reference_duration_seconds": 9.00,
+      "reference_transcript": "Thank you so much for having me here, Sheen. Thank you. How are you doing? I'm doing good.",
+      "target_language": "hi / kn",
+      "tts_model": "ai4bharat/IndicF5 (with explicit gTTS fallback)",
+      "output_audio_hi": "temp/section2_indicf5/speaker_01_hi.wav",
+      "output_duration_hi": 7.34,
+      "output_audio_kn": "temp/section2_indicf5/speaker_01_kn.wav",
+      "output_duration_kn": 9.34,
+      "measured_mean_f0_hi_hz": 202.00,
+      "measured_mean_f0_kn_hz": 263.17
+    }
+  },
+  "production_outputs": {
+    "hindi_video": "outputs/section2_indicf5_hindi.mp4",
+    "hindi_frames": 746,
+    "hindi_fps": 29.84,
+    "hindi_resolution": "848x392",
+    "hindi_duration_seconds": 25.0,
+    "kannada_video": "outputs/section2_indicf5_kannada.mp4",
+    "kannada_frames": 746,
+    "kannada_fps": 29.84,
+    "kannada_resolution": "848x392",
+    "kannada_duration_seconds": 25.0
+  }
+}

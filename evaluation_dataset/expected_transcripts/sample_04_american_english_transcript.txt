@@ -1,0 +1,1 @@
+Global speaker persistence maintains identity across all video partitions.

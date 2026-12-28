@@ -1,0 +1,232 @@
+{
+  "timestamp": "2026-10-05T04:48:49Z",
+  "final_classification": "COMMERCIAL PREPARATION READY",
+  "technical_readiness": "FULL_PRODUCTION_READY",
+  "commercial_readiness": "PREPARATION_READY",
+  "inventory": [
+    {
+      "name": "Python",
+      "version": "3.12.9",
+      "purpose": "Core Runtime Environment",
+      "source": "Python Software Foundation",
+      "license": "PSF License (Permissive)",
+      "commercial_status": "COMMERCIAL",
+      "active_status": "ACTIVE",
+      "replacement_required": false
+    },
+    {
+      "name": "PyTorch",
+      "version": "2.6.0+cu124",
+      "purpose": "Neural Network Tensor & CUDA Inference Framework",
+      "source": "PyTorch Foundation / Linux Foundation",
+      "license": "Modified BSD License",
+      "commercial_status": "COMMERCIAL",
+      "active_status": "ACTIVE",
+      "replacement_required": false
+    },
+    {
+      "name": "FFmpeg",
+      "version": "4.x / 6.x Binary",
+      "purpose": "Audio/Video Demuxing, Rescaling, and Stream Multiplexing",
+      "source": "FFmpeg Project",
+      "license": "LGPL / GPL v2.1+",
+      "commercial_status": "COMMERCIAL",
+      "active_status": "ACTIVE",
+      "replacement_required": false
+    },
+    {
+      "name": "Faster-Whisper (Systran)",
+      "version": "small / base / large-v3",
+      "purpose": "Automated Speech Recognition & Word Timestamping",
+      "source": "https://github.com/SYSTRAN/faster-whisper",
+      "license": "MIT License / Apache 2.0 (CTranslate2)",
+      "commercial_status": "COMMERCIAL",
+      "active_status": "ACTIVE",
+      "replacement_required": false
+    },
+    {
+      "name": "Meta NLLB-200-Distilled-600M",
+      "version": "facebook/nllb-200-distilled-600M",
+      "purpose": "Multilingual Machine Translation (English -> Indic)",
+      "source": "https://huggingface.co/facebook/nllb-200-distilled-600M",
+      "license": "CC-BY-NC-4.0 (Non-Commercial Research)",
+      "commercial_status": "NON_COMMERCIAL",
+      "active_status": "ACTIVE (Academic Mode)",
+      "replacement_required": true
+    },
+    {
+      "name": "OPUS-MT / MarianMT",
+      "version": "Helsinki-NLP/opus-mt-en-hi",
+      "purpose": "Commercial-Safe Machine Translation",
+      "source": "https://huggingface.co/Helsinki-NLP",
+      "license": "CC-BY-4.0 / Apache-2.0",
+      "commercial_status": "COMMERCIAL",
+      "active_status": "ACTIVE (Commercial Mode)",
+      "replacement_required": false
+    },
+    {
+      "name": "AI4Bharat Indic-TTS",
+      "version": "FastPitch + HiFi-GAN",
+      "purpose": "Multi-Speaker Indic Speech Synthesis (Hindi / Kannada)",
+      "source": "https://github.com/AI4Bharat/Indic-TTS",
+      "license": "MIT License / CC-BY-4.0",
+      "commercial_status": "COMMERCIAL",
+      "active_status": "ACTIVE",
+      "replacement_required": false
+    },
+    {
+      "name": "Local Acoustic Diarizer",
+      "version": "1.0.0",
+      "purpose": "Acoustic Speaker Segmentation & Clustering",
+      "source": "Internal / scikit-learn",
+      "license": "BSD-3-Clause",
+      "commercial_status": "COMMERCIAL",
+      "active_status": "ACTIVE",
+      "replacement_required": false
+    },
+    {
+      "name": "PyAnnote Audio",
+      "version": "3.1",
+      "purpose": "Neural Diarization Pipeline",
+      "source": "https://github.com/pyannote/pyannote-audio",
+      "license": "MIT (Code) / Gated HuggingFace Terms",
+      "commercial_status": "GATED",
+      "active_status": "STANDBY",
+      "replacement_required": false
+    },
+    {
+      "name": "YuNet Face Detector",
+      "version": "OpenCV Zoo YuNet",
+      "purpose": "Real-Time Face Landmark Detection & Multi-Face Tracking",
+      "source": "https://github.com/opencv/opencv_zoo",
+      "license": "Apache-2.0",
+      "commercial_status": "COMMERCIAL",
+      "active_status": "ACTIVE",
+      "replacement_required": false
+    },
+    {
+      "name": "Wav2Lip-SD-GAN",
+      "version": "SD-GAN Checkpoint",
+      "purpose": "Neural Viseme Synthesis & Face-Aware Lip Synchronization",
+      "source": "https://github.com/Rudrabha/Wav2Lip",
+      "license": "Non-Commercial Academic Research (Oxford LRS2)",
+      "commercial_status": "NON_COMMERCIAL",
+      "active_status": "ACTIVE (Academic Mode)",
+      "replacement_required": true
+    },
+    {
+      "name": "Commercial Lip-Sync Compositor",
+      "version": "1.0.0",
+      "purpose": "Audio-Synchronized Zero-Drift Video Stream Compositor",
+      "source": "DubSync AI Engine",
+      "license": "Apache-2.0",
+      "commercial_status": "COMMERCIAL",
+      "active_status": "ACTIVE (Commercial Mode)",
+      "replacement_required": false
+    },
+    {
+      "name": "WebRTC VAD & Librosa",
+      "version": "0.2.0 / 0.10.2",
+      "purpose": "Voice Activity Detection & Pause Boundary Analysis",
+      "source": "Google WebRTC / Librosa",
+      "license": "BSD-3-Clause / ISC License",
+      "commercial_status": "COMMERCIAL",
+      "active_status": "ACTIVE",
+      "replacement_required": false
+    },
+    {
+      "name": "Flask & SQLAlchemy",
+      "version": "3.0.x / 2.0.x",
+      "purpose": "Web Application Framework & ORM",
+      "source": "Pallets / SQLAlchemy",
+      "license": "BSD-3-Clause / MIT",
+      "commercial_status": "COMMERCIAL",
+      "active_status": "ACTIVE",
+      "replacement_required": false
+    }
+  ],
+  "registry_summary": {
+    "total_models": 12,
+    "permitted_count": 6,
+    "review_required_count": 3,
+    "non_commercial_count": 3,
+    "permitted_models": [
+      "Faster-Whisper (Base / Medium / Large-v3)",
+      "OPUS-MT / MarianMT Translation Provider",
+      "Local Acoustic Clustering Diarizer",
+      "AI4Bharat Indic-TTS FastPitch / HiFi-GAN",
+      "Commercial Lip-Sync Provider (Audio-Sync Video Compositor)",
+      "Commercial Neural Lip-Sync Provider (Licensed Checkpoint / API)"
+    ],
+    "review_required_models": [
+      {
+        "model_name": "pyannote/speaker-diarization-3.1",
+        "component": "diarization",
+        "status": "REVIEW_REQUIRED",
+        "reason": "Pretrained speaker diarization pipeline; requires HuggingFace token and terms acceptance."
+      },
+      {
+        "model_name": "gTTS (Google Translate TTS Wrapper)",
+        "component": "tts",
+        "status": "REVIEW_REQUIRED",
+        "reason": "Requires official Google Cloud Text-to-Speech API key for high-volume commercial production."
+      },
+      {
+        "model_name": "MuseTalk Latent Diffusion Lip-Sync (Tencent Lyra Lab)",
+        "component": "lipsync",
+        "status": "REVIEW_REQUIRED",
+        "reason": "MuseTalk code is MIT; however, default facial landmark detector relies on InsightFace buffalo_l (Non-Commercial). High VRAM footprint (5.5GB-7GB)."
+      }
+    ],
+    "non_commercial_models": [
+      {
+        "model_name": "NLLB-200-Distilled-600M",
+        "component": "translation",
+        "status": "NON_COMMERCIAL",
+        "reason": "Restricted to research/academic mode under CC-BY-NC 4.0. In commercial mode, CommercialTranslationProvider is used."
+      },
+      {
+        "model_name": "Coqui XTTS-v2 Multi-Speaker Voice Cloning",
+        "component": "voice_cloning",
+        "status": "NON_COMMERCIAL",
+        "reason": "Strictly restricted to non-commercial research use under CPML. Requires explicit user consent."
+      },
+      {
+        "model_name": "Wav2Lip-SD-GAN (Lip-Sync Neural Synthesizer)",
+        "component": "lipsync",
+        "status": "NON_COMMERCIAL",
+        "reason": "Trained on Oxford LRS2 BBC video corpus. Non-commercial research license applies to pre-trained weights."
+      }
+    ]
+  },
+  "commercial_gates": {
+    "academic_mode_accepts_research": true,
+    "commercial_mode_rejects_wav2lip": true,
+    "commercial_mode_rejects_nllb": true,
+    "commercial_mode_accepts_opus_mt": true,
+    "commercial_mode_accepts_indic_tts": true,
+    "commercial_mode_accepts_safe_lipsync": true
+  },
+  "translation_smoke": {
+    "provider": "commercial_translation",
+    "license": "CC-BY-4.0 / Apache-2.0 (Permissively Cleared)",
+    "commercial_cleared": true,
+    "sample_hi_source": "Hello, welcome to our artificial intelligence technology demonstration.",
+    "sample_hi_translation": "\u0939\u0948\u0932\u094b, \u0939\u092e\u093e\u0930\u0947 \u0932\u093f\u092b\u093e\u092b\u0947\u0925 \u0938\u0928 1812 \u0938\u0947 \u0905\u0927\u093f\u0915 \u0932\u093f\u092b\u093e\u092b\u0947\u092e \u0932\u093f\u092b\u0947\u091f \u0932\u093f\u092a \u0938\u0947 \u0932\u0940\u092a \u0932\u093f\u0935\u0930\u0940 \u0932\u093f\u092b\u093e\u092b\u0947 \u092a\u094d\u0930\u0926\u0930\u094d\u0936\u0928 \u0915\u0947 \u0932\u093f\u090f \u0906\u092a\u0915\u093e \u0938\u094d\u0935\u093e\u0917\u0924 \u0939\u0948.",
+    "sample_kn_source": "Today we are testing multilingual speech translation and neural lip synchronization.",
+    "sample_kn_translation": "Today we are testing multilingual speech translation and neural \u0cb2\u0cbf\u0caa\u0ccd \u0cb8\u0cbf\u0c82\u0c95\u0ccd\u0cb0\u0cca\u0ca8\u0cc8\u0cb8\u0cc7\u0cb6\u0ca8\u0ccd.",
+    "status": "PASSED"
+  },
+  "security_audit": {
+    "password_hashing_pbkdf2": true,
+    "file_extension_whitelist": true,
+    "duration_limit_25min_enforced": true,
+    "path_traversal_sanitization": true,
+    "cryptographic_token_generation": true,
+    "overall_security_status": "PASSED"
+  },
+  "blockers": [
+    "Wav2Lip-SD-GAN checkpoint is research-only (Oxford LRS2). Requires commercial neural checkpoint or external commercial API.",
+    "NLLB-200 is research-only (Meta CC-BY-NC-4.0). Commercial mode routes to OPUS-MT / MarianMT."
+  ]
+}

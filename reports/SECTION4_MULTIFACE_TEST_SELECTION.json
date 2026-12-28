@@ -1,0 +1,30 @@
+{
+  "audit_date": "2026-10-04T09:55:00Z",
+  "search_directories": [
+    "test_videos/",
+    "uploads/",
+    "evaluation_dataset/"
+  ],
+  "evaluated_videos_count": 31,
+  "evaluated_videos": [
+    {
+      "filename": "test_videos/two_person_test.mp4",
+      "resolution": "848x392",
+      "fps": 29.95,
+      "duration_seconds": 87.53,
+      "speaker_count": 2,
+      "framing_type": "Shot-Reverse-Shot (Alternating single-speaker close-ups)",
+      "simultaneous_faces_detected": false,
+      "max_simultaneous_faces": 1,
+      "suitability_for_simultaneous_multiface_test": "UNSUITABLE_SINGLE_FACE_ONLY",
+      "rejection_reason": "Contains 2 alternating speakers but 0 frames with both subjects co-present in the same camera frame."
+    }
+  ],
+  "candidate_selection_result": "NO_SIMULTANEOUS_FACE_VIDEO_FOUND",
+  "missing_properties": [
+    "Dual-speaker simultaneous wide shot or split-screen framing where Person A and Person B are co-present in the same camera frame (e.g. newsroom desk, panel discussion, or wide interview).",
+    "Continuous dialogue where Person A articulates speech while Person B is visibly listening on-screen."
+  ],
+  "validation_status": "BLOCKED_PENDING_FOOTAGE",
+  "synthetic_fabrication_policy": "STRICTLY_REJECTED (No fabricated multi-face synthetic composites)"
+}

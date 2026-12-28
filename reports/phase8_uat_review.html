@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>DubSync AI — Phase 8 UAT Audio/Video Review (C4 / C3 / C2)</title>
+<style>
+  :root { --bg:#0f172a; --card:#1e293b; --muted:#94a3b8; --text:#f1f5f9; --accent:#38bdf8; --ok:#22c55e; --warn:#f59e0b; --border:#334155; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.45; }
+  header { padding:20px 28px; border-bottom:1px solid var(--border); background:#0b1220; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+  h1 { margin:0; font-size:20px; }
+  .badge { font-size:12px; padding:4px 10px; border-radius:999px; background:#1e3a5f; color:#7dd3fc; border:1px solid #0284c7; }
+  .badge-warn { background:#451a03; color:#fcd34d; border-color:#d97706; }
+  main { max-width:1280px; margin:0 auto; padding:22px; display:grid; gap:20px; }
+  .panel { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px; }
+  .panel h2 { margin:0 0 10px 0; font-size:16px; color:var(--accent); }
+  .notice { background:#271a06; border:1px solid #d97706; color:#fde68a; border-radius:8px; padding:10px 14px; font-size:13px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(340px,1fr)); gap:14px; }
+  .vid-card { background:#0f172a; border:1px solid var(--border); border-radius:10px; padding:12px; }
+  .vid-card h3 { margin:0 0 6px 0; font-size:14px; display:flex; justify-content:space-between; align-items:center; gap:8px; }
+  .meta { font-size:12px; color:var(--muted); margin:6px 0 8px 0; }
+  video { width:100%; max-height:360px; border-radius:8px; background:#000; }
+  table { width:100%; border-collapse:collapse; font-size:13px; margin-top:8px; }
+  th, td { border:1px solid var(--border); padding:8px; text-align:left; vertical-align:top; }
+  th { background:#0f172a; color:#cbd5e1; }
+  select, input[type="text"], textarea { width:100%; background:#0f172a; color:var(--text); border:1px solid var(--border); border-radius:6px; padding:6px; font-size:12px; }
+  button { background:#0284c7; color:#fff; border:none; border-radius:8px; padding:8px 14px; font-weight:600; cursor:pointer; }
+  button:hover { background:#0369a1; }
+  .toolbar { display:flex; gap:10px; flex-wrap:wrap; margin-top:12px; }
+  code { font-size:12px; color:#bae6fd; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>DubSync AI — Phase 8 User Acceptance Review (Hindi &amp; Kannada)</h1>
+    <div class="meta">Project: <code>D:\projects\DubSync AI</code> · Source: <code>10.17 s</code> local YouTube clip · Engine: Persistent <code>IndicF5</code> worker (<code>BF16</code>, <code>0</code> fallback)</div>
+  </div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;">
+    <span class="badge">DUBSYNC_INDICF5_ENABLED = false (default)</span>
+    <span class="badge badge-warn">Human Evaluation: PENDING</span>
+  </div>
+</header>
+<main>
+  <div class="notice">
+    <strong>Honesty Notice:</strong> No human listening scores or MOS ratings are pre-filled or fabricated. Play the original English reference first, then review Hindi and Kannada <strong>C4 (balanced)</strong>, <strong>C3 (high)</strong>, and <strong>C2 (max_quality)</strong> separately. Clicking any video pauses other players automatically.
+  </div>
+
+  <section class="panel">
+    <h2>1. Original English Reference &amp; Segment Ground Truth</h2>
+    <div class="grid">
+      <div class="vid-card">
+        <h3>Original English Source <span class="badge">10.17 s</span></h3>
+        <video controls preload="metadata" src="file:///C:/Users/User/dubsync_voice/work/shorts_final/source_local_short_10s.mp4"></video>
+        <div class="meta">360×640 @ 29.9 fps · AAC 44.1 kHz stereo · Peak 1.0 (3 clipped source samples)</div>
+      </div>
+      <div class="vid-card">
+        <h3>Merged Transcript &amp; Speakers (7 raw → 3 sentence units)</h3>
+        <table>
+          <thead><tr><th>Unit</th><th>Time (s)</th><th>Speaker</th><th>English Dialogue</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>0.00–4.72</td><td><code>SPEAKER_00</code><br/><span class="meta">92.1 Hz (male)</span></td><td>And not just that, all right? If you're a South Indian, this is not how you talk. This is how you're supposed to talk.</td></tr>
+            <tr><td>2</td><td>4.84–8.00</td><td><code>SPEAKER_03</code><br/><span class="meta">223.1 Hz (female)</span></td><td>If you have a nice accent or something, that means you're faking it.</td></tr>
+            <tr><td>3</td><td>8.14–9.88</td><td><code>SPEAKER_00</code><br/><span class="meta">92.1 Hz (male)</span></td><td>If you cannot have a nice accent. Correct.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>2. Hindi (`hi`) — C4 Balanced vs C3 High vs C2 Max Quality</h2>
+    <div class="grid">
+      <div class="vid-card">
+        <h3>Hindi — C4 Balanced (Recommended Candidate) <span class="badge">NFE16</span></h3>
+        <video controls preload="metadata" src="file:///C:/Users/User/dubsync_voice/work/phase6_validation/p6_balanced_hi_10s.mp4"></video>
+        <div class="meta">Wall: 33.96 s (incl. cold NLLB) · TTS stage: 7.65 s · Iso RTF: 0.5278× · IndicF5: 3/3 (0 fb) · Residual ovf: 0.000 s · Drift: 0.0 s · Clip: 0 · 53°C</div>
+      </div>
+      <div class="vid-card">
+        <h3>Hindi — C3 High Quality <span class="badge">NFE24</span></h3>
+        <video controls preload="metadata" src="file:///C:/Users/User/dubsync_voice/work/phase6_validation/p6_high_hi_10s.mp4"></video>
+        <div class="meta">Wall: 24.44 s · TTS stage: 12.93 s · Iso RTF: 0.6986× · IndicF5: 3/3 (0 fb) · Residual ovf: 0.000 s · Drift: 0.0 s · Clip: 0 · 61°C</div>
+      </div>
+      <div class="vid-card">
+        <h3>Hindi — C2 Max Quality <span class="badge">NFE32</span></h3>
+        <video controls preload="metadata" src="file:///C:/Users/User/dubsync_voice/work/phase6_validation/p6_max_quality_hi_10s.mp4"></video>
+        <div class="meta">Wall: 32.28 s · TTS stage: 20.43 s · Iso RTF: 0.9332× · IndicF5: 3/3 (0 fb) · Residual ovf: 0.000 s · Drift: 0.0 s · Clip: 0 · 61°C</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>3. Kannada (`kn`) — C4 Balanced vs C3 High vs C2 Max Quality</h2>
+    <div class="grid">
+      <div class="vid-card">
+        <h3>Kannada — C4 Balanced (Recommended Candidate) <span class="badge">NFE16</span></h3>
+        <video controls preload="metadata" src="file:///C:/Users/User/dubsync_voice/work/phase6_validation/p6_balanced_kn_10s.mp4"></video>
+        <div class="meta">Wall: 16.65 s · TTS stage: 5.40 s · Iso RTF: 0.4215× · IndicF5: 3/3 (0 fb) · Residual ovf: 0.000 s · Drift: 0.0 s · Clip: 0 · 60°C · "ಸರಿ." restored</div>
+      </div>
+      <div class="vid-card">
+        <h3>Kannada — C3 High Quality <span class="badge">NFE24</span></h3>
+        <video controls preload="metadata" src="file:///C:/Users/User/dubsync_voice/work/phase6_validation/p6_high_kn_10s.mp4"></video>
+        <div class="meta">Wall: 30.36 s · TTS stage: 18.19 s · Iso RTF: 0.6767× · IndicF5: 3/3 (0 fb) · Residual ovf: 0.000 s · Drift: 0.0 s · Clip: 0 · 61°C · "ಸರಿ." restored</div>
+      </div>
+      <div class="vid-card">
+        <h3>Kannada — C2 Max Quality <span class="badge">NFE32</span></h3>
+        <video controls preload="metadata" src="file:///C:/Users/User/dubsync_voice/work/phase6_validation/p6_max_quality_kn_10s.mp4"></video>
+        <div class="meta">Wall: 31.50 s · TTS stage: 20.30 s · Iso RTF: 0.8710× · IndicF5: 3/3 (0 fb) · Residual ovf: 0.000 s · Drift: 0.0 s · Clip: 0 · 62°C · "ಸರಿ." restored</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>4. Human Acceptance Evaluation Form (Unfilled — Export Your Ratings)</h2>
+    <table id="evalTable">
+      <thead>
+        <tr>
+          <th>Clip</th><th>Pronunciation (1–5)</th><th>Naturalness (1–5)</th><th>Speaker Sim (1–5)</th><th>Translation Completeness</th><th>Pauses &amp; Timing (1–5)</th><th>Lip-Sync (1–5)</th><th>Missing / Dup Words</th><th>Notes</th>
+        </tr>
+      </thead>
+      <tbody id="evalRows"></tbody>
+    </table>
+    <div class="toolbar">
+      <button type="button" onclick="exportJson()">Export Ratings JSON</button>
+      <button type="button" onclick="exportCsv()">Export Ratings CSV</button>
+    </div>
+    <p class="meta">Tip: Open directly in Chrome or Edge. If local video playback is restricted by browser policy, serve from the repo root with <code>python -m http.server</code> or open the MP4 paths directly in VLC/Windows Media Player.</p>
+  </section>
+</main>
+<script>
+  const clips = ["HI_C4_balanced","HI_C3_high","HI_C2_max_quality","KN_C4_balanced","KN_C3_high","KN_C2_max_quality"];
+  const scoreOpts = '<option value="">PENDING</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>';
+  const compOpts = '<option value="">PENDING</option><option>Complete</option><option>Minor Omission</option><option>Major Omission</option>';
+  const tbody = document.getElementById("evalRows");
+  clips.forEach(c => {
+    const tr = document.createElement("tr");
+    tr.dataset.clip = c;
+    tr.innerHTML = `<td><code>${c}</code></td>
+      <td><select data-k="pronunciation">${scoreOpts}</select></td>
+      <td><select data-k="naturalness">${scoreOpts}</select></td>
+      <td><select data-k="speaker_similarity">${scoreOpts}</select></td>
+      <td><select data-k="translation_completeness">${compOpts}</select></td>
+      <td><select data-k="pauses_timing">${scoreOpts}</select></td>
+      <td><select data-k="lip_sync">${scoreOpts}</select></td>
+      <td><input type="text" data-k="missing_dup" placeholder="None / details" /></td>
+      <td><input type="text" data-k="notes" placeholder="Timestamped notes" /></td>`;
+    tbody.appendChild(tr);
+  });
+  document.querySelectorAll("video").forEach(v => {
+    v.addEventListener("play", () => {
+      document.querySelectorAll("video").forEach(o => { if (o !== v) o.pause(); });
+    });
+  });
+  function collect() {
+    return Array.from(tbody.querySelectorAll("tr")).map(tr => {
+      const o = { clip: tr.dataset.clip };
+      tr.querySelectorAll("[data-k]").forEach(el => { o[el.dataset.k] = el.value || "PENDING"; });
+      return o;
+    });
+  }
+  function dl(name, content, type) {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([content], { type }));
+    a.download = name; a.click();
+  }
+  function exportJson() { dl("phase8_uat_ratings.json", JSON.stringify({ evaluated_at: new Date().toISOString(), ratings: collect() }, null, 2), "application/json"); }
+  function exportCsv() {
+    const rows = collect();
+    const hdr = Object.keys(rows[0]);
+    const lines = [hdr.join(","), ...rows.map(r => hdr.map(h => `"${String(r[h]).replaceAll('"','""')}"`).join(","))];
+    dl("phase8_uat_ratings.csv", lines.join("\n"), "text/csv");
+  }
+</script>
+</body>
+</html>

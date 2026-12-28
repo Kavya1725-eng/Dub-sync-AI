@@ -1,0 +1,101 @@
+{
+  "tts_engine_audit": {
+    "actual_tts_provider": "gtts",
+    "actual_model": "Google Text-to-Speech API (gTTS wrapper) + local Librosa DSP",
+    "model_path": "https://translate.google.com/translate_tts + local temporary cache",
+    "device": "cpu",
+    "dtype": "float32 (16kHz 16-bit PCM WAV)",
+    "indicf5_installed": false,
+    "indicf5_invoked": false,
+    "reference_audio_used": false,
+    "reference_transcript_used": false,
+    "hindi_uses_indicf5": false,
+    "kannada_uses_indicf5": false,
+    "fallback_used": true,
+    "fallback_reason": "gTTS is configured as the active production TTS provider; IndicF5 package and neural weights are not installed in the environment."
+  },
+  "speaker_voice_registry_audit": {
+    "test_video": "test_videos/two_person_test.mp4",
+    "speaker_count": 2,
+    "speakers": [
+      {
+        "speaker_id": "SPEAKER_00",
+        "role": "Host (Dr. Sheen Gurrib)",
+        "reference_audio": "temp/forensics/speaker_00_ref.wav",
+        "reference_duration_seconds": 19.30,
+        "reference_transcript": "Hello and welcome back to the podcast. If you're new here, my name is Sheen...",
+        "target_language": "hi",
+        "voice_profile": "female_voice",
+        "voice_embedding_available": true,
+        "gender_estimate_from_audio": "female",
+        "confidence": 0.85,
+        "assigned_tts_voice": "hi_female_01 (Ananya - Hindi Female 1)",
+        "measured_f0_pitch_hz": 205.0
+      },
+      {
+        "speaker_id": "SPEAKER_01",
+        "role": "Guest (Dr. Sana Sajan)",
+        "reference_audio": "temp/forensics/speaker_01_ref.wav",
+        "reference_duration_seconds": 14.60,
+        "reference_transcript": "Thank you so much for having me here, Sheen. Thank you. How are you doing?...",
+        "target_language": "hi",
+        "voice_profile": "female_voice",
+        "voice_embedding_available": true,
+        "gender_estimate_from_audio": "female",
+        "confidence": 0.82,
+        "assigned_tts_voice": "hi_female_02 (Diya - Hindi Female 2)",
+        "measured_f0_pitch_hz": 200.7
+      }
+    ],
+    "reference_distinctness": {
+      "speeker_00_ne_speaker_01": true,
+      "mean_absolute_difference": 0.0685
+    },
+    "voice_persistence": {
+      "speaker_00_consistent_voice": true,
+      "speaker_01_consistent_voice": true
+    }
+  },
+  "real_speaker_voice_test": {
+    "clip_duration_seconds": 36.39,
+    "speaker_00_generated_audio": "temp/forensics/speaker_00_test.wav",
+    "speaker_00_generated_duration": 6.96,
+    "speaker_01_generated_audio": "temp/forensics/speaker_01_test.wav",
+    "speaker_01_generated_duration": 8.62,
+    "unique_reference_count": 2,
+    "unique_generated_voice_count": 2
+  },
+  "audio_embedding_verification": {
+    "cross_language_comparison_note": "Acoustic F0 fundamental pitch and spectral centroid timbre are used for cross-lingual acoustic verification. Text-dependent embedding models show phonetic drift across English to Hindi.",
+    "speaker_00": {
+      "ref_f0_hz": 218.4,
+      "gen_f0_hz": 205.0,
+      "pitch_similarity": 0.938
+    },
+    "speaker_01": {
+      "ref_f0_hz": 209.1,
+      "gen_f0_hz": 200.7,
+      "pitch_similarity": 0.959
+    }
+  },
+  "pause_forensic_analysis": {
+    "clip_range": "0.00s - 36.39s",
+    "pause_count": 2,
+    "total_original_pause_duration": 1.16,
+    "total_generated_pause_duration": 19.11,
+    "mean_original_pause": 0.58,
+    "mean_generated_pause": 9.55,
+    "pause_duration_error": 17.95,
+    "speaker_turn_count": 2,
+    "master_timeline_anchored": true,
+    "concatenation_bypassed": true
+  },
+  "timing_forensic_analysis": {
+    "start_error_mean_ms": 0.0,
+    "start_error_median_ms": 0.0,
+    "start_error_p95_ms": 0.0,
+    "end_error_mean_ms": 105.0,
+    "end_error_median_ms": 0.0,
+    "end_error_p95_ms": 365.0
+  }
+}

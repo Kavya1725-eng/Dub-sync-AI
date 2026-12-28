@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+
+{% block title %}Account Profile — DubSync AI{% endblock %}
+
+{% block content %}
+<div class="container py-4 py-md-5">
+  <div class="row">
+    <div class="col-lg-8 mx-auto">
+      <div class="d-flex align-items-center justify-content-between mb-4 flex-wrap gap-2">
+        <div>
+          <a
+            href="{{ url_for('auth.dashboard') }}"
+            class="text-muted-custom small d-inline-block mb-1"
+          >
+            <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>Back to Dashboard
+          </a>
+          <h1 class="h2 fw-bold mb-0">
+            Account <span class="brand-accent-text">Profile</span>
+          </h1>
+        </div>
+        <a href="{{ url_for('auth.logout') }}" class="btn btn-outline-danger btn-sm px-3">
+          <i class="bi bi-box-arrow-right me-1" aria-hidden="true"></i>Log Out
+        </a>
+      </div>
+
+      <div class="glass-card p-4 p-md-5 mb-4">
+        <div class="d-flex align-items-center gap-3 mb-4 pb-4 border-bottom" style="border-color: var(--border-color) !important;">
+          <div class="feature-icon-wrapper mb-0" style="width: 52px; height: 52px;">
+            <i class="bi bi-person-circle fs-3" aria-hidden="true"></i>
+          </div>
+          <div>
+            <h2 class="h4 fw-bold mb-1">{{ current_user.username }}</h2>
+            <span class="badge-status-ready">
+              <i class="bi bi-shield-check" aria-hidden="true"></i>Active Account
+            </span>
+          </div>
+        </div>
+
+        <div class="row g-3 mb-4">
+          <div class="col-12 col-md-6">
+            <label for="accUsername" class="form-label x-small text-uppercase">Username</label>
+            <input id="accUsername" type="text" class="form-control" value="{{ current_user.username }}" readonly />
+          </div>
+          <div class="col-12 col-md-6">
+            <label for="accEmail" class="form-label x-small text-uppercase">Email Address</label>
+            <input id="accEmail" type="email" class="form-control" value="{{ current_user.email }}" readonly />
+          </div>
+          <div class="col-12 col-md-6">
+            <label for="accMemberSince" class="form-label x-small text-uppercase">Member Since (IST)</label>
+            <input
+              id="accMemberSince"
+              type="text"
+              class="form-control"
+              value="{{ current_user.created_at | format_ist }}"
+              readonly
+            />
+          </div>
+          <div class="col-12 col-md-6">
+            <label for="accProtection" class="form-label x-small text-uppercase">Account Protection</label>
+            <input id="accProtection" type="text" class="form-control" value="Password Protected Account" readonly />
+          </div>
+        </div>
+
+        <div class="surface-inset p-3 p-md-4">
+          <h3 class="h6 fw-bold mb-3">
+            <i class="bi bi-bar-chart-line brand-accent-text me-2" aria-hidden="true"></i>Your Dubbing Activity
+          </h3>
+          <div class="row text-center g-3">
+            <div class="col-6">
+              <div class="surface-card p-3 rounded-3">
+                <div class="h3 fw-bold mb-0">{{ total_jobs }}</div>
+                <span class="x-small text-muted-custom">Total Videos</span>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="surface-card p-3 rounded-3">
+                <div class="h3 text-success fw-bold mb-0">{{ completed_jobs }}</div>
+                <span class="x-small text-muted-custom">Completed Videos</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-card p-4">
+        <h2 class="h6 fw-bold mb-2">
+          <i class="bi bi-shield-lock brand-accent-text me-2" aria-hidden="true"></i>Private Video Workspace
+        </h2>
+        <p class="text-muted-custom small mb-3">
+          Your uploaded source videos, processing progress, and dubbed MP4 results are isolated to your account and accessible anytime from your dashboard or history.
+        </p>
+        <div class="d-flex flex-wrap gap-2">
+          <a href="{{ url_for('dubbing.upload_page') }}" class="btn btn-primary-custom btn-sm">
+            <i class="bi bi-plus-lg" aria-hidden="true"></i>Start Dubbing
+          </a>
+          <a href="{{ url_for('dubbing.history_page') }}" class="btn btn-secondary-custom btn-sm">
+            <i class="bi bi-clock-history" aria-hidden="true"></i>View Video History
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

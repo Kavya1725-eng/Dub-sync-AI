@@ -1,0 +1,29 @@
+{
+  "duration": 9.0,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 2.5,
+      "speaker_id": "SPEAKER_00",
+      "gender": "male",
+      "f0": 120.0,
+      "text": "Let us begin the discussion."
+    },
+    {
+      "start": 3.0,
+      "end": 5.5,
+      "speaker_id": "SPEAKER_01",
+      "gender": "female",
+      "f0": 220.0,
+      "text": "I agree with the proposal."
+    },
+    {
+      "start": 6.0,
+      "end": 9.0,
+      "speaker_id": "SPEAKER_02",
+      "gender": "male",
+      "f0": 150.0,
+      "text": "We should verify the results first."
+    }
+  ]
+}

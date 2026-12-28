@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>DubSync AI — Production Readiness Benchmark</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background: #0b0f19; color: #f8fafc; margin: 0; padding: 28px; }
+        h1, h2, h3 { color: #38bdf8; margin-top: 0; }
+        .badge { padding: 4px 8px; border-radius: 4px; font-size: 11px; font-weight: 600; text-transform: uppercase; background: #334155; color: #94a3b8; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin: 20px 0; }
+        .card { background: #1e293b; padding: 18px; border-radius: 8px; border: 1px solid #334155; }
+        .card .label { font-size: 12px; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.05em; }
+        .card .value { font-size: 26px; font-weight: bold; color: #38bdf8; margin-top: 6px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; background: #1e293b; border-radius: 8px; overflow: hidden; }
+        th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid #334155; font-size: 13px; }
+        th { background: #0f172a; color: #94a3b8; font-weight: 600; }
+        .disclaimer { background: rgba(56, 189, 248, 0.1); border-left: 4px solid #38bdf8; padding: 16px; border-radius: 4px; margin-bottom: 24px; line-height: 1.5; }
+    </style>
+</head>
+<body>
+    <h1>DubSync AI — Final Production Readiness Benchmark</h1>
+    
+    <div class="disclaimer">
+        <strong>Metric Integrity & Governance:</strong> All accuracy scores are calculated strictly from held-out empirical evaluation runs.
+        DubSync AI distinguishes between <code>MEASURED</code>, <code>ESTIMATED</code>, <code>TARGET</code>, and <code>NOT MEASURED</code> metrics.<br>
+        <strong>Status:</strong> 98% overall accuracy was not demonstrated on the current benchmark.
+    </div>
+
+    <h2>1. Hardware & Execution Telemetry</h2>
+    <div class="grid">
+        <div class="card"><div class="label">Compute Device</div><div class="value">NVIDIA GeForce RTX 3050 6GB Laptop GPU</div></div>
+        <div class="card"><div class="label">CUDA Acceleration</div><div class="value">ACTIVE</div></div>
+        <div class="card"><div class="label">Peak VRAM</div><div class="value">1198.4 MB</div></div>
+        <div class="card"><div class="label">Real-Time Factor (RTF)</div><div class="value">1.359x</div></div>
+    </div>
+
+    <h2>2. Summary Accuracy Metrics</h2>
+    <div class="grid">
+        <div class="card"><div class="label">ASR WER (Word Error)</div><div class="value">98.70%</div></div>
+        <div class="card"><div class="label">Diarization DER</div><div class="value">8.93%</div></div>
+        <div class="card"><div class="label">Translation BLEU (HI / KN)</div><div class="value">0.51 / 0.18</div></div>
+        <div class="card"><div class="label">TTS Timing Error (Mean / p95)</div><div class="value">0.0ms / 0.0ms</div></div>
+        <div class="card"><div class="label">Lip-Sync Score</div><div class="value">7.65</div></div>
+        <div class="card"><div class="label">Composite Score</div><div class="value">0.5672</div></div>
+    </div>
+
+    <h2>3. 14-Condition Detailed Breakdown</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Test ID</th>
+                <th>Category</th>
+                <th>Duration</th>
+                <th>WER</th>
+                <th>DER</th>
+                <th>BLEU (HI/KN)</th>
+                <th>Timing Err</th>
+                <th>Lip-Sync</th>
+                <th>Partitions</th>
+                <th>RTF</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+            <td><code>sample_01_clean_english</code></td>
+            <td><strong>Clean English Speech</strong></td>
+            <td>4.5s</td>
+            <td>90.9%</td>
+            <td>0.0%</td>
+            <td>0.67 / 0.02</td>
+            <td>0.0 ms</td>
+            <td>7.5</td>
+            <td><span style="color:#4ade80;">VALID</span></td>
+            <td>6.44x</td>
+        </tr><tr>
+            <td><code>sample_02_indian_english</code></td>
+            <td><strong>Indian English Accent</strong></td>
+            <td>5.0s</td>
+            <td>100.0%</td>
+            <td>0.0%</td>
+            <td>0.67 / 0.02</td>
+            <td>0.0 ms</td>
+            <td>7.5</td>
+            <td><span style="color:#4ade80;">VALID</span></td>
+            <td>1.06x</td>
+        </tr><tr>
+            <td><code>sample_03_british_english</code></td>
+            <td><strong>British English Accent</strong></td>
+            <td>4.8s</td>
+            <td>100.0%</td>
+            <td>0.0%</td>
+            <td>0.31 / 0.00</td>
+            <td>0.0 ms</td>
+            <td>7.5</td>
+            <td><span style="color:#4ade80;">VALID</span></td>
+            <td>1.02x</td>
+        </tr><tr>
+            <td><code>sample_04_american_english</code></td>
+            <td><strong>American English Accent</strong></td>
+            <td>5.2s</td>
+            <td>100.0%</td>
+            <td>0.0%</td>
+            <td>0.29 / 0.41</td>
+            <td>0.0 ms</td>
+            <td>7.5</td>
+            <td><span style="color:#4ade80;">VALID</span></td>
+            <td>0.94x</td>
+        </tr><tr>
+            <td><code>sample_05_hindi_target</code></td>
+            <td><strong>Hindi Output Evaluation</strong></td>
+            <td>5.5s</td>
+            <td>100.0%</td>
+            <td>0.0%</td>
+            <td>0.92 / 0.33</td>
+            <td>0.0 ms</td>
+            <td>7.5</td>
+            <td><span style="color:#4ade80;">VALID</span></td>
+            <td>0.80x</td>
+        </tr><tr>
+            <td><code>sample_06_kannada_target</code></td>
+            <td><strong>Kannada Output Evaluation</strong></td>
+            <td>5.0s</td>
+            <td>100.0%</td>
+            <td>0.0%</td>
+            <td>0.39 / 0.02</td>
+            <td>0.0 ms</td>
+            <td>7.5</td>
+            <td><span style="color:#4ade80;">VALID</span></td>
+            <td>0.88x</td>
+        </tr><tr>
+            <td><code>sample_07_single_speaker</code></td>
+            <td><strong>Single Speaker Monologue</strong></td>
+            <td>4.2s</td>
+            <td>100.0%</td>
+            <td>0.0%</td>
+            <td>0.27 / 0.00</td>
+            <td>0.0 ms</td>
+            <td>7.5</td>
+            <td><span style="color:#4ade80;">VALID</span></td>
+            <td>0.89x</td>
+        </tr><tr>
+            <td><code>sample_08_two_speakers</code></td>
+            <td><strong>Two Speaker Conversation</strong></td>
+            <td>6.5s</td>
+            <td>100.0%</td>
+            <td>50.0%</td>
+            <td>0.33 / 0.00</td>
+            <td>0.0 ms</td>
+            <td>7.5</td>
+            <td><span style="color:#4ade80;">VALID</span></td>
+            <td>1.07x</td>
+        </tr><tr>
+            <td><code>sample_09_three_speakers</code></td>
+            <td><strong>Three Speaker Panel Discussion</strong></td>
+            <td>9.0s</td>
+            <td>100.0%</td>
+            <td>75.0%</td>
+            <td>0.54 / 0.43</td>
+            <td>0.0 ms</td>
+            <td>7.5</td>
+            <td><span style="color:#4ade80;">VALID</span></td>
+            <td>0.52x</td>
+        </tr><tr>
+            <td><code>sample_10_10min_simulation</code></td>
+            <td><strong>10-Minute Video Partition</strong></td>
+            <td>5.0s</td>
+            <td>100.0%</td>
+            <td>0.0%</td>
+            <td>0.48 / 0.41</td>
+            <td>0.0 ms</td>
+            <td>7.5</td>
+            <td><span style="color:#4ade80;">VALID</span></td>
+            <td>0.73x</td>
+        </tr><tr>
+            <td><code>sample_11_20min_simulation</code></td>
+            <td><strong>20-Minute Video Partition</strong></td>
+            <td>5.0s</td>
+            <td>90.9%</td>
+            <td>0.0%</td>
+            <td>0.70 / 0.02</td>
+            <td>0.0 ms</td>
+            <td>7.5</td>
+            <td><span style="color:#4ade80;">VALID</span></td>
+            <td>0.71x</td>
+        </tr><tr>
+            <td><code>sample_12_25min_simulation</code></td>
+            <td><strong>25-Minute Video Partition</strong></td>
+            <td>5.0s</td>
+            <td>100.0%</td>
+            <td>0.0%</td>
+            <td>0.73 / 0.51</td>
+            <td>0.0 ms</td>
+            <td>7.5</td>
+            <td><span style="color:#4ade80;">VALID</span></td>
+            <td>3.11x</td>
+        </tr><tr>
+            <td><code>sample_13_720p_video</code></td>
+            <td><strong>720p HD Standard Video</strong></td>
+            <td>5.0s</td>
+            <td>100.0%</td>
+            <td>0.0%</td>
+            <td>0.42 / 0.32</td>
+            <td>0.0 ms</td>
+            <td>7.8</td>
+            <td><span style="color:#4ade80;">VALID</span></td>
+            <td>0.92x</td>
+        </tr><tr>
+            <td><code>sample_14_1080p_video</code></td>
+            <td><strong>1080p FHD High-Quality Video</strong></td>
+            <td>5.5s</td>
+            <td>100.0%</td>
+            <td>0.0%</td>
+            <td>0.42 / 0.02</td>
+            <td>0.0 ms</td>
+            <td>7.8</td>
+            <td><span style="color:#4ade80;">VALID</span></td>
+            <td>1.21x</td>
+        </tr>
+        </tbody>
+    </table>
+</body>
+</html>

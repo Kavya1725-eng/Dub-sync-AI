@@ -1,0 +1,78 @@
+{
+  "audit_version": "1.0.0",
+  "audit_date": "2026-10-04T10:20:00Z",
+  "pipeline_components": {
+    "tts_service": {
+      "file": "services/tts_service.py",
+      "active_provider": "gtts",
+      "supported_providers": ["indicf5", "gtts", "mock", "azure", "elevenlabs", "google", "indic_tts", "xtts"],
+      "granularity": "utterance_level",
+      "target_sample_rate": 16000,
+      "channels": 1,
+      "format": "pcm_s16le"
+    },
+    "indic_tts_service": {
+      "file": "services/indic_tts_service.py",
+      "model_type": "AI4Bharat Indic-TTS / FastPitch-HiFiGAN Hybrid + DSP",
+      "supported_languages": ["hi", "kn"],
+      "gender_pitch_modulation": true,
+      "loudness_normalization": true
+    },
+    "speaker_voice_registry": {
+      "file": "services/tts/speaker_voice_registry.py",
+      "global_persistence": true,
+      "independent_from_face_tracks": true,
+      "acoustic_gender_routing": true
+    },
+    "diarization_service": {
+      "file": "services/diarization_service.py",
+      "primary_engine": "pyannote/speaker-diarization-community-1",
+      "gpu_acceleration": true,
+      "fallback_engine": "Local Agglomerative MFCC Cosine Clustering",
+      "turn_smoothing": true
+    },
+    "speaker_classifier": {
+      "file": "services/speaker_classifier.py",
+      "classification_mode": "strictly_acoustic",
+      "features_used": ["F0_median", "spectral_centroid", "mfcc_64dim_embedding"],
+      "male_f0_threshold_hz": 155.0,
+      "female_f0_threshold_hz": 175.0,
+      "visual_appearance_dependence": false
+    },
+    "audio_assembly_service": {
+      "file": "services/audio_assembly_service.py",
+      "master_canvas_strategy": "zero_drift_timeline_preservation",
+      "pause_preservation": true,
+      "overlap_protection": true,
+      "clipping_protection": true,
+      "background_audio_preservation": false,
+      "audio_ducking_enabled": false
+    },
+    "timing_aligner": {
+      "file": "services/timing_aligner.py",
+      "pause_absorption": true,
+      "bounded_tempo_scaling": true,
+      "min_speed": 0.75,
+      "max_speed": 1.35,
+      "target_tempo_range": [0.90, 1.10]
+    },
+    "emotion_service": {
+      "file": "services/emotion_service.py",
+      "status": "pending_implementation",
+      "acoustic_emotion_categories": ["neutral", "happy", "sad", "angry", "fear", "surprise", "calm"]
+    }
+  },
+  "forensic_determinations": {
+    "tts_model_used": "GTTSProvider + Librosa DSP / IndicTTSService",
+    "fallback_used": "gtts_fallback (16kHz mono PCM WAV)",
+    "multiple_voices_generated": true,
+    "voice_assignment_scope": "per_speaker",
+    "voice_identity_survives_segments": true,
+    "utterance_speaker_id_accuracy": "high_overlap_mapping",
+    "tts_generation_granularity": "utterance_level",
+    "pause_preservation": true,
+    "emotion_extracted": false,
+    "background_audio_preserved": false,
+    "audio_ducking_exists": false
+  }
+}

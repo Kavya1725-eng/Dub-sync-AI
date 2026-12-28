@@ -1,0 +1,312 @@
+{
+  "phase": "2A",
+  "generated_at": "2026-12-26T07:11:44",
+  "environment": {
+    "venv": "C:\\Users\\User\\dubsync_voice\\venv",
+    "python": "3.12.9",
+    "torch": "2.6.0+cu124",
+    "transformers": "4.46.1",
+    "numpy": "2.5.5",
+    "disk_free_gib": 9.52,
+    "main_app_modified": false
+  },
+  "indicf5_status": {
+    "model_id": "ai4bharat/IndicF5",
+    "license": "mit",
+    "repo_size_gib": 1.31,
+    "hf_access_granted": false,
+    "blocker": "403 GatedRepoError: KavyaJoijode must accept terms at https://huggingface.co/ai4bharat/IndicF5",
+    "weights_downloaded": false,
+    "dependency_conflict": "upstream requirements.txt pins numpy<=1.26.4 vs installed numpy 2.5.5; 11 missing pure-Python deps dry-run OK with --no-deps",
+    "benchmark_executed": false
+  },
+  "text_normalizer_summary": {
+    "hi_changed": "9/24",
+    "kn_changed": "7/24",
+    "stress_cases_count": 8
+  },
+  "silence_trimmer_summary": {
+    "parler_natural": {
+      "hi": {
+        "n": 24,
+        "mean_orig_s": 5.568,
+        "mean_trimmed_s": 4.124,
+        "mean_lead_removed_s": 0.935,
+        "mean_trail_removed_s": 0.509,
+        "max_lead_removed_s": 1.736,
+        "raw_exceeds_1.18x_slot": 18,
+        "trimmed_exceeds_1.18x_slot": 14
+      },
+      "kn": {
+        "n": 24,
+        "mean_orig_s": 5.6,
+        "mean_trimmed_s": 5.592,
+        "mean_lead_removed_s": 0.0,
+        "mean_trail_removed_s": 0.007,
+        "max_lead_removed_s": 0.0,
+        "raw_exceeds_1.18x_slot": 19,
+        "trimmed_exceeds_1.18x_slot": 19
+      }
+    },
+    "parler_profiles": {
+      "hi:Aman": {
+        "n": 8,
+        "mean_orig_s": 3.734,
+        "mean_trimmed_s": 3.318,
+        "mean_lead_removed_s": 0.211,
+        "mean_trail_removed_s": 0.206
+      },
+      "hi:Divya": {
+        "n": 8,
+        "mean_orig_s": 4.92,
+        "mean_trimmed_s": 3.187,
+        "mean_lead_removed_s": 1.278,
+        "mean_trail_removed_s": 0.454
+      },
+      "hi:Rani": {
+        "n": 8,
+        "mean_orig_s": 3.622,
+        "mean_trimmed_s": 3.227,
+        "mean_lead_removed_s": 0.201,
+        "mean_trail_removed_s": 0.194
+      },
+      "hi:Rohit": {
+        "n": 8,
+        "mean_orig_s": 4.124,
+        "mean_trimmed_s": 3.414,
+        "mean_lead_removed_s": 0.375,
+        "mean_trail_removed_s": 0.335
+      },
+      "kn:Anu": {
+        "n": 8,
+        "mean_orig_s": 3.924,
+        "mean_trimmed_s": 3.901,
+        "mean_lead_removed_s": 0.0,
+        "mean_trail_removed_s": 0.023
+      },
+      "kn:Chetan": {
+        "n": 8,
+        "mean_orig_s": 3.895,
+        "mean_trimmed_s": 3.436,
+        "mean_lead_removed_s": 0.116,
+        "mean_trail_removed_s": 0.343
+      },
+      "kn:Suresh": {
+        "n": 8,
+        "mean_orig_s": 3.847,
+        "mean_trimmed_s": 3.847,
+        "mean_lead_removed_s": 0.0,
+        "mean_trail_removed_s": 0.0
+      },
+      "kn:Vidya": {
+        "n": 8,
+        "mean_orig_s": 5.763,
+        "mean_trimmed_s": 4.662,
+        "mean_lead_removed_s": 0.872,
+        "mean_trail_removed_s": 0.229
+      }
+    },
+    "parler_rates_monotonicity": {
+      "hi": {
+        "total_triplets": 12,
+        "raw_monotonic": 2,
+        "trimmed_monotonic": 6,
+        "mean_raw_fast_over_slow": 1.022,
+        "mean_trimmed_fast_over_slow": 0.908
+      },
+      "kn": {
+        "total_triplets": 11,
+        "raw_monotonic": 11,
+        "trimmed_monotonic": 11,
+        "mean_raw_fast_over_slow": 0.831,
+        "mean_trimmed_fast_over_slow": 0.831
+      }
+    }
+  },
+  "duration_fit_atempo_summary": {
+    "edge_hi": {
+      "n": 32,
+      "sr_preserved_pct": 100.0,
+      "clipped_after_count": 0,
+      "dr_before_mean_db": 62.17,
+      "dr_after_mean_db": 61.31,
+      "e8k_before_mean_pct": 0.0,
+      "e8k_after_mean_pct": 0.0,
+      "pct_required_in_0.88_1.18": 18.8,
+      "pct_applied_clamped": 81.2,
+      "mean_overflow_s": 0.487,
+      "pct_overflow_gt_0.05s": 65.6,
+      "linear_np_interp_fallbacks": 0,
+      "cer_before_raw_med": 0.1396,
+      "cer_after_raw_med": 0.1488,
+      "cer_before_raw_mean": 0.1951,
+      "cer_after_raw_mean": 0.2056
+    },
+    "edge_kn": {
+      "n": 32,
+      "sr_preserved_pct": 100.0,
+      "clipped_after_count": 0,
+      "dr_before_mean_db": 63.79,
+      "dr_after_mean_db": 61.06,
+      "e8k_before_mean_pct": 0.0,
+      "e8k_after_mean_pct": 0.0,
+      "pct_required_in_0.88_1.18": 9.4,
+      "pct_applied_clamped": 90.6,
+      "mean_overflow_s": 1.071,
+      "pct_overflow_gt_0.05s": 78.1,
+      "linear_np_interp_fallbacks": 0
+    },
+    "parler_hi": {
+      "n": 24,
+      "sr_preserved_pct": 100.0,
+      "clipped_after_count": 0,
+      "dr_before_mean_db": 42.61,
+      "dr_after_mean_db": 42.82,
+      "e8k_before_mean_pct": 0.612,
+      "e8k_after_mean_pct": 0.646,
+      "pct_required_in_0.88_1.18": 16.7,
+      "pct_applied_clamped": 83.3,
+      "mean_overflow_s": 0.215,
+      "pct_overflow_gt_0.05s": 54.2,
+      "linear_np_interp_fallbacks": 0,
+      "cer_before_raw_med": 0.2661,
+      "cer_after_raw_med": 0.2945,
+      "cer_before_raw_mean": 0.3093,
+      "cer_after_raw_mean": 0.3006
+    },
+    "parler_kn": {
+      "n": 24,
+      "sr_preserved_pct": 100.0,
+      "clipped_after_count": 0,
+      "dr_before_mean_db": 38.34,
+      "dr_after_mean_db": 37.66,
+      "e8k_before_mean_pct": 0.437,
+      "e8k_after_mean_pct": 0.478,
+      "pct_required_in_0.88_1.18": 8.3,
+      "pct_applied_clamped": 91.7,
+      "mean_overflow_s": 1.311,
+      "pct_overflow_gt_0.05s": 79.2,
+      "linear_np_interp_fallbacks": 0
+    }
+  },
+  "whisper_scorer": "small (cpu/int8, root=whisper)",
+  "official_prompts_speaker_audit": {
+    "prompts": [
+      "KAN_F_HAPPY_00001",
+      "MAR_F_HAPPY_00001",
+      "MAR_F_WIKI_00001",
+      "MAR_M_WIKI_00001",
+      "PAN_F_HAPPY_00001",
+      "PAN_F_HAPPY_00002",
+      "TAM_F_HAPPY_00001"
+    ],
+    "pairwise_cosine_distance": [
+      {
+        "a": "KAN_F_HAPPY_00001",
+        "b": "MAR_F_HAPPY_00001",
+        "cosine_dist": 0.2516
+      },
+      {
+        "a": "KAN_F_HAPPY_00001",
+        "b": "MAR_F_WIKI_00001",
+        "cosine_dist": 0.2435
+      },
+      {
+        "a": "KAN_F_HAPPY_00001",
+        "b": "MAR_M_WIKI_00001",
+        "cosine_dist": 0.3879
+      },
+      {
+        "a": "KAN_F_HAPPY_00001",
+        "b": "PAN_F_HAPPY_00001",
+        "cosine_dist": 0.2172
+      },
+      {
+        "a": "KAN_F_HAPPY_00001",
+        "b": "PAN_F_HAPPY_00002",
+        "cosine_dist": 0.2095
+      },
+      {
+        "a": "KAN_F_HAPPY_00001",
+        "b": "TAM_F_HAPPY_00001",
+        "cosine_dist": 0.2637
+      },
+      {
+        "a": "MAR_F_HAPPY_00001",
+        "b": "MAR_F_WIKI_00001",
+        "cosine_dist": 0.148
+      },
+      {
+        "a": "MAR_F_HAPPY_00001",
+        "b": "MAR_M_WIKI_00001",
+        "cosine_dist": 0.3893
+      },
+      {
+        "a": "MAR_F_HAPPY_00001",
+        "b": "PAN_F_HAPPY_00001",
+        "cosine_dist": 0.1988
+      },
+      {
+        "a": "MAR_F_HAPPY_00001",
+        "b": "PAN_F_HAPPY_00002",
+        "cosine_dist": 0.2328
+      },
+      {
+        "a": "MAR_F_HAPPY_00001",
+        "b": "TAM_F_HAPPY_00001",
+        "cosine_dist": 0.1777
+      },
+      {
+        "a": "MAR_F_WIKI_00001",
+        "b": "MAR_M_WIKI_00001",
+        "cosine_dist": 0.3508
+      },
+      {
+        "a": "MAR_F_WIKI_00001",
+        "b": "PAN_F_HAPPY_00001",
+        "cosine_dist": 0.1917
+      },
+      {
+        "a": "MAR_F_WIKI_00001",
+        "b": "PAN_F_HAPPY_00002",
+        "cosine_dist": 0.1923
+      },
+      {
+        "a": "MAR_F_WIKI_00001",
+        "b": "TAM_F_HAPPY_00001",
+        "cosine_dist": 0.2023
+      },
+      {
+        "a": "MAR_M_WIKI_00001",
+        "b": "PAN_F_HAPPY_00001",
+        "cosine_dist": 0.3759
+      },
+      {
+        "a": "MAR_M_WIKI_00001",
+        "b": "PAN_F_HAPPY_00002",
+        "cosine_dist": 0.3755
+      },
+      {
+        "a": "MAR_M_WIKI_00001",
+        "b": "TAM_F_HAPPY_00001",
+        "cosine_dist": 0.3504
+      },
+      {
+        "a": "PAN_F_HAPPY_00001",
+        "b": "PAN_F_HAPPY_00002",
+        "cosine_dist": 0.0627
+      },
+      {
+        "a": "PAN_F_HAPPY_00001",
+        "b": "TAM_F_HAPPY_00001",
+        "cosine_dist": 0.2114
+      },
+      {
+        "a": "PAN_F_HAPPY_00002",
+        "b": "TAM_F_HAPPY_00001",
+        "cosine_dist": 0.2094
+      }
+    ]
+  },
+  "hybrid_decision": "PROVISIONAL_SINGLE_PRIMARY_PARLER_WITH_EDGE_FALLBACK (Hybrid Parler+IndicF5 deferred until IndicF5 access & benchmark)"
+}

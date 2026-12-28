@@ -1,0 +1,175 @@
+{
+  "title": "DubSync AI — Dedicated Kannada (kan_Knda) Translation Error Analysis",
+  "date": "2026-10-03",
+  "total_samples": 14,
+  "mean_bleu": 0.18,
+  "median_bleu": 0.0213,
+  "mean_chrf": 0.6772,
+  "error_category_distribution": {
+    "technical_terms": 1,
+    "terminology": 4,
+    "correct": 4,
+    "morphology": 3,
+    "word_order": 2
+  },
+  "linguistic_findings": {
+    "morphology_impact": "Agglutinative postpositions (e.g. vibhakti pratyaya) cause exact n-gram token mismatch in BLEU despite high character chrF.",
+    "remedy": "Enhanced Custom Dictionary normalizer with morphological stems & domain entities."
+  },
+  "sample_diagnostics": [
+    {
+      "id": "sample_01_clean_english",
+      "source_english": "Artificial intelligence is transforming real time video dubbing across the world.",
+      "reference_kannada": "ಕೃತಕ ಬುದ್ಧಿಮತ್ತೆಯು ಪ್ರಪಂಚದಾದ್ಯಂತ ನೈಜ-ಸಮಯದ ವೀಡಿಯೊ ಡಬ್ಬಿಂಗ್ ಅನ್ನು ಬದಲಾಯಿಸುತ್ತಿದೆ.",
+      "hypothesis_kannada": "ಕೃತಕ ಬುದ್ಧಿಮತ್ತೆ ಪ್ರಪಂಚದಾದ್ಯಂತ ನೈಜ ಸಮಯದ ವೀಡಿಯೊ ಡಬ್ಬಿಂಗ್ ಅನ್ನು ಪರಿವರ್ತಿಸುತ್ತಿದೆ.",
+      "bleu": 0.0211,
+      "chrf": 0.7796,
+      "error_category": "technical_terms",
+      "diagnostic_analysis": "Technical term 'artificial intelligence' should align with dictionary: 'ಆರ್ಟಿಫಿಶಿಯಲ್ ಇಂಟೆಲಿಜೆನ್ಸ್'",
+      "confidence": 0.85
+    },
+    {
+      "id": "sample_02_indian_english",
+      "source_english": "Welcome to DubSync AI, the premier video dubbing platform for Indian languages.",
+      "reference_kannada": "ಭಾರತೀಯ ಭಾಷೆಗಳ ಪ್ರಮುಖ ವೀಡಿಯೊ ಡಬ್ಬಿಂಗ್ ಪ್ಲಾಟ್‌ಫಾರ್ಮ್ ಆದ ಡಬ್‌ಸಿಂಕ್ ಎಐಗೆ ಸುಸ್ವಾಗತ.",
+      "hypothesis_kannada": "ಭಾರತೀಯ ಭಾಷೆಗಳಿಗೆ ಪ್ರಮುಖ ವೀಡಿಯೊ ಡಬ್ಬಿಂಗ್ ವೇದಿಕೆಯಾದ ಡಬ್ ಸಿಂಕ್ ಎಐ ಗೆ ಸ್ವಾಗತ.",
+      "bleu": 0.0169,
+      "chrf": 0.6199,
+      "error_category": "terminology",
+      "diagnostic_analysis": "Standard vocabulary synonym variation. Suggested standard: 'ಭಾರತೀಯ ಭಾಷೆಗಳ ಪ್ರಮುಖ ವೀಡಿಯೊ ಡಬ್ಬಿಂಗ್ ಪ್ಲಾಟ್‌ಫಾರ್ಮ್ ಆದ ಡಬ್‌ಸಿಂಕ್ ಎಐಗೆ ಸುಸ್ವಾಗತ.'",
+      "confidence": 0.75
+    },
+    {
+      "id": "sample_03_british_english",
+      "source_english": "Precision timing alignment ensures lip synchronization remains flawless.",
+      "reference_kannada": "ನಿಖರವಾದ ಸಮಯ ಹೊಂದಾಣಿಕೆಯು ಲಿಪ್ ಸಿಂಕ್ರೊನೈಸೇಶನ್ ದೋಷರಹಿತವಾಗಿ ಉಳಿಯುವುದನ್ನು ಖಚಿತಪಡಿಸುತ್ತದೆ.",
+      "hypothesis_kannada": "ನಿಖರವಾದ ಟೈಮಿಂಗ್ ಜೋಡಣೆ ತುಟಿಗಳ ಸಿಂಕ್ರೊನೈಸೇಶನ್ ದೋಷರಹಿತವಾಗಿ ಉಳಿಯುತ್ತದೆ.",
+      "bleu": 0.0014,
+      "chrf": 0.5308,
+      "error_category": "terminology",
+      "diagnostic_analysis": "Standard vocabulary synonym variation. Suggested standard: 'ನಿಖರವಾದ ಸಮಯ ಹೊಂದಾಣಿಕೆಯು ಲಿಪ್ ಸಿಂಕ್ರೊನೈಸೇಶನ್ ದೋಷರಹಿತವಾಗಿ ಉಳಿಯುವುದನ್ನು ಖಚಿತಪಡಿಸುತ್ತದೆ.'",
+      "confidence": 0.75
+    },
+    {
+      "id": "sample_04_american_english",
+      "source_english": "Global speaker persistence maintains identity across all video partitions.",
+      "reference_kannada": "ಜಾಗತಿಕ ಸ್ಪೀಕರ್ ಸ್ಥಿರತೆಯು ಎಲ್ಲಾ ವೀಡಿಯೊ ವಿಭಾಗಗಳಲ್ಲಿ ಗುರುತನ್ನು ನಿರ್ವಹಿಸುತ್ತದೆ.",
+      "hypothesis_kannada": "ಜಾಗತಿಕ ಸ್ಪೀಕರ್ ಸ್ಥಿರತೆ ಎಲ್ಲಾ ವೀಡಿಯೊ ವಿಭಾಗಗಳಲ್ಲಿ ಗುರುತನ್ನು ಕಾಪಾಡುತ್ತದೆ.",
+      "bleu": 0.4111,
+      "chrf": 0.7814,
+      "error_category": "correct",
+      "diagnostic_analysis": "Accurate semantic and syntactic translation in Kannada.",
+      "confidence": 1.0
+    },
+    {
+      "id": "sample_05_hindi_target",
+      "source_english": "The neural translation engine preserves technical terms and numbers accurately.",
+      "reference_kannada": "ನ್ಯೂರಲ್ ಅನುವಾದ ಎಂಜಿನ್ ತಾಂತ್ರಿಕ ಪದಗಳನ್ನು ಮತ್ತು ಸಂಖ್ಯೆಗಳನ್ನು ನಿಖರವಾಗಿ ಸಂರಕ್ಷಿಸುತ್ತದೆ.",
+      "hypothesis_kannada": "ನರ ಅನುವಾದ ಯಂತ್ರವು ತಾಂತ್ರಿಕ ಪದಗಳು ಮತ್ತು ಸಂಖ್ಯೆಗಳನ್ನು ನಿಖರವಾಗಿ ಸಂರಕ್ಷಿಸುತ್ತದೆ.",
+      "bleu": 0.3303,
+      "chrf": 0.7343,
+      "error_category": "morphology",
+      "diagnostic_analysis": "Agglutinative case-ending variation (e.g. -ಅನ್ನು / -ಗೆ / -ದಲ್ಲಿ case suffix differences). Semantics preserved.",
+      "confidence": 0.85
+    },
+    {
+      "id": "sample_06_kannada_target",
+      "source_english": "High quality Indian language dubbing bridges communication across cultures.",
+      "reference_kannada": "ಉತ್ತಮ ಗುಣಮಟ್ಟದ ಭಾರತೀಯ ಭಾಷಾ ಡಬ್ಬಿಂಗ್ ಸಂಸ್ಕೃತಿಗಳಾದ್ಯಂತ ಸಂವಹನವನ್ನು ಬೆಸೆಯುತ್ತದೆ.",
+      "hypothesis_kannada": "ಉತ್ತಮ ಗುಣಮಟ್ಟದ ಭಾರತೀಯ ಭಾಷೆ ಡಬ್ಬಿಂಗ್ ಸಂಸ್ಕೃತಿಗಳ ನಡುವಿನ ಸಂವಹನವನ್ನು ಸೇತುವೆಯನ್ನಾಗಿ ಮಾಡುತ್ತದೆ.",
+      "bleu": 0.0193,
+      "chrf": 0.7056,
+      "error_category": "morphology",
+      "diagnostic_analysis": "Agglutinative case-ending variation (e.g. -ಅನ್ನು / -ಗೆ / -ದಲ್ಲಿ case suffix differences). Semantics preserved.",
+      "confidence": 0.85
+    },
+    {
+      "id": "sample_07_single_speaker",
+      "source_english": "Continuous speech recognition operates efficiently on GPU tensors.",
+      "reference_kannada": "ನಿರಂತರ ಭಾಷಣ ಗುರುತಿಸುವಿಕೆಯು ಜಿಪಿಯು ಟೆನ್ಸರ್‌ಗಳಲ್ಲಿ ಪರಿಣಾಮಕಾರಿಯಾಗಿ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತದೆ.",
+      "hypothesis_kannada": "ನಿರಂತರ ಭಾಷಣ ಗುರುತಿಸುವಿಕೆ ಜಿಪಿಯು ಟೆನ್ಸರ್ಗಳಲ್ಲಿ ಪರಿಣಾಮಕಾರಿಯಾಗಿ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತದೆ.",
+      "bleu": 0.0022,
+      "chrf": 0.9001,
+      "error_category": "morphology",
+      "diagnostic_analysis": "Agglutinative case-ending variation (e.g. -ಅನ್ನು / -ಗೆ / -ದಲ್ಲಿ case suffix differences). Semantics preserved.",
+      "confidence": 0.85
+    },
+    {
+      "id": "sample_08_two_speakers",
+      "source_english": "Hello how are you today? I am doing great thank you for asking.",
+      "reference_kannada": "ನಮಸ್ಕಾರ ಇಂದು ನೀವು ಹೇಗಿದ್ದೀರಿ? ನಾನು ಉತ್ತಮವಾಗಿ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತಿದ್ದೇನೆ ಕೇಳಿದ್ದಕ್ಕಾಗಿ ಧನ್ಯವಾದಗಳು.",
+      "hypothesis_kannada": "ಹಲೋ. ಇಂದು ನೀವು ಹೇಗೆ? ನಾನು ಕೇಳಿದಕ್ಕಾಗಿ ತುಂಬಾ ಧನ್ಯವಾದಗಳು.",
+      "bleu": 0.0014,
+      "chrf": 0.3516,
+      "error_category": "word_order",
+      "diagnostic_analysis": "Subject-Object-Verb (SOV) order permutation or phrasal rearrangement.",
+      "confidence": 0.7
+    },
+    {
+      "id": "sample_09_three_speakers",
+      "source_english": "Let us begin the discussion. I agree with the proposal. We should verify the results first.",
+      "reference_kannada": "ಚರ್ಚೆಯನ್ನು ಪ್ರಾರಂಭಿಸೋಣ. ನಾನು ಪ್ರಸ್ತಾಪವನ್ನು ಒಪ್ಪುತ್ತೇನೆ. ನಾವು ಮೊದಲು ಫಲಿತಾಂಶಗಳನ್ನು ಪರಿಶೀಲಿಸಬೇಕು.",
+      "hypothesis_kannada": "ನಾವು ಚರ್ಚೆಯನ್ನು ಆರಂಭಿಸೋಣ. ನಾನು ಪ್ರಸ್ತಾಪಕ್ಕೆ ಒಪ್ಪುತ್ತೇನೆ. ನಾವು ಮೊದಲು ಫಲಿತಾಂಶಗಳನ್ನು ಪರಿಶೀಲಿಸಬೇಕು.",
+      "bleu": 0.4273,
+      "chrf": 0.8411,
+      "error_category": "correct",
+      "diagnostic_analysis": "Accurate semantic and syntactic translation in Kannada.",
+      "confidence": 1.0
+    },
+    {
+      "id": "sample_10_10min_simulation",
+      "source_english": "This is part one of the ten minute video segmentation pipeline.",
+      "reference_kannada": "ಇದು ಹತ್ತು ನಿಮಿಷಗಳ ವೀಡಿಯೊ ವಿಭಜನೆ ಪೈಪ್‌ಲೈನ್‌ನ ಮೊದಲ ಭಾಗವಾಗಿದೆ.",
+      "hypothesis_kannada": "ಇದು ಹತ್ತು ನಿಮಿಷಗಳ ವೀಡಿಯೊ ವಿಭಾಗದ ಪೈಪ್ಲೈನ್ನ ಮೊದಲ ಭಾಗವಾಗಿದೆ.",
+      "bleu": 0.4111,
+      "chrf": 0.7568,
+      "error_category": "correct",
+      "diagnostic_analysis": "Accurate semantic and syntactic translation in Kannada.",
+      "confidence": 1.0
+    },
+    {
+      "id": "sample_11_20min_simulation",
+      "source_english": "This is part two of the twenty minute video segmentation pipeline.",
+      "reference_kannada": "ಇದು ಇಪ್ಪತ್ತು ನಿಮಿಷಗಳ ವೀಡಿಯೊ ವಿಭಜನೆ ಪೈಪ್‌ಲೈನ್‌ನ ಎರಡನೇ ಭಾಗವಾಗಿದೆ.",
+      "hypothesis_kannada": "ಇದು ಇಪ್ಪತ್ತು ನಿಮಿಷಗಳ ವಿಡಿಯೋ ವಿಭಾಗದ ಎರಡನೇ ಭಾಗ.",
+      "bleu": 0.0215,
+      "chrf": 0.4949,
+      "error_category": "word_order",
+      "diagnostic_analysis": "Subject-Object-Verb (SOV) order permutation or phrasal rearrangement.",
+      "confidence": 0.7
+    },
+    {
+      "id": "sample_12_25min_simulation",
+      "source_english": "This is part three of the maximum twenty five minute video segmentation pipeline.",
+      "reference_kannada": "ಇದು ಗರಿಷ್ಠ ಇಪ್ಪತ್ತೈದು ನಿಮಿಷಗಳ ವೀಡಿಯೊ ವಿಭಜನೆ ಪೈಪ್‌ಲೈನ್‌ನ ಮೂರನೇ ಭಾಗವಾಗಿದೆ.",
+      "hypothesis_kannada": "ಇದು ಗರಿಷ್ಠ ಇಪ್ಪತ್ತೈದು ನಿಮಿಷಗಳ ವೀಡಿಯೊ ವಿಭಾಗದ ಪೈಪ್ಲೈನ್ನ ಮೂರನೇ ಭಾಗವಾಗಿದೆ.",
+      "bleu": 0.5133,
+      "chrf": 0.8052,
+      "error_category": "correct",
+      "diagnostic_analysis": "Accurate semantic and syntactic translation in Kannada.",
+      "confidence": 1.0
+    },
+    {
+      "id": "sample_13_720p_video",
+      "source_english": "Standard 720p resolution video processing is optimized for real time throughput.",
+      "reference_kannada": "ಪ್ರಮಾಣಿತ 720p ರೆಸಲ್ಯೂಶನ್ ವೀಡಿಯೊ ಪ್ರಕ್ರಿಯೆಯು ನೈಜ-ಸಮಯದ ಥ್ರೂಪುಟ್‌ಗಾಗಿ ಆಪ್ಟಿಮೈಸ್ ಮಾಡಲಾಗಿದೆ.",
+      "hypothesis_kannada": "ಪ್ರಮಾಣಿತ 720p ರೆಸಲ್ಯೂಶನ್ ವೀಡಿಯೊ ಸಂಸ್ಕರಣೆಯನ್ನು ನೈಜ-ಸಮಯದ ಸಂಚಾರಕ್ಕಾಗಿ ಅತ್ಯುತ್ತಮವಾಗಿಸಲಾಗಿದೆ.",
+      "bleu": 0.3226,
+      "chrf": 0.5346,
+      "error_category": "terminology",
+      "diagnostic_analysis": "Standard vocabulary synonym variation. Suggested standard: 'ಪ್ರಮಾಣಿತ 720p ರೆಸಲ್ಯೂಶನ್ ವೀಡಿಯೊ ಪ್ರಕ್ರಿಯೆಯು ನೈಜ-ಸಮಯದ ಥ್ರೂಪುಟ್‌ಗಾಗಿ ಆಪ್ಟಿಮೈಸ್ ಮಾಡಲಾಗಿದೆ.'",
+      "confidence": 0.75
+    },
+    {
+      "id": "sample_14_1080p_video",
+      "source_english": "Full HD 1080p video pipeline maintains crisp visual fidelity with high precision lip sync.",
+      "reference_kannada": "ಫುಲ್ ಎಚ್‌ಡಿ 1080p ವೀಡಿಯೊ ಪೈಪ್‌ಲೈನ್ ಹೆಚ್ಚಿನ ನಿಖರತೆಯ ಲಿಪ್ ಸಿಂಕ್‌ನೊಂದಿಗೆ ಗರಿಗರಿಯಾದ ದೃಶ್ಯ ನಿಷ್ಠೆಯನ್ನು ನಿರ್ವಹಿಸುತ್ತದೆ.",
+      "hypothesis_kannada": "ಪೂರ್ಣ ಎಚ್ಡಿ 1080p ವೀಡಿಯೊ ಪೈಪ್ಲೈನ್ ಹೆಚ್ಚಿನ ನಿಖರತೆಯ ಲಿಪ್ ಸಿಂಕ್ರೊನೈಸೇಶನ್ನೊಂದಿಗೆ ಸ್ಪಷ್ಟ ದೃಶ್ಯ ನಿಷ್ಠೆಯನ್ನು ಕಾಪಾಡುತ್ತದೆ.",
+      "bleu": 0.0201,
+      "chrf": 0.6449,
+      "error_category": "terminology",
+      "diagnostic_analysis": "Standard vocabulary synonym variation. Suggested standard: 'ಫುಲ್ ಎಚ್‌ಡಿ 1080p ವೀಡಿಯೊ ಪೈಪ್‌ಲೈನ್ ಹೆಚ್ಚಿನ ನಿಖರತೆಯ ಲಿಪ್ ಸಿಂಕ್‌ನೊಂದಿಗೆ ಗರಿಗರಿಯಾದ ದೃಶ್ಯ ನಿಷ್ಠೆಯನ್ನು ನಿರ್ವಹಿಸುತ್ತದೆ.'",
+      "confidence": 0.75
+    }
+  ]
+}

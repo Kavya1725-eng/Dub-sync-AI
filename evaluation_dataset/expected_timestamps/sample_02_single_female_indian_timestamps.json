@@ -1,0 +1,11 @@
+{
+  "duration": 5.0,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 5.0,
+      "speaker_id": "SPEAKER_00",
+      "text": "Welcome to DubSync AI, the premier video dubbing platform for Indian languages."
+    }
+  ]
+}

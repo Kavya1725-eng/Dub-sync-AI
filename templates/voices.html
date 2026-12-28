@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+
+{% block title %}Voice Cloning - DubbingAI{% endblock %}
+
+{% block content %}
+<div class="container py-4 py-md-5" style="min-height: 85vh;">
+    <!-- Headline -->
+    <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 mb-4">
+        <div>
+            <div class="badge bg-warning bg-opacity-10 border border-warning border-opacity-25 text-warning px-3 py-1 rounded-pill mb-2">
+                <i class="bi bi-shield-check me-1"></i> Authorized Voice Management
+            </div>
+            <h1 class="h2 text-white fw-bold mb-1">
+                Voice <span class="text-gradient-primary">Cloning Center</span>
+            </h1>
+            <p class="text-muted-custom small mb-0">Enroll authorized voice samples with cryptographic digital consent for custom neural voice synthesis.</p>
+        </div>
+        <div>
+            <button class="btn btn-primary-custom btn-sm rounded-pill px-3 shadow" data-bs-toggle="modal" data-bs-target="#newVoiceModal">
+                <i class="bi bi-plus-lg me-1"></i> Enroll New Voice
+            </button>
+        </div>
+    </div>
+
+    <!-- Security & Ethics Notice -->
+    <div class="alert alert-info glass-card border-0 text-white mb-4 d-flex align-items-center gap-3">
+        <i class="bi bi-shield-lock-fill fs-3 text-info"></i>
+        <div class="small">
+            <strong>Ethical AI Guardrail:</strong> Voice cloning is strictly restricted to voices you personally own or have documented explicit authorization to replicate. Unauthorized impersonation is strictly prohibited.
+        </div>
+    </div>
+
+    <!-- Voice Profiles Grid -->
+    <div class="row g-4">
+        <!-- Default Standard Studio Voices -->
+        <div class="col-md-6 col-lg-4">
+            <div class="glass-card p-4 h-100 d-flex flex-column">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                    <span class="badge bg-success">Default Model</span>
+                    <span class="text-white-50 x-small">Neural Multi-Speaker</span>
+                </div>
+                <h5 class="text-white fw-bold fs-6 mb-1">Studio Standard Voice (Hindi / Kannada)</h5>
+                <p class="text-muted-custom small mb-3">Neutral, natural high-clarity synthesized voice tuned for Indian educational and corporate videos.</p>
+                <div class="mt-auto">
+                    <span class="badge bg-dark border border-secondary text-white-50 small w-100 py-2">
+                        <i class="bi bi-check-circle-fill text-success me-1"></i> Always Available
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Add Custom Voice Card -->
+        <div class="col-md-6 col-lg-4">
+            <div class="glass-card p-4 h-100 d-flex flex-column justify-content-center align-items-center text-center cursor-pointer border-dashed" style="border: 2px dashed var(--border-color);" data-bs-toggle="modal" data-bs-target="#newVoiceModal">
+                <i class="bi bi-mic-fill text-gradient-primary fs-1 mb-3"></i>
+                <h5 class="text-white fw-bold fs-6 mb-1">Add Authorized Voice Sample</h5>
+                <p class="text-muted-custom small mb-3">Upload 1-3 minutes of clean audio with digital consent</p>
+                <button class="btn btn-outline-light btn-sm rounded-pill px-3">
+                    <i class="bi bi-upload me-1"></i> Upload Sample
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Enroll Voice Modal with Consent Requirement -->
+<div class="modal fade" id="newVoiceModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content bg-dark text-white border-secondary">
+            <div class="modal-header border-secondary">
+                <h5 class="modal-title fw-bold text-gradient-primary">
+                    <i class="bi bi-mic-fill me-2"></i>Enroll Authorized Voice
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-4">
+                <form id="enrollVoiceForm">
+                    <div class="mb-3">
+                        <label class="form-label text-white-50 small fw-semibold">Voice Profile Name</label>
+                        <input type="text" class="form-control bg-dark border-secondary text-white" placeholder="e.g. My Personal Voice" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label text-white-50 small fw-semibold">Voice Audio Sample (WAV / MP3)</label>
+                        <input type="file" class="form-control bg-dark border-secondary text-white" accept="audio/wav,audio/mp3,audio/m4a" required>
+                    </div>
+                    <div class="p-3 rounded bg-black border border-secondary mb-3">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="voiceConsentCheck" required>
+                            <label class="form-check-label text-white small" for="voiceConsentCheck">
+                                <strong>Legal Consent:</strong> I confirm that I own this voice or have explicit authorization to clone it. I will not use this voice for impersonation or deceptive purposes.
+                            </label>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary-custom w-100 py-2 fw-bold">
+                        <i class="bi bi-check-lg me-1"></i> Register Voice Profile
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.x-small { font-size: 0.75rem; }
+</style>
+{% endblock %}
